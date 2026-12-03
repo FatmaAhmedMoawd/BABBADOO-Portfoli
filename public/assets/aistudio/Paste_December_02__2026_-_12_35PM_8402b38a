@@ -1,0 +1,770 @@
+## Error Type
+Console Error
+
+## Error Message
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload assetPrefix="" globalError={[...]}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <RootLayout>
+                        <html lang="ar" dir="rtl" suppressHydrationWarning={true} className="font-ibm-p...">
+                          <head
+-                           data--h-bstatus="0OBSERVED"
+                          >
+                            <link>
+                            <link>
+                            <link
+                              rel="stylesheet"
+                              href={"https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=I..."}
+-                             data--h-bstatus="0OBSERVED"
+                            >
+                            <script
+                              dangerouslySetInnerHTML={{__html:"\n        ..."}}
+-                             data--h-bstatus="0OBSERVED"
+                            >
+                          ...
+                            <Page>
+                              <HomePage>
+                                <main id="main-content" tabIndex={-1} className="focus:outl...">
+                                  ...
+                                    <div className="absolute b...">
+                                      <img
+                                        alt=""
+                                        referrerPolicy="no-referrer"
+                                        fetchPriority={undefined}
+                                        loading="lazy"
+                                        width={undefined}
+                                        height={undefined}
+                                        decoding="async"
+                                        data-nimg="fill"
++                                       className="object-contain"
+-                                       className="object-contain hb-hide-temp"
+                                        style={{position:"absolute",height:"100%",width:"100%",left:0,top:0,right:0,bottom:0,objectFit:undefined, ...}}
+                                        sizes="(max-width: 768px) 96px, 128px"
+                                        srcSet={"/_next/image?url=https%3A%2F%2Fi.postimg.cc%2FJzc067wf%2Fbria-rmbg3-..."}
+                                        src={"/_next/image?url=https%3A%2F%2Fi.postimg.cc%2FJzc067wf%2Fbria-rmbg3-cut..."}
+                                        ref={function}
+                                        onLoad={function onLoad}
+                                        onError={function onError}
+                                      >
+                                  <BrandPromiseSlider>
+                                    <section aria-label="خطوات تجرب..." className="bg-white p...">
+                                      <div className="babbadoo-c...">
+                                        <div className="grid grid-...">
+                                          <article>
+                                          <article className="relative a...">
+                                            <img
+                                              alt="شابة تراجع تفاصيل الخدمات على جهاز لوحي باهتمام"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={undefined}
+                                              height={undefined}
+                                              decoding="async"
+                                              data-nimg="fill"
++                                             className="w-full h-full object-cover object-center"
+-                                             className="w-full h-full object-cover object-center hb-hide-temp"
+                                              style={{position:"absolute",height:"100%",width:"100%",left:0,top:0,right:0,bottom:0,objectFit:undefined, ...}}
+                                              sizes="(max-width: 1024px) 33vw, 400px"
+                                              srcSet={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_understan..."}
+                                              src={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_understand_c..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                          <article className="relative a...">
+                                            <img
+                                              alt="صاحب نشاط محلي مستعد لخدمة العملاء بوضوح وثقة"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={undefined}
+                                              height={undefined}
+                                              decoding="async"
+                                              data-nimg="fill"
++                                             className="w-full h-full object-cover object-center"
+-                                             className="w-full h-full object-cover object-center hb-hide-temp"
+                                              style={{position:"absolute",height:"100%",width:"100%",left:0,top:0,right:0,bottom:0,objectFit:undefined, ...}}
+                                              sizes="(max-width: 1024px) 33vw, 400px"
+                                              srcSet={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_act_card_..."}
+                                              src={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_act_card_179..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                      ...
+                                        <div className="flex touch...">
+                                          <div>
+                                          <div className="min-w-0 sh..." role="group" aria-roledescription="slide" ...>
+                                            <article className="relative a...">
+                                              <img
+                                                alt="شابة تراجع تفاصيل الخدمات على جهاز لوحي باهتمام"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={undefined}
+                                                height={undefined}
+                                                decoding="async"
+                                                data-nimg="fill"
++                                               className="object-cover object-center"
+-                                               className="object-cover object-center hb-hide-temp"
+                                                style={{position:"absolute",height:"100%",width:"100%",left:0,top:0,right:0,bottom:0, ...}}
+                                                sizes="76vw"
+                                                srcSet={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_underst..."}
+                                                src={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_understand..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          <div className="min-w-0 sh..." role="group" aria-roledescription="slide" ...>
+                                            <article className="relative a...">
+                                              <img
+                                                alt="صاحب نشاط محلي مستعد لخدمة العملاء بوضوح وثقة"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={undefined}
+                                                height={undefined}
+                                                decoding="async"
+                                                data-nimg="fill"
++                                               className="object-cover object-center"
+-                                               className="object-cover object-center hb-hide-temp"
+                                                style={{position:"absolute",height:"100%",width:"100%",left:0,top:0,right:0,bottom:0, ...}}
+                                                sizes="76vw"
+                                                srcSet={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_act_car..."}
+                                                src={"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpromise_act_card_1..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                  <section>
+                                  <IndividualsSection>
+                                  ...
+                                    <div className="babbadoo-c...">
+                                      <div>
+                                      <div ref={{current:null}} className="hidden md:...">
+                                        <div className="grid grid-...">
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="سوبر ماركت وبقالة — ممرات عرض المنتجات الطازجة والمواد الغذائية"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 1023px) 46vw, 24vw"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F01-supermarket.web..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F01-supermarket.webp&w..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="صيدليات ورعاية طبية — أرفف منظمة للمستلزمات الطبية والعناية الصحية"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 1023px) 46vw, 24vw"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F02-pharmacy.webp&w..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F02-pharmacy.webp&w=38..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="مخابز وحلويات — واجهة عرض المخبوزات الطازجة والحلويات اليومية"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 1023px) 46vw, 24vw"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F03-bakery.webp&w=2..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F03-bakery.webp&w=3840..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="مطاعم وكافيهات — مساحة ضيافة هادئة وتجهيز القهوة والمأكولات"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 1023px) 46vw, 24vw"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F04-restaurants.web..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F04-restaurants.webp&w..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                        ...
+                                      ...
+                                        <div className="flex touch...">
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="سوبر ماركت وبقالة — ممرات عرض المنتجات الطازجة والمواد الغذائية"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 767px) 90vw, 420px"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F01-supermarket.web..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F01-supermarket.webp&w..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          ...
+                                            <div className="relative a...">
+                                              <img
+                                                alt="صيدليات ورعاية طبية — أرفف منظمة للمستلزمات الطبية والعناية الصحية"
+                                                referrerPolicy="no-referrer"
+                                                fetchPriority={undefined}
+                                                loading="lazy"
+                                                width={672}
+                                                height={504}
+                                                decoding="async"
+                                                data-nimg="1"
++                                               className="w-full h-full object-cover object-center transition-transfo..."
+-                                               className="w-full h-full object-cover object-center transition-transfo..."
+                                                style={{color:"transparent"}}
+                                                sizes="(max-width: 767px) 90vw, 420px"
+                                                srcSet={"/_next/image?url=%2Fassets%2Fcategories%2F02-pharmacy.webp&w..."}
+                                                src={"/_next/image?url=%2Fassets%2Fcategories%2F02-pharmacy.webp&w=38..."}
+                                                ref={function}
+                                                onLoad={function onLoad}
+                                                onError={function onError}
+                                              >
+                                              ...
+                                          ...
+                                  ...
+                                    <div className="flex w-max...">
+                                      <div aria-hidden={false} className="flex shrin...">
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt="التسويق الإلكتروني — فريق متخصص يراجع خطط الحملات الرقمية"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt="البرمجة وتطوير الأنظمة — مهندس برمجيات يعمل على تطوير واجهات وأنظمة..."
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.we..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.webp&..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt="الشحن والتوصيل — مركز تجهيز الطرود وحركة مركبات التوصيل"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt="إدخال ومعالجة البيانات — تنظيم ومراجعة السجلات الرقمية بدقة"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w=38..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt="خدمات الكول سنتر — مكتب خدمة عملاء لتلقي المكالمات وتنسيق الاستفسارات"
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center.we..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.we..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.webp&..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w=38..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center.we..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                      <div aria-hidden={true} className="flex shrin...">
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.we..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.webp&..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w=38..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center.we..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F01-marketing.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.we..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F02-software.webp&..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F03-logistics.webp..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F04-data.webp&w=38..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                        ...
+                                          <div className="relative z...">
+                                            <img
+                                              alt=""
+                                              referrerPolicy="no-referrer"
+                                              fetchPriority={undefined}
+                                              loading="lazy"
+                                              width={672}
+                                              height={504}
+                                              decoding="async"
+                                              data-nimg="1"
++                                             className="w-full h-full object-cover object-center transition-transform..."
+-                                             className="w-full h-full object-cover object-center transition-transform..."
+                                              style={{color:"transparent"}}
+                                              sizes="(max-width: 639px) 216px, (max-width: 1023px) 244px, 264px"
+                                              srcSet={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center..."}
+                                              src={"/_next/image?url=%2Fassets%2Fpartner-services%2F05-call-center.we..."}
+                                              ref={function}
+                                              onLoad={function onLoad}
+                                              onError={function onError}
+                                            >
+                                            ...
+                                  ...
+                  ...
+
+
+
+    at link (<anonymous>:null:null)
+    at RootLayout (app/layout.tsx:41:9)
+
+## Code Frame
+  39 |         />
+  40 |         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+> 41 |         <link
+     |         ^
+  42 |           rel="stylesheet"
+  43 |           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+  44 |         />
+
+Next.js version: 15.5.29 (Webpack)

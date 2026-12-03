@@ -1,0 +1,2311 @@
+## Error Type
+Console Error
+
+## Error Message
+A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload assetPrefix="" globalError={[...]}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head headCacheNode={{lazyData:null, ...}}>
+                    <__next_viewport_boundary__>
+                    <meta>
+                    <MetadataTree>
+                      <__next_metadata_boundary__>
+                        <__next_metadata_boundary__>
+                          <div
+                            hidden={true}
+-                           data--h-bstatus="0OBSERVED"
+                          >
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <RootLayout>
+                        <html
+                          lang="ar"
+                          dir="rtl"
+                          className="__variable_ee6d8d __variable_84eeab"
+-                         data--h-bstatus="0OBSERVED"
+                        >
+                          ...
+                            <SegmentViewNode type="page" pagePath="page.tsx">
+                              <SegmentTrieNode>
+                              <Page>
+                                <HomePage>
+                                  <Page>
+                                    <HomePage>
+                                      <script
+                                        type="application/ld+json"
+                                        dangerouslySetInnerHTML={{__html:"{\"@contex..."}}
+-                                       data--h-bstatus="0OBSERVED"
+                                      >
+                                  <Page>
+                                    <HomePage>
+                                      <script
+                                        type="application/ld+json"
+                                        dangerouslySetInnerHTML={{__html:"{\"@contex..."}}
+-                                       data--h-bstatus="0OBSERVED"
+                                      >
+                                  <Page>
+                                    <HomePage>
+                                      <SkipLink>
+                                        <a
+                                          href="#main-content"
+                                          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 f..."
+-                                         data--h-bstatus="0OBSERVED"
+                                        >
++                                         تخطي إلى المحتوى الرئيسي
+                                  <Page>
+                                    <HomePage>
+                                      <SiteHeader>
+                                        <header
+                                          className="sticky top-0 z-40 w-full transition-all duration-300 bg-[#030404]..."
+-                                         data--h-bstatus="0OBSERVED"
+                                        >
+                                          <div
+                                            className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="flex items-center justify-between gap-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="shrink-0 flex items-center"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Logo variant="dark" isLink={true} priority={true}>
+                                                  <LinkComponent href="/" className="inline-fle..." ...>
+                                                    <a
+                                                      className="inline-flex items-center focus-visible:outline-none f..."
+                                                      aria-label="BABBADOO بابادو - الصفحة الرئيسية"
+                                                      ref={function}
+                                                      onClick={function onClick}
+                                                      onMouseEnter={function onMouseEnter}
+                                                      onTouchStart={function onTouchStart}
+                                                      href="/"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="inline-flex items-center shrink-0 select-none"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <img
+                                                          alt="BABBADOO بابادو"
+                                                          fetchPriority={undefined}
+                                                          loading={undefined}
+                                                          width={180}
+                                                          height={42}
+                                                          decoding="async"
+                                                          data-nimg="1"
+                                                          className="h-auto w-auto max-h-[46px] object-contain"
+                                                          style={{color:"transparent"}}
+                                                          sizes={undefined}
+                                                          srcSet={undefined}
+                                                          src="/brand/logo-dark.svg"
+                                                          ref={function}
+                                                          onLoad={function onLoad}
+                                                          onError={function onError}
+-                                                         data--h-bstatus="5PROCESSED"
+-                                                         data--h-bresult="clear"
+                                                        >
+                                                        ...
+                                              <nav
+                                                aria-label="التصفح الرئيسي"
+                                                className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <LinkComponent href="/" className="whitespace...">
+                                                  <a
+                                                    className="whitespace-nowrap shrink-0 transition-colors py-1 relat..."
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+                                                      className="absolute bottom-0 inset-x-0 h-0.5 bg-[#E7CD7B] rounde..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                <LinkComponent href="/about" className="whitespace...">
+                                                  <a
+                                                    className="whitespace-nowrap shrink-0 transition-colors py-1 relat..."
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/about"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                <LinkComponent href="/individuals" className="whitespace...">
+                                                  <a
+                                                    className="whitespace-nowrap shrink-0 transition-colors py-1 relat..."
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/individuals"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                <LinkComponent href="/businesses" className="whitespace...">
+                                                  <a
+                                                    className="whitespace-nowrap shrink-0 transition-colors py-1 relat..."
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/businesses"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                <LinkComponent href="/contact" className="whitespace...">
+                                                  <a
+                                                    className="whitespace-nowrap shrink-0 transition-colors py-1 relat..."
+                                                    ref={function}
+                                                    onClick={function onClick}
+                                                    onMouseEnter={function onMouseEnter}
+                                                    onTouchStart={function onTouchStart}
+                                                    href="/contact"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                              <div
+                                                className="flex items-center gap-3 shrink-0"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <_c href="/businesses" variant="primary" size="sm" ...>
+                                                  <LinkComponent href="/businesses" className="items-cent...">
+                                                    <a
+                                                      className="items-center justify-center transition-all duration-2..."
+                                                      ref={function}
+                                                      onClick={function onClick}
+                                                      onMouseEnter={function onMouseEnter}
+                                                      onTouchStart={function onTouchStart}
+                                                      href="/businesses"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     عرّفنا بنشاطك
+                                                <MobileNav>
+                                                  <div
+                                                    className="md:hidden"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <button
+                                                      ref={{current:null}}
+                                                      type="button"
+                                                      onClick={function onClick}
+                                                      aria-label="فتح القائمة الرئيسية"
+                                                      aria-expanded={false}
+                                                      aria-controls="mobile-nav-drawer"
+                                                      className="w-11 h-11 flex items-center justify-center rounded-[v..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <Icon name="menu" size={22}>
+                                                        <svg
+                                                          width={22}
+                                                          height={22}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <line
+                                                            x1="4"
+                                                            x2="20"
+                                                            y1="12"
+                                                            y2="12"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="4"
+                                                            x2="20"
+                                                            y1="6"
+                                                            y2="6"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="4"
+                                                            x2="20"
+                                                            y1="18"
+                                                            y2="18"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                  <Page>
+                                    <HomePage>
+                                      <main
+                                        id="main-content"
+                                        tabIndex={-1}
+                                        className="focus:outline-none"
+-                                       data--h-bstatus="0OBSERVED"
+                                      >
+                                        <Hero>
+                                          <section
+                                            className="relative pt-6 sm:pt-10 md:pt-14 pb-12 sm:pb-16 overflow-hidden"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <div
+                                                  className="lg:col-span-7 space-y-6 sm:space-y-8 text-start"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <div
+                                                    className="inline-flex items-center gap-2 text-xs font-medium text..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     بابادو
+                                                    <span
+                                                      aria-hidden="true"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     ·
+                                                    <span
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                  <h1
+                                                    className="font-fluid-h1 font-bold text-[#FFFFFF] text-balance lea..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   يومك فيه كتير… خلّيه أسهل
+                                                  <p
+                                                    className="font-fluid-body text-[#E0DDDC] max-w-xl leading-relaxed"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   بابادو منظومة بتقرّبك من الأنشطة والخدمات اللي حواليك، وبتساعد أصحا...
+                                                  <div
+                                                    className="flex flex-wrap items-center gap-3.5 pt-2"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <Button>
+                                                      <LinkComponent href="/about" className="inline-fle...">
+                                                        <a
+                                                          className="inline-flex items-center justify-center transitio..."
+                                                          ref={function}
+                                                          onClick={function onClick}
+                                                          onMouseEnter={function onMouseEnter}
+                                                          onTouchStart={function onTouchStart}
+                                                          href="/about"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
++                                                         اعرف بابادو
+                                                    <Button>
+                                                      <LinkComponent href="/businesses" className="inline-fle...">
+                                                        <a
+                                                          className="inline-flex items-center justify-center transitio..."
+                                                          ref={function}
+                                                          onClick={function onClick}
+                                                          onMouseEnter={function onMouseEnter}
+                                                          onTouchStart={function onTouchStart}
+                                                          href="/businesses"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
++                                                         عندك نشاط؟
+                                                <div
+                                                  className="lg:col-span-5 flex items-center justify-center"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <BrandAbstractArt>
+                                                    <div
+                                                      className="relative w-full max-w-[440px] aspect-square mx-auto f..."
+                                                      aria-hidden="true"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="absolute inset-0 rounded-full bg-[#E7CD7B]/5 blur-3xl"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                      <svg
+                                                        viewBox="0 0 400 400"
+                                                        className="w-full h-full relative z-10"
+                                                        fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <defs
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <linearGradient
+                                                            id="artGold"
+                                                            x1="0%"
+                                                            y1="0%"
+                                                            x2="100%"
+                                                            y2="100%"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <stop
+                                                              offset="0%"
+                                                              stopColor="#FFFFFF"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                            <stop
+                                                              offset="40%"
+                                                              stopColor="#E7CD7B"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                            <stop
+                                                              offset="100%"
+                                                              stopColor="#B57A34"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                          <radialGradient
+                                                            id="nodeGlow"
+                                                            cx="50%"
+                                                            cy="50%"
+                                                            r="50%"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <stop
+                                                              offset="0%"
+                                                              stopColor="#E7CD7B"
+                                                              stopOpacity="0.8"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                            <stop
+                                                              offset="100%"
+                                                              stopColor="#E7CD7B"
+                                                              stopOpacity="0"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                        <g
+                                                          stroke="#E7CD7B"
+                                                          strokeWidth="0.75"
+                                                          strokeOpacity="0.22"
+                                                          strokeDasharray="4 4"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <line
+                                                            x1="50"
+                                                            y1="100"
+                                                            x2="350"
+                                                            y2="100"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="50"
+                                                            y1="200"
+                                                            x2="350"
+                                                            y2="200"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="50"
+                                                            y1="300"
+                                                            x2="350"
+                                                            y2="300"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="100"
+                                                            y1="50"
+                                                            x2="100"
+                                                            y2="350"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="200"
+                                                            y1="50"
+                                                            x2="200"
+                                                            y2="350"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <line
+                                                            x1="300"
+                                                            y1="50"
+                                                            x2="300"
+                                                            y2="350"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                        <g
+                                                          stroke="url(#artGold)"
+                                                          strokeWidth="1.2"
+                                                          strokeOpacity="0.6"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <path
+                                                            d="M 100 100 L 200 200 L 300 200 L 300 300"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <path
+                                                            d="M 100 300 L 200 200 L 200 100"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <circle
+                                                            cx="100"
+                                                            cy="100"
+                                                            r="4"
+                                                            fill="#E7CD7B"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <circle
+                                                            cx="300"
+                                                            cy="200"
+                                                            r="4"
+                                                            fill="#E7CD7B"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <circle
+                                                            cx="300"
+                                                            cy="300"
+                                                            r="3.5"
+                                                            fill="#E7CD7B"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <circle
+                                                            cx="100"
+                                                            cy="300"
+                                                            r="3.5"
+                                                            fill="#E7CD7B"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                        <g
+                                                          transform="translate(140, 140)"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <rect
+                                                            x="0"
+                                                            y="0"
+                                                            width="120"
+                                                            height="120"
+                                                            rx="30"
+                                                            fill="#231F20"
+                                                            stroke="url(#artGold)"
+                                                            strokeWidth="2"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <path
+                                                            d="M 38 28 H 68 C 80 28 88 35 88 45 C 88 53 82 59 74 60 C ..."
+                                                            fill="none"
+                                                            stroke="url(#artGold)"
+                                                            strokeWidth="3.5"
+                                                            strokeLinejoin="round"
+                                                            className="animate-stroke-draw"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <path
+                                                            d="M 50 42 H 67 C 72 42 76 45 76 49 C 76 53 72 56 67 56 H ..."
+                                                            fill="#E7CD7B"
+                                                            fillOpacity="0.9"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <path
+                                                            d="M 50 66 H 69 C 74 66 78 69.5 78 74 C 78 78.5 74 82 69 8..."
+                                                            fill="#E7CD7B"
+                                                            fillOpacity="0.9"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                          <circle
+                                                            cx="61"
+                                                            cy="61"
+                                                            r="3"
+                                                            fill="#FFFFFF"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                        <circle
+                                                          cx="65"
+                                                          cy="140"
+                                                          r="2.5"
+                                                          fill="#E0DDDC"
+                                                          opacity="0.4"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                        <circle
+                                                          cx="330"
+                                                          cy="90"
+                                                          r="2"
+                                                          fill="#E0DDDC"
+                                                          opacity="0.4"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                        <circle
+                                                          cx="80"
+                                                          cy="245"
+                                                          r="3"
+                                                          fill="#E0DDDC"
+                                                          opacity="0.5"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                        <circle
+                                                          cx="340"
+                                                          cy="260"
+                                                          r="2.5"
+                                                          fill="#E0DDDC"
+                                                          opacity="0.45"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                        <circle
+                                                          cx="200"
+                                                          cy="70"
+                                                          r="3.5"
+                                                          fill="#E7CD7B"
+                                                          opacity="0.8"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                        <circle
+                                                          cx="200"
+                                                          cy="330"
+                                                          r="3.5"
+                                                          fill="#E7CD7B"
+                                                          opacity="0.8"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                              <div
+                                                className="mt-14 sm:mt-20 p-6 sm:p-8 rounded-[var(--radius-m)] bg-[#23..."
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <div
+                                                  className="max-w-3xl space-y-2.5"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <h2
+                                                    className="text-sm font-semibold text-[#E7CD7B] tracking-normal"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   ما هي بابادو؟
+                                                  <p
+                                                    className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   بابادو منظومة للسوق المحلي انطلقت من مدينة الزقازيق بمحافظة الشرقية...
+                                        <BrandPromiseSlider>
+                                          <section
+                                            className="py-12 sm:py-16 border-t border-[#231F20]"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="mb-8 sm:mb-10 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Heading level={2} kicker="ثلاث خطوات...">
+                                                  <div
+                                                    className="space-y-2.5"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+                                                      className="block text-xs sm:text-sm font-medium text-[#E7CD7B] t..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     ثلاث خطوات لتجربة يومية منظمة
+                                                    <h2
+                                                      className="font-fluid-h2 font-semibold tracking-normal text-[#FF..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     وعد بابادو
+                                              <Carousel label="وعد بابادو">
+                                                <div
+                                                  ref={{current:null}}
+                                                  className="relative w-full select-none group"
+                                                  role="region"
+                                                  aria-roledescription="carousel"
+                                                  aria-label="وعد بابادو"
+                                                  onKeyDown={function Carousel.useCallback[handleKeyDown]}
+                                                  tabIndex={0}
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <div
+                                                    ref={function bound dispatchSetState}
+                                                    className="overflow-hidden focus-visible:outline-none"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex touch-pan-y -ms-3 sm:-ms-4 md:-ms-5 pb-3"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="1 من 3"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+                                                                  className="flex items-center justify-between"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <span
+                                                                    className="text-xs font-semibold text-[#E7CD7B] tr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                  <div
+                                                                    className="w-2 h-2 rounded-full bg-[#E7CD7B]/40 gr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                <h3
+                                                                  className="text-xl sm:text-2xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 ألاقي
+                                                                <p
+                                                                  className="text-sm sm:text-base text-[#E0DDDC] leadi..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 طرق أوضح لاكتشاف المكان والخدمة المناسبة من حولك دون ...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="2 من 3"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+                                                                  className="flex items-center justify-between"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <span
+                                                                    className="text-xs font-semibold text-[#E7CD7B] tr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                  <div
+                                                                    className="w-2 h-2 rounded-full bg-[#E7CD7B]/40 gr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                <h3
+                                                                  className="text-xl sm:text-2xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 أفهم
+                                                                <p
+                                                                  className="text-sm sm:text-base text-[#E0DDDC] leadi..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 معلومات ومحتوى دقيق يساعدان على اتخاذ قرار الشراء وال...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="3 من 3"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+                                                                  className="flex items-center justify-between"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <span
+                                                                    className="text-xs font-semibold text-[#E7CD7B] tr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                  <div
+                                                                    className="w-2 h-2 rounded-full bg-[#E7CD7B]/40 gr..."
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                <h3
+                                                                  className="text-xl sm:text-2xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 أتحرك
+                                                                <p
+                                                                  className="text-sm sm:text-base text-[#E0DDDC] leadi..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 خطوة تالية واضحة وسريعة حسب نوع الخدمة المتاحة فعلًا ...
+                                                  <div
+                                                    className="sr-only"
+                                                    aria-live="polite"
+                                                    aria-atomic="true"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                  <div
+                                                    className="flex items-center justify-between mt-6 pt-2 border-t bo..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex items-center gap-2"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollPrev]}
+                                                        disabled={true}
+                                                        aria-label="السابق"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-right" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m9 18 6-6-6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollNext]}
+                                                        disabled={true}
+                                                        aria-label="التالي"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-left" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m15 18-6-6 6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                    <div
+                                                      className="flex items-center gap-1.5"
+                                                      role="tablist"
+                                                      aria-label="شرائح المعرض"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                    <button
+                                                      type="button"
+                                                      onClick={function Carousel.useCallback[togglePlayPause]}
+                                                      aria-label="تشغيل التمرير التلقائي"
+                                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <Icon name="play" size={14}>
+                                                        <svg
+                                                          width={14}
+                                                          height={14}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <polygon
+                                                            points="6 3 20 12 6 21 6 3"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                      <span
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       تشغيل
+                                        <AboutSnapshot>
+                                          <section
+                                            className="py-12 sm:py-16 border-t border-[#231F20]"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="p-8 sm:p-12 rounded-[var(--radius-l)] bg-[#231F20] border b..."
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <div
+                                                  className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transp..."
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                <div
+                                                  className="max-w-3xl space-y-5 text-start"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <span
+                                                    className="text-xs font-semibold text-[#E7CD7B] tracking-wide"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   حكايتنا باختصار
+                                                  <p
+                                                    className="font-fluid-h2 text-[#FFFFFF] leading-snug"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   بابادو تربط الناس بالسوق المحلي، وتساعد الأنشطة على تطوير حضورها ال...
+                                                  <div
+                                                    className="pt-2"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <Button>
+                                                      <LinkComponent href="/about" className="inline-fle...">
+                                                        <a
+                                                          className="inline-flex items-center justify-center font-medi..."
+                                                          ref={function}
+                                                          onClick={function onClick}
+                                                          onMouseEnter={function onMouseEnter}
+                                                          onTouchStart={function onTouchStart}
+                                                          href="/about"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <span
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
++                                                           اقرأ حكايتنا
+                                                          <Icon>
+                                                            <svg
+                                                              width={16}
+                                                              height={16}
+                                                              viewBox="0 0 24 24"
+                                                              fill="none"
+                                                              stroke="currentColor"
+                                                              strokeWidth={2}
+                                                              strokeLinecap="round"
+                                                              strokeLinejoin="round"
+                                                              className="shrink-0 inline-block"
+                                                              aria-hidden={true}
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <path
+                                                                d="m15 18-6-6 6-6"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                        <AudienceSlider>
+                                          <section
+                                            className="py-14 sm:py-20 border-t border-[#231F20]"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="mb-8 sm:mb-10 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Heading level={2} kicker="مسارات مخص...">
+                                                  <div
+                                                    className="space-y-2.5"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+                                                      className="block text-xs sm:text-sm font-medium text-[#E7CD7B] t..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     مسارات مخصصة لتلبية احتياج كل شريحة في السوق المحلي
+                                                    <h2
+                                                      className="font-fluid-h2 font-semibold tracking-normal text-[#FF..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     من نخدم؟
+                                              <Carousel label="المسارات و...">
+                                                <div
+                                                  ref={{current:null}}
+                                                  className="relative w-full select-none group"
+                                                  role="region"
+                                                  aria-roledescription="carousel"
+                                                  aria-label="المسارات والشرائح"
+                                                  onKeyDown={function Carousel.useCallback[handleKeyDown]}
+                                                  tabIndex={0}
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <div
+                                                    ref={function bound dispatchSetState}
+                                                    className="overflow-hidden focus-visible:outline-none"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex touch-pan-y -ms-3 sm:-ms-4 md:-ms-5 pb-3"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="1 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسار مخصص
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 للأفراد
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 اكتشاف الاختيارات القريبة وفهم ما هو متاح فعلًا قبل ا...
+                                                              <div
+                                                                className="pt-6 mt-4 border-t border-[#E7CD7B]/15"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <LinkComponent href="/individuals" ...>
+                                                                  <a
+                                                                    className="inline-flex items-center gap-2 text-xs ..."
+                                                                    ref={function}
+                                                                    onClick={function onClick}
+                                                                    onMouseEnter={function onMouseEnter}
+                                                                    onTouchStart={function onTouchStart}
+                                                                    href="/individuals"
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                    <span
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     تعرف على تجربة الأفراد
+                                                                    <Icon name="arrow-left" size={16}>
+                                                                      <svg
+                                                                        width={16}
+                                                                        height={16}
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        strokeWidth={2}
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        className="shrink-0 inline-block"
+                                                                        aria-hidden={true}
+-                                                                       data--h-bstatus="0OBSERVED"
+                                                                      >
+                                                                        <path
+                                                                          d="m15 18-6-6 6-6"
+-                                                                         data--h-bstatus="0OBSERVED"
+                                                                        >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="2 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسار مخصص
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 لأصحاب الأنشطة
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 تقديم رقمي أوضح وحضور منظم يساعد العملاء في الوصول إل...
+                                                              <div
+                                                                className="pt-6 mt-4 border-t border-[#E7CD7B]/15"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <LinkComponent href="/businesses" ...>
+                                                                  <a
+                                                                    className="inline-flex items-center gap-2 text-xs ..."
+                                                                    ref={function}
+                                                                    onClick={function onClick}
+                                                                    onMouseEnter={function onMouseEnter}
+                                                                    onTouchStart={function onTouchStart}
+                                                                    href="/businesses"
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                    <span
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     اكتشف مسار الأنشطة
+                                                                    <Icon name="arrow-left" size={16}>
+                                                                      <svg
+                                                                        width={16}
+                                                                        height={16}
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        strokeWidth={2}
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        className="shrink-0 inline-block"
+                                                                        aria-hidden={true}
+-                                                                       data--h-bstatus="0OBSERVED"
+                                                                      >
+                                                                        <path
+                                                                          d="m15 18-6-6 6-6"
+-                                                                         data--h-bstatus="0OBSERVED"
+                                                                        >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="3 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسار مخصص
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 لتطوير الهوية والمحتوى
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسار مستقل عن الانضمام للمنصة لإنتاج وتطوير هوية ومحت...
+                                                              <div
+                                                                className="pt-6 mt-4 border-t border-[#E7CD7B]/15"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <LinkComponent href="/businesse..." ...>
+                                                                  <a
+                                                                    className="inline-flex items-center gap-2 text-xs ..."
+                                                                    ref={function}
+                                                                    onClick={function onClick}
+                                                                    onMouseEnter={function onMouseEnter}
+                                                                    onTouchStart={function onTouchStart}
+                                                                    href="/businesses#branding"
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                    <span
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     تفاصيل تطوير الهوية
+                                                                    <Icon name="arrow-left" size={16}>
+                                                                      <svg
+                                                                        width={16}
+                                                                        height={16}
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        strokeWidth={2}
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        className="shrink-0 inline-block"
+                                                                        aria-hidden={true}
+-                                                                       data--h-bstatus="0OBSERVED"
+                                                                      >
+                                                                        <path
+                                                                          d="m15 18-6-6 6-6"
+-                                                                         data--h-bstatus="0OBSERVED"
+                                                                        >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="4 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسار مخصص
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 لجهات التعاون
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 ناقش معنا فرص التعاون والمبادرات المشتركة لتنمية وتسه...
+                                                              <div
+                                                                className="pt-6 mt-4 border-t border-[#E7CD7B]/15"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <LinkComponent href="/contact?t..." ...>
+                                                                  <a
+                                                                    className="inline-flex items-center gap-2 text-xs ..."
+                                                                    ref={function}
+                                                                    onClick={function onClick}
+                                                                    onMouseEnter={function onMouseEnter}
+                                                                    onTouchStart={function onTouchStart}
+                                                                    href="/contact?type=collab"
+-                                                                   data--h-bstatus="0OBSERVED"
+                                                                  >
+                                                                    <span
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     ناقش معنا فرصة تعاون
+                                                                    <Icon name="arrow-left" size={16}>
+                                                                      <svg
+                                                                        width={16}
+                                                                        height={16}
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        strokeWidth={2}
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        className="shrink-0 inline-block"
+                                                                        aria-hidden={true}
+-                                                                       data--h-bstatus="0OBSERVED"
+                                                                      >
+                                                                        <path
+                                                                          d="m15 18-6-6 6-6"
+-                                                                         data--h-bstatus="0OBSERVED"
+                                                                        >
+                                                  <div
+                                                    className="sr-only"
+                                                    aria-live="polite"
+                                                    aria-atomic="true"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                  <div
+                                                    className="flex items-center justify-between mt-6 pt-2 border-t bo..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex items-center gap-2"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollPrev]}
+                                                        disabled={true}
+                                                        aria-label="السابق"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-right" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m9 18 6-6-6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollNext]}
+                                                        disabled={true}
+                                                        aria-label="التالي"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-left" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m15 18-6-6 6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                    <div
+                                                      className="flex items-center gap-1.5"
+                                                      role="tablist"
+                                                      aria-label="شرائح المعرض"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                    <button
+                                                      type="button"
+                                                      onClick={function Carousel.useCallback[togglePlayPause]}
+                                                      aria-label="تشغيل التمرير التلقائي"
+                                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <Icon name="play" size={14}>
+                                                        <svg
+                                                          width={14}
+                                                          height={14}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <polygon
+                                                            points="6 3 20 12 6 21 6 3"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                      <span
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       تشغيل
+                                        <ValuesSlider>
+                                          <section
+                                            className="py-14 sm:py-20 border-t border-[#231F20]"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="mb-8 sm:mb-10 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Heading level={2} kicker="الأسس التي...">
+                                                  <div
+                                                    className="space-y-2.5"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+                                                      className="block text-xs sm:text-sm font-medium text-[#E7CD7B] t..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     الأسس التي نبني عليها كل قرار وواجهة في بابادو
+                                                    <h2
+                                                      className="font-fluid-h2 font-semibold tracking-normal text-[#FF..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     قيمنا ومبادئنا
+                                              <Carousel label="قيم ومبادئ...">
+                                                <div
+                                                  ref={{current:null}}
+                                                  className="relative w-full select-none group"
+                                                  role="region"
+                                                  aria-roledescription="carousel"
+                                                  aria-label="قيم ومبادئ بابادو"
+                                                  onKeyDown={function Carousel.useCallback[handleKeyDown]}
+                                                  tabIndex={0}
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <div
+                                                    ref={function bound dispatchSetState}
+                                                    className="overflow-hidden focus-visible:outline-none"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex touch-pan-y -ms-3 sm:-ms-4 md:-ms-5 pb-3"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="1 من 5"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                <h3
+                                                                  className="text-lg sm:text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 وضوح المعلومات والشروط
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 تقديم معلومات واضحة لا لبس فيها، وصريحة دون مبالغات أ...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="2 من 5"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                <h3
+                                                                  className="text-lg sm:text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 بساطة التجربة
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 تصميم خطوات واضحة ومباشرة تقلل التعقيد وتوفر وقت المس...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="3 من 5"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                <h3
+                                                                  className="text-lg sm:text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 احترام وقت الناس
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 الوصول السريع إلى المطلوب بأقل جهد ممكن وتجنب تشتيت ا...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="4 من 5"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                <h3
+                                                                  className="text-lg sm:text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 الاهتمام بقيمة النشاط الحقيقي
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 التركيز على القيمة الفعلية التي يقدمها صاحب النشاط لل...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="5 من 5"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <span
+                                                                  className="text-xs font-semibold text-[#E7CD7B] trac..."
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                <h3
+                                                                  className="text-lg sm:text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 تحسين مستمر مبني على التعلم
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 التطوير المستمر المستند إلى الملاحظات الحقيقية والاحت...
+                                                  <div
+                                                    className="sr-only"
+                                                    aria-live="polite"
+                                                    aria-atomic="true"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                  <div
+                                                    className="flex items-center justify-between mt-6 pt-2 border-t bo..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex items-center gap-2"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollPrev]}
+                                                        disabled={true}
+                                                        aria-label="السابق"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-right" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m9 18 6-6-6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollNext]}
+                                                        disabled={true}
+                                                        aria-label="التالي"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-left" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m15 18-6-6 6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                    <div
+                                                      className="flex items-center gap-1.5"
+                                                      role="tablist"
+                                                      aria-label="شرائح المعرض"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                    <button
+                                                      type="button"
+                                                      onClick={function Carousel.useCallback[togglePlayPause]}
+                                                      aria-label="تشغيل التمرير التلقائي"
+                                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <Icon name="play" size={14}>
+                                                        <svg
+                                                          width={14}
+                                                          height={14}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <polygon
+                                                            points="6 3 20 12 6 21 6 3"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                      <span
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       تشغيل
+                                        <RoadmapSlider>
+                                          <section
+                                            className="py-14 sm:py-20 border-t border-[#231F20]"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="mb-8 sm:mb-10 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Heading level={2} kicker="خطوات بناء...">
+                                                  <div
+                                                    className="space-y-2.5"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <span
+                                                      className="block text-xs sm:text-sm font-medium text-[#E7CD7B] t..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     خطوات بناء المنظومة بمراحل مدروسة تخدم مجتمعنا
+                                                    <h2
+                                                      className="font-fluid-h2 font-semibold tracking-normal text-[#FF..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
++                                                     ما نبنيه
+                                              <Carousel label="خارطة ما ن...">
+                                                <div
+                                                  ref={{current:null}}
+                                                  className="relative w-full select-none group"
+                                                  role="region"
+                                                  aria-roledescription="carousel"
+                                                  aria-label="خارطة ما نبنيه في بابادو"
+                                                  onKeyDown={function Carousel.useCallback[handleKeyDown]}
+                                                  tabIndex={0}
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <div
+                                                    ref={function bound dispatchSetState}
+                                                    className="overflow-hidden focus-visible:outline-none"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex touch-pan-y -ms-3 sm:-ms-4 md:-ms-5 pb-3"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="1 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <Chip variant="gold">
+                                                                    <span
+                                                                      className="inline-flex items-center text-xs font..."
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     قيد التطوير — يُعلن عند التفعيل
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 دليل الأنشطة والخدمات
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 دليل منظم للأنشطة والخدمات في المدينة يساعدك على البح...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="2 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <Chip variant="gold">
+                                                                    <span
+                                                                      className="inline-flex items-center text-xs font..."
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     قيد التطوير — يُعلن عند التفعيل
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مزايا واكتشافات خاصة
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 اكتشاف العروض والمزايا الموسمية الحقيقية من الأنشطة ا...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="3 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <Chip variant="gold">
+                                                                    <span
+                                                                      className="inline-flex items-center text-xs font..."
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     قيد التطوير — يُعلن عند التفعيل
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 مسارات الطلب والتوصيل
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 تسهيل خطوات الطلب المباشر والتوصيل المنظم للأنشطة الم...
+                                                      <div
+                                                        className="min-w-0 shrink-0 ps-3 sm:ps-4 md:ps-5 flex flex-col..."
+                                                        role="group"
+                                                        aria-roledescription="slide"
+                                                        aria-label="4 من 4"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <div
+                                                          className="h-full flex flex-col"
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <Card variant="interactive" className="h-full fle...">
+                                                            <div
+                                                              className="rounded-[var(--radius-m)] text-start relative..."
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                              <div
+                                                                className="space-y-4"
+-                                                               data--h-bstatus="0OBSERVED"
+                                                              >
+                                                                <div
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
+                                                                  <Chip variant="gold">
+                                                                    <span
+                                                                      className="inline-flex items-center text-xs font..."
+-                                                                     data--h-bstatus="0OBSERVED"
+                                                                    >
++                                                                     قيد التطوير — يُعلن عند التفعيل
+                                                                <h3
+                                                                  className="text-xl font-bold text-[#FFFFFF]"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 أدوات لإدارة حضور الأنشطة
+                                                                <p
+                                                                  className="text-sm text-[#E0DDDC] leading-relaxed"
+-                                                                 data--h-bstatus="0OBSERVED"
+                                                                >
++                                                                 لوحات تحكم وأدوات عملية تُمكّن التجار وأصحاب الخدمات ...
+                                                  <div
+                                                    className="sr-only"
+                                                    aria-live="polite"
+                                                    aria-atomic="true"
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                  <div
+                                                    className="flex items-center justify-between mt-6 pt-2 border-t bo..."
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <div
+                                                      className="flex items-center gap-2"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollPrev]}
+                                                        disabled={true}
+                                                        aria-label="السابق"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-right" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m9 18 6-6-6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                      <button
+                                                        type="button"
+                                                        onClick={function Carousel.useCallback[scrollNext]}
+                                                        disabled={true}
+                                                        aria-label="التالي"
+                                                        className="w-11 h-11 rounded-[var(--radius-s)] border border-[..."
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <Icon name="arrow-left" size={18}>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m15 18-6-6 6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                                    <div
+                                                      className="flex items-center gap-1.5"
+                                                      role="tablist"
+                                                      aria-label="شرائح المعرض"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                    <button
+                                                      type="button"
+                                                      onClick={function Carousel.useCallback[togglePlayPause]}
+                                                      aria-label="تشغيل التمرير التلقائي"
+                                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-..."
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <Icon name="play" size={14}>
+                                                        <svg
+                                                          width={14}
+                                                          height={14}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <polygon
+                                                            points="6 3 20 12 6 21 6 3"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                      <span
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       تشغيل
+                                        <ContactCta>
+                                          <section
+                                            className="py-14 sm:py-20 border-t border-[#231F20] bg-gradient-to-b from-..."
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="max-w-3xl mx-auto text-center space-y-6"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <h2
+                                                  className="font-fluid-h2 font-bold text-[#FFFFFF] text-balance"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 عندك نشاط أو فكرة تعاون؟
+                                                <p
+                                                  className="text-sm sm:text-base text-[#E0DDDC] max-w-xl mx-auto lead..."
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 ابعت لنا احتياجك، وحدد الطريقة المناسبة للتواصل معاك.
+                                                <div
+                                                  className="pt-2 flex justify-center"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <Button>
+                                                    <LinkComponent href="/contact" className="inline-fle...">
+                                                      <a
+                                                        className="inline-flex items-center justify-center transition-..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/contact"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <span
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
++                                                         تواصل معنا
+                                                        <Icon>
+                                                          <svg
+                                                            width={18}
+                                                            height={18}
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth={2}
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            className="shrink-0 inline-block"
+                                                            aria-hidden={true}
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                                            <path
+                                                              d="m15 18-6-6 6-6"
+-                                                             data--h-bstatus="0OBSERVED"
+                                                            >
+                                  <Page>
+                                    <HomePage>
+                                      <SiteFooter>
+                                        <footer
+                                          className="border-t border-[#E7CD7B]/20 bg-[#030404] text-[#E0DDDC] pt-14 pb-12"
+-                                         data--h-bstatus="0OBSERVED"
+                                        >
+                                          <div
+                                            className="babbadoo-container px-4 sm:px-6 lg:px-8"
+-                                           data--h-bstatus="0OBSERVED"
+                                          >
+                                            <div
+                                              className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pb-12 border..."
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="space-y-4 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <Logo>
+                                                  <LinkComponent href="/" className="inline-fle..." ...>
+                                                    <a
+                                                      className="inline-flex items-center focus-visible:outline-none f..."
+                                                      aria-label="BABBADOO بابادو - الصفحة الرئيسية"
+                                                      ref={function}
+                                                      onClick={function onClick}
+                                                      onMouseEnter={function onMouseEnter}
+                                                      onTouchStart={function onTouchStart}
+                                                      href="/"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <div
+                                                        className="inline-flex items-center shrink-0 select-none"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                        <img
+                                                          alt="BABBADOO بابادو"
+                                                          fetchPriority={undefined}
+                                                          loading="lazy"
+                                                          width={180}
+                                                          height={42}
+                                                          decoding="async"
+                                                          data-nimg="1"
+                                                          className="h-auto w-auto max-h-[46px] object-contain"
+                                                          style={{color:"transparent"}}
+                                                          sizes={undefined}
+                                                          srcSet={undefined}
+                                                          src="/brand/logo-dark.svg"
+                                                          ref={function}
+                                                          onLoad={function onLoad}
+                                                          onError={function onError}
+-                                                         data--h-bstatus="5PROCESSED"
+-                                                         data--h-bresult="clear"
+                                                        >
+                                                <p
+                                                  className="text-sm leading-relaxed text-[#E0DDDC]/80 max-w-sm"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحا...
+                                                <div
+                                                  className="flex items-center gap-2 text-xs text-[#E7CD7B] pt-1"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <Icon>
+                                                    <svg
+                                                      width={16}
+                                                      height={16}
+                                                      viewBox="0 0 24 24"
+                                                      fill="none"
+                                                      stroke="currentColor"
+                                                      strokeWidth={2}
+                                                      strokeLinecap="round"
+                                                      strokeLinejoin="round"
+                                                      className="shrink-0 inline-block"
+                                                      aria-hidden={true}
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <path
+                                                        d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                      <circle
+                                                        cx="12"
+                                                        cy="10"
+                                                        r="3"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
+                                                  <span
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
++                                                   انطلقت من الزقازيق، محافظة الشرقية
+                                              <div
+                                                className="space-y-3 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <span
+                                                  className="block text-sm font-semibold text-[#FFFFFF] tracking-normal"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 روابط سريعة
+                                                <ul
+                                                  className="space-y-2.5 text-sm"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <li
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <LinkComponent href="/" className="hover:text...">
+                                                      <a
+                                                        className="hover:text-[#E7CD7B] transition-colors inline-block..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       الرئيسية
+                                                  <li
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <LinkComponent href="/about" className="hover:text...">
+                                                      <a
+                                                        className="hover:text-[#E7CD7B] transition-colors inline-block..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/about"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       عن بابادو
+                                                  <li
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <LinkComponent href="/individuals" className="hover:text...">
+                                                      <a
+                                                        className="hover:text-[#E7CD7B] transition-colors inline-block..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/individuals"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       بابادو للأفراد
+                                                  <li
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <LinkComponent href="/businesses" className="hover:text...">
+                                                      <a
+                                                        className="hover:text-[#E7CD7B] transition-colors inline-block..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/businesses"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       بابادو للأنشطة
+                                                  <li
+-                                                   data--h-bstatus="0OBSERVED"
+                                                  >
+                                                    <LinkComponent href="/contact" className="hover:text...">
+                                                      <a
+                                                        className="hover:text-[#E7CD7B] transition-colors inline-block..."
+                                                        ref={function}
+                                                        onClick={function onClick}
+                                                        onMouseEnter={function onMouseEnter}
+                                                        onTouchStart={function onTouchStart}
+                                                        href="/contact"
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       تواصل معنا
+                                              <div
+                                                className="space-y-3 text-start"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <span
+                                                  className="block text-sm font-semibold text-[#FFFFFF] tracking-normal"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 التواصل والتحديثات
+                                                <p
+                                                  className="text-sm text-[#E0DDDC]/80 leading-relaxed"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 نرحب دائمًا باستفساراتكم ومناقشة أفكار التعاون لتطوير التجربة المحلية.
+                                                <div
+                                                  className="pt-2"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                  <LinkComponent href="/contact" className="inline-fle...">
+                                                    <a
+                                                      className="inline-flex items-center gap-2 text-sm text-[#E7CD7B]..."
+                                                      ref={function}
+                                                      onClick={function onClick}
+                                                      onMouseEnter={function onMouseEnter}
+                                                      onTouchStart={function onTouchStart}
+                                                      href="/contact"
+-                                                     data--h-bstatus="0OBSERVED"
+                                                    >
+                                                      <span
+-                                                       data--h-bstatus="0OBSERVED"
+                                                      >
++                                                       انتقل إلى صفحة التواصل
+                                                      <Icon>
+                                                        <svg
+                                                          width={16}
+                                                          height={16}
+                                                          viewBox="0 0 24 24"
+                                                          fill="none"
+                                                          stroke="currentColor"
+                                                          strokeWidth={2}
+                                                          strokeLinecap="round"
+                                                          strokeLinejoin="round"
+                                                          className="shrink-0 inline-block"
+                                                          aria-hidden={true}
+-                                                         data--h-bstatus="0OBSERVED"
+                                                        >
+                                                          <path
+                                                            d="m15 18-6-6 6-6"
+-                                                           data--h-bstatus="0OBSERVED"
+                                                          >
+                                            <div
+                                              className="pt-8 flex flex-col sm:flex-row items-center justify-between g..."
+-                                             data--h-bstatus="0OBSERVED"
+                                            >
+                                              <div
+                                                className="flex items-center gap-3"
+-                                               data--h-bstatus="0OBSERVED"
+                                              >
+                                                <span
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
+                                                <span
+                                                  aria-hidden="true"
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 ·
+                                                <span
+-                                                 data--h-bstatus="0OBSERVED"
+                                                >
++                                                 بابادو | كل حاجة… ببساطة
+                            ...
+                  ...
+
+
+
+    at div (<anonymous>:null:null)
+
+Next.js version: 15.5.29 (Webpack)

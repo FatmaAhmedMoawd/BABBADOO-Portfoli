@@ -1,0 +1,8 @@
+{
+  "name": "Remix Babbadoo-Portfolio",
+  "description": "A streamlined dashboard to organize, manage, and instantly trigger your favorite applications and daily workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

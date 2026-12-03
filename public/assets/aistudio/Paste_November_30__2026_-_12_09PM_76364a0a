@@ -1,0 +1,317 @@
+<!--
+طريقة الاستخدام (بالعربي):
+1) انسخي كل المحتوى من الخط الفاصل "=== BEGIN PROMPT ===" لحد "=== END PROMPT ===".
+2) في Antigravity: افتحي مجلد مشروع فاضي، شغّلي الـ Agent على وضع التخطيط (Planning)، والصقي البرومبت. لو فيه ملف الشعار الأصلي حطيه في public/brand قبل البداية.
+3) في Google AI Studio (Build): اختاري Next.js من الإعدادات (Settings) قبل ما تبعتي البرومبت.
+4) الأقسام اللي فيها [FILL] هي بياناتك. لو سبتيها، الأداة هتستخدم علامات "قيد التأكيد" ولن تخترع أي معلومة.
+5) النصوص العربية داخل البرومبت نصوص بذرية (Seed Copy) للمراجعة؛ كاتب المحتوى سيحسّنها لاحقًا.
+-->
+
+=== BEGIN PROMPT ===
+
+# BABBADOO — Corporate Portfolio Website · Master Build Prompt
+
+## 0. ROLE & MISSION
+
+You are a senior full-stack engineer, design-systems lead, and technical-SEO specialist. Build a **premium, fast, accessible, Arabic-first (RTL) corporate portfolio website** for **BABBADOO (بابادو)** — an early-stage company from Zagazig, Sharqia, Egypt.
+
+BABBADOO's official definition: *a local-market ecosystem that connects people with nearby activities, services, and opportunities, and helps businesses develop their presence and experience, so daily life becomes easier and clearer.* Tagline: **"Everything. Simply."** (Arabic: **كل حاجة… ببساطة**).
+
+The site is a **company profile + works showcase + contact path**. It is **NOT** an e-commerce store, ordering system, or app. Ordering, payment, memberships, and delivery are **planned** and must appear only as "announced when activated" — never as live features.
+
+Primary outcomes, in order: (1) a visitor understands what BABBADOO is, who it helps, and where it starts within 5 seconds; (2) trust and premium feel through craft, clarity and speed — never through invented numbers; (3) a working contact path; (4) top-tier technical SEO and Core Web Vitals; (5) content that a copywriter can edit later without touching components.
+
+## 1. NON-NEGOTIABLE RULES (read twice)
+
+1. **Never invent facts.** No fake numbers, clients, partners, testimonials, ratings, team names/counts, awards, addresses, phone numbers, prices, or dates. Missing data → use the fact registry (§3) with status `pending`, hide the section/element in production, and list it in `ASSETS_NEEDED.md`.
+2. **Never present planned features as live.** Use wording like «تُعلن عند تفعيلها». No "Download now" / "Order now" / «حمّل الآن» / «اطلب الآن» buttons until a real destination exists (flag-gated).
+3. **Brand name integrity.** Arabic: **بابادو** (exactly). Latin: **BABBADOO** (two B's at start, two O's at end). Never write Babbado, Babbdoo, Babado, بابادوو.
+4. **Logo integrity.** Use only the official logo files placed in `public/brand/`. Never redraw, retype, recolor, stretch, or re-create the logo with a font. If files are missing, fail the production build with a clear message and render a clearly-marked dev-only placeholder.
+5. **Colors:** pure black, white and gold only. **No blue, no brown tint** anywhere in the UI. Gold deep (#B57A34) is for gradients/depth only, never as a flat brown background.
+6. **AI-generated imagery** is allowed only as clearly labeled illustrative visuals («تصور توضيحي») and never as proof of a client, partner, location, or result. Prefer pure CSS/SVG brand art for the hero to keep weight low.
+7. **Hidden > empty.** Incomplete sections are hidden in production, never filled with lorem ipsum, never shown as blank pages in navigation.
+8. **No audio autoplay.** The brand sound signature is not implemented in this version.
+9. **Pricing, membership packages, "Founder Merchant Program", and the "100 emerging brands initiative"** are internal drafts → behind flags (default OFF). They are two separate programs; never merge or cross-reference them.
+10. **If a requirement can't be verified** (e.g., you can't run Lighthouse), say so explicitly in `QA_REPORT.md` under "Not verified". Do not claim passing results you did not observe.
+
+## 2. TECH STACK (decisions already made — don't re-litigate)
+
+- **Next.js (latest stable) — App Router**, **React** latest stable, **TypeScript strict**.
+- Static-first: pages are SSG/ISR. React Server Components by default; `"use client"` only for small islands (slider, mobile nav, contact form, reveal-on-scroll).
+- **Tailwind CSS** (latest stable) with design tokens as CSS variables. **Logical properties only** (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) — never `left/right/ml/mr` — so RTL is native and LTR (English) can be added later.
+- Fonts via `next/font/google`: **IBM Plex Sans Arabic** (weights 300/400/500/700, subsets: arabic, latin) as the primary; **Plus Jakarta Sans** for Latin display (weights 400/500/700). `display: swap`, preload only what's above the fold, use `adjustFontFallback`/size-adjust to avoid CLS.
+- Carousel: **Embla Carousel** (`embla-carousel-react` + autoplay plugin) with `direction: 'rtl'`. Progressive enhancement: the track must already work as a CSS scroll-snap list before hydration.
+- Validation: **zod**. Utility: `clsx`. Icons: a small set of hand-optimized inline SVGs (≤ 12) — no icon-font, no full icon library.
+- Animation: **CSS + IntersectionObserver** only. No GSAP/Three.js/Lottie. (Framer Motion only if you can prove it stays in a lazy island under budget — default: don't use it.)
+- Testing/QA: **Playwright** (viewport matrix + screenshots), **@axe-core/playwright**, **Lighthouse CI**, ESLint + **Steiger** (the official FSD linter) — if Steiger can't be installed, use `eslint-plugin-boundaries` configured to the FSD import rules.
+- Package manager: pnpm (fallback npm). Node LTS.
+- Hosting-agnostic. Provide `README` notes for Vercel and Firebase App Hosting. No vendor lock-in code.
+
+## 3. FACT REGISTRY (single source of truth)
+
+Create `src/shared/content/facts.ts`. Every factual claim used anywhere in UI/SEO must come from here.
+
+```ts
+export type FactStatus = 'confirmed' | 'proposed' | 'pending' | 'do-not-publish';
+export const facts = {
+  brandNameAr:   { value: 'بابادو', status: 'confirmed' },
+  brandNameLatin:{ value: 'BABBADOO', status: 'confirmed' },
+  taglineAr:     { value: 'كل حاجة… ببساطة', status: 'proposed' }, // translation of "Everything. Simply."
+  taglineEn:     { value: 'Everything. Simply.', status: 'confirmed' },
+  city:          { value: 'الزقازيق', status: 'confirmed' },
+  governorate:   { value: 'الشرقية', status: 'confirmed' },
+  country:       { value: 'مصر', status: 'confirmed' },
+  founderName:   { value: 'زياد عبدالمحسن جودة', status: 'pending' }, // spelling/publication approval needed
+  legalName:     { value: null, status: 'pending' },
+  commercialReg: { value: null, status: 'pending' },
+  address:       { value: null, status: 'pending' },   // city-level only until confirmed
+  phone:         { value: null, status: 'pending' },
+  whatsapp:      { value: null, status: 'pending' },
+  email:         { value: null, status: 'pending' },
+  domain:        { value: null, status: 'pending' },   // sources conflict (.net vs .app) — do NOT guess
+  socials:       { value: [], status: 'pending' },
+  worksApproved: { value: [], status: 'pending' },     // zero approved works at the moment
+  pricing:       { value: null, status: 'do-not-publish' },
+  foundersProgram:{ value: null, status: 'do-not-publish' },
+  emergingBrandsInitiative:{ value: null, status: 'do-not-publish' },
+} as const;
+```
+
+Rule: a UI component that needs a `pending` / `do-not-publish` fact must render nothing (or the safe fallback) in production, and the dev overlay must warn.
+
+## 4. BRAND SYSTEM
+
+### 4.1 Design tokens (CSS variables in `src/app/styles/tokens.css`)
+
+```css
+:root{
+  --c-bg:#030404;            /* primary black (Midnight) */
+  --c-surface:#231F20;       /* charcoal layers/cards */
+  --c-gold-light:#E7CD7B;    /* accents, small headings, hairlines */
+  --c-gold-deep:#B57A34;     /* depth in gradients ONLY */
+  --c-white:#FFFFFF;
+  --c-neutral:#E0DDDC;       /* light sections / calm surfaces */
+  --grad-gold:linear-gradient(135deg,var(--c-gold-light),var(--c-gold-deep));
+  --text-on-dark:#FFFFFF;
+  --text-muted-on-dark:color-mix(in srgb,var(--c-neutral) 72%,transparent);
+  --text-on-light:#030404;
+  --radius-s:8px; --radius-m:14px; --radius-l:22px;
+  --container:min(1240px,100% - clamp(32px,8vw,96px));
+  --space-section:clamp(64px,9vw,128px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+```
+Rules: no blue/brown hues; derive extra tints only by mixing the tokens above with white/black. Verify every text/background pair ≥ **4.5:1** (≥ 3:1 for large text and UI boundaries). Gold-on-black text is fine for headings/labels; do not set long body text in gold.
+
+### 4.2 Typography (Arabic needs air)
+- Body: IBM Plex Sans Arabic 400, `line-height: 1.8`; headings 500/700, `line-height: 1.3`.
+- Fluid scale with `clamp()`: h1 `clamp(2rem, 1.1rem + 3.6vw, 4rem)`, h2 `clamp(1.5rem, 1rem + 2vw, 2.5rem)`, body `clamp(1rem, .95rem + .25vw, 1.125rem)`.
+- No letter-spacing on Arabic text (it breaks letter joining). Latin uppercase labels may use `letter-spacing: .12em`.
+- Embedded Latin (brand name) → `<span lang="en" dir="ltr">`. Phone numbers → `dir="ltr"` + `tel:` links.
+
+### 4.3 Composition & feel
+- One clear headline per section, generous negative space, a strong lead visual, deliberate hierarchy from intro to detail. Depth, texture and light via gradients, hairlines (1px gold-light @ 20–40% opacity) and layered charcoal surfaces — not clutter.
+- Premium = restraint. Reference lessons from top corporate sites: one idea per screen (calm minimalism), a consistent design system (tokens + shared components), speed treated as a design feature, mobile-first, accessible contrast, honest proof instead of adjectives, purposeful (never decorative) motion.
+- Hero visual: **abstract brand art** built with CSS/SVG (monogram "B" outline, fine gold line grid that "organizes" scattered dots into order — a metaphor for "organizing details"). **No fake app screenshots or UI mockups.**
+- Optional low-weight watermark of the monogram at ≤ 6% opacity in section backgrounds.
+
+### 4.4 Motion
+- Reveal: fade + translate (12–16px), 400–600ms, `--ease`, once per element, via IntersectionObserver + CSS classes.
+- Short SVG stroke-draw on the hero monogram (≤ 1.2s) — skipped for reduced motion.
+- No parallax, no scroll-jacking, no auto-playing video. Everything wrapped in `@media (prefers-reduced-motion: no-preference)`.
+
+### 4.5 Voice
+Confident but warm; premium craft with easy language. Egyptian-flavored Arabic in marketing copy, simplified Modern Standard Arabic for formal/legal text. Start from what the reader cares about, use concrete verbs. Forbidden wording is enforced by `check:content` (§13).
+
+## 5. ARCHITECTURE — Feature-Sliced Design (FSD) on Next.js App Router
+
+Follow FSD strictly: layers `app → pages → widgets → features → entities → shared`; a module may import **only from layers below it**; slices on the same layer don't import each other; every slice exposes a **public API via `index.ts`**; segments: `ui`, `model`, `api`, `lib`, `config`, `assets`.
+
+Next.js + FSD integration (documented FSD approach):
+- Root **`/app`** = Next.js routing only (thin `page.tsx`, `layout.tsx`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `not-found.tsx`, `api/contact/route.ts`). Each `page.tsx` only re-exports/composes from `src/pages/*` and provides `generateMetadata`.
+- **`src/app`** = FSD app layer (providers, global styles, tokens, fonts, metadata base, analytics stub).
+- **`src/pages`** = FSD pages layer. To stop Next.js from treating it as the Pages Router, create an **empty root `/pages` folder** with a `README.md` explaining why. If that conflicts with the toolchain, rename the FSD layer to `src/views` and document the deviation in `ARCHITECTURE.md`.
+- Path alias `@/*` → `src/*`.
+
+```
+/app                      # Next routing shell (thin)
+/pages                    # intentionally empty (see above)
+/public/brand             # official logo files (DO NOT redraw)
+/scripts                  # check-content.ts, check-assets.ts
+/src
+  /app                    # providers, styles/tokens.css, fonts.ts, metadata
+  /pages
+    /home /about /individuals /businesses /work /contact   (ui + model + index.ts)
+  /widgets
+    /site-header /site-footer /hero /brand-promise-slider /audience-slider
+    /values-slider /roadmap-slider /about-snapshot /works-showcase /contact-cta
+  /features
+    /carousel            # Embla wrapper: ui, model, lib (a11y, rtl, autoplay rules)
+    /contact-form        # ui, model (zod schema), api
+    /mobile-nav /reveal-on-scroll /skip-link
+  /entities
+    /audience /value /roadmap-item /project (work) /fact
+  /shared
+    /ui                  # Button, Container, Section, Heading, Card, Chip, Icon, Logo, Picture
+    /lib                 # cn, seo (jsonld builders), a11y, env
+    /config              # site.ts, flags.ts, nav.ts, breakpoints.ts
+    /content/ar          # site, home, about, individuals, businesses, work, contact, legal, faq (typed)
+    /content/facts.ts
+```
+Also create: `ARCHITECTURE.md` (layer map + import rules + how to add a slice), and configure the linter so a violation **fails CI**.
+
+### 5.1 Feature flags (`src/shared/config/flags.ts`) — defaults
+```ts
+export const flags = {
+  showWorks: false,              // true only when ≥1 approved, documented work exists
+  showEmergingBrands: false,     // initiative is internal draft
+  showPricing: false,
+  showAppDownloads: false,
+  showEnglish: false,            // i18n-ready, Arabic only now
+  showLegalPages: false,         // privacy/terms drafts hidden until finalized
+  contactFormEnabled: false,     // if false → show confirmed fallback channel only
+} as const;
+```
+Hidden pages/sections: omit from nav, sitemap, and internal links; routes return 404 (or `noindex` in preview).
+
+## 6. SITE MAP, SECTIONS & SEED COPY
+
+Navigation (RTL order): **الرئيسية • عن بابادو • بابادو للأفراد • بابادو للأنشطة • أعمالنا (flag) • تواصل معنا**. Header CTA: «عرّفنا بنشاطك». Never show an empty page in navigation.
+
+Routes (short Latin slugs for stability): `/`, `/about`, `/individuals`, `/businesses`, `/work` (flag), `/contact`.
+
+> All Arabic below is **seed copy** from the approved brief — mark each block `source: 'brief'` or `source: 'seed'` in the content files; the copywriter will refine for SEO later. Do not add numeric or superlative claims.
+
+### 6.1 Home (`/`)
+1. **Header** — logo (official file), nav, CTA. Sticky with subtle blur after scroll; solid on mobile. Mobile: full-screen drawer, focus-trapped, `Esc` closes, 44px targets.
+2. **Hero**
+   - H1: `يومك فيه كتير… خلّيه أسهل`
+   - Description: `بابادو منظومة بتقرّبك من الأنشطة والخدمات اللي حواليك، وبتساعد أصحاب الأنشطة يقدموا قيمتهم بشكل أوضح. بنبدأ من الزقازيق، وبنطوّر تجربة تنظم الاكتشاف والخطوة اللي بعده.`
+   - Primary button: `اعرف بابادو` → `/about`. Secondary: `عندك نشاط؟` → `/businesses`.
+   - Visual: abstract brand art (§4.3). The H1 is the LCP element (no heavy hero image).
+   - Add a visible, plain-language **definition block** right below (40–60 words) answering "ما هي بابادو؟" — good for readers and for AI/answer engines.
+3. **Brand promise slider** (3 cards): `ألاقي` — طرق أوضح لاكتشاف المكان والخدمة المناسبة. `أفهم` — معلومات ومحتوى يساعدان على الاختيار. `أتحرك` — خطوة تالية واضحة حسب الخدمة المتاحة فعلًا.
+4. **About snapshot** — short blurb: `بابادو تربط الناس بالسوق المحلي، وتساعد الأنشطة على تطوير حضورها الرقمي. نبدأ من الزقازيق، برؤية لتجربة يومية أبسط وأكثر وضوحًا.` + link «اقرأ حكايتنا».
+5. **Audience slider (replaces the "four stacked cards")** — 4 cards: **للأفراد** (اكتشاف الاختيارات القريبة وفهم ما هو متاح فعلًا) · **لأصحاب الأنشطة** (تقديم رقمي أوضح وحضور منظم) · **لتطوير الهوية والمحتوى** (مسار مستقل عن الانضمام للمنصة) · **لجهات التعاون** («ناقش معنا فرصة تعاون» — بدون شعارات أو أسماء توحي باتفاق قائم). Each card → its page/anchor.
+6. **Values slider** (5 cards): وضوح المعلومات والشروط · بساطة التجربة · احترام وقت الناس · الاهتمام بقيمة النشاط الحقيقي · تحسين مستمر مبني على التعلم.
+7. **Roadmap slider — "ما نبنيه"** (4 cards, each with a visible status chip `قيد التطوير — يُعلن عند التفعيل`): دليل الأنشطة · مزايا وخصومات · مسارات الطلب والتوصيل · أدوات لإدارة الأنشطة. No dates, no coverage claims, no screenshots.
+8. **Works showcase** — rendered only if `flags.showWorks && facts.worksApproved.length>0`.
+9. **Contact CTA band** — `عندك نشاط أو فكرة تعاون؟ ابعت لنا احتياجك، وحدد الطريقة المناسبة للتواصل معاك.` + button → `/contact`.
+10. **Footer** — logo, short blurb, nav, confirmed channels only, `بابادو | كل حاجة… ببساطة`, © year, legal links only if `showLegalPages`.
+
+### 6.2 About (`/about`)
+- **Story (proposed wording):** `كل يوم فيه احتياجات صغيرة بتاخد وقت أكبر من المفروض: مكان ندور عليه، خدمة عايز تفهم تفاصيلها، أو منتج مش عارف تلاقيه فين. وفي المقابل، فيه أنشطة عندها قيمة حقيقية لكن محتاجة تعرضها بشكل أوضح. من هنا بتتبنى بابادو: منظومة تقرّب الطرفين، وتنظم المعلومة، وتسهّل الخطوة اللي بعدها.`
+- **Vision (approved):** `أن تساهم بابادو في تطوير أسلوب حياة الناس في مصر بمنظومة رقمية تسهّل الوصول للأنشطة التجارية والخدمات والاحتياجات اليومية.`
+- **Mission (approved):** `نربط الأفراد بالأنشطة والخدمات القريبة من خلال تجربة واضحة ومنظمة، ونساعد الأنشطة التجارية في تطوير حضورها الرقمي ووصولها للعملاء.`
+- **Where we start:** الزقازيق، محافظة الشرقية. Expansion is a future vision tied to readiness — never stated as current coverage.
+- **Values** (see 6.1 #6). **Founder note** only if `facts.founderName.status==='confirmed'` plus an approved photo/text. **No team section** (names/counts unconfirmed).
+
+### 6.3 Individuals (`/individuals`)
+Explain how the ecosystem makes discovery easier; the difference between browsing and membership; what is available **now**. App/service button only with a verified link (`flags.showAppDownloads`). Seed line: `نشرح لك الاختيارات القريبة منك بوضوح، وتعرف ما هو متاح فعلًا قبل ما تتحرك.` `[WRITER-REVIEW]`
+
+### 6.4 Businesses (`/businesses`)
+Two **independent paths** with their own description and next step (so a business never assumes a design request means automatic platform membership): **(A) اهتمام بالانضمام لبابادو** · **(B) تطوير الهوية والمحتوى** (هوية بصرية، تصميم ومحتوى، تصوير وفيديو، تسويق — "بحسب الخدمة المتاحة والاتفاق"). Section heading: `قيمة نشاطك تستحق تظهر بوضوح.` Text: `عرّفنا بنشاطك وهدفك، ونناقش معاك المسار المناسب: الاهتمام بالانضمام لبابادو، أو احتياج لتطوير الهوية والمحتوى بحسب الخدمة المتاحة والاتفاق.` Button: `عرّفنا بنشاطك` → `/contact?type=business`. Do not show prices, deliverable counts, or "free" offers.
+
+### 6.5 Work (`/work`) — flag-gated
+Grid/slider of project cards + a case-study template. A project may render only if all required fields exist: business name & sector, specific need, Babbadoo's exact role, deliverables actually delivered, date, original-work images, **permission to display name/logo/images**, and a status label from: `عمل منفذ` · `تصور إبداعي` · `موكاب توضيحي` · `منشور`. Case-study fields: الاحتياج · الفكرة · دورنا · المخرجات · النتيجة (omit if no proof — never invent a business impact). Illustrative items go in a separate section titled `تصورات إبداعية` with an explicit note. **Forbidden here:** "our partners" logo strips, invented testimonials/ratings/growth %, AI images implying real photography, fake app screens implying real customers.
+
+### 6.6 Contact (`/contact`)
+- Heading `تواصل معنا`; text: `عندك نشاط أو فكرة تعاون؟ ابعت لنا احتياجك، وحدد الطريقة المناسبة للتواصل معاك.`
+- Form fields (minimal): الاسم · وسيلة تواصل واحدة (هاتف أو بريد) · اسم النشاط (اختياري) · المدينة · نوع الطلب (اهتمام بالانضمام / تطوير هوية ومحتوى / فكرة تعاون / استفسار آخر) · وصف مختصر. **Never ask for ID, commercial register, or tax card here.**
+- States: success `وصلت رسالتك. فريق بابادو هيراجعها ويتواصل معاك على الوسيلة اللي سجلتها.` · field error `اكتب وسيلة تواصل صحيحة عشان نقدر نرد عليك.` · send failure `الرسالة ما اتبعتتش. حاول مرة تانية أو استخدم وسيلة التواصل الظاهرة.` **Never show a response-time promise.**
+- Implementation: Route Handler `POST /api/contact`, zod validation (client + server), honeypot + time-trap, per-IP rate limit hook, destination from `CONTACT_DESTINATION` env, **no PII in logs**. If env/destination is missing or `flags.contactFormEnabled=false` → do **not** simulate success; show only the confirmed fallback channel (or a neutral "قناة التواصل قيد التجهيز" note) and hide the form.
+
+### 6.7 404 and legal
+Friendly Arabic 404 with links home/contact. Privacy/Terms: scaffold behind `flags.showLegalPages`, content `[PENDING LEGAL]`, `noindex`.
+
+## 7. SLIDER SPECIFICATION (reusable `features/carousel`)
+
+Goal: replace stacked card blocks with a professional, controllable carousel used in the Home sections above (and Works when enabled).
+
+- **Layout:** one card per slide. Visible per viewport with a deliberate **peek** of the next card so users know it scrolls: mobile ≈ 1.08 · tablet ≈ 2.1 · laptop ≈ 3.2 · wide desktop ≈ 3.5–4. Gap `clamp(12px,2vw,24px)`. Cards equal height. Align start, `containScroll: 'trimSnaps'`.
+- **RTL:** `direction: 'rtl'`; "next" moves visually toward the left. Arrow icons are mirrored. Keyboard: `ArrowLeft` = next, `ArrowRight` = previous (RTL), `Home`/`End` jump.
+- **Autoplay (configurable constants in `features/carousel/model/config.ts`):**
+  - `AUTOPLAY_MS = 5000` default (**do not go below 4000** — Arabic copy needs reading time; 2000 ms fails readability/accessibility. The constant is exposed so it can be changed intentionally).
+  - Autoplay **starts only when** the carousel is ≥ 60% in view and the tab is visible; it **stops** on hover, keyboard focus-within, pointer/touch down, drag, and once the user interacts (`stopOnInteraction`), and **never runs** when `prefers-reduced-motion: reduce`.
+  - A visible **Pause/Play** button (Arabic labels `إيقاف مؤقت` / `تشغيل`) is mandatory (WCAG 2.2.2).
+- **Controls:** prev/next buttons (44×44, gold-hairline), dots/progress (buttons with `aria-current`), swipe/drag, mouse wheel disabled, snap points.
+- **Accessibility:** wrapper `role="region"` + `aria-roledescription="carousel"` + `aria-label`; each slide `role="group"` + `aria-roledescription="slide"` + `aria-label="n من N"`; live region `aria-live="off"` while autoplaying and `"polite"` when paused/manual; off-screen slides remain focusable only when visible (use `inert` or tabindex management so keyboard users aren't trapped in hidden slides).
+- **Performance:** the carousel code is a client island loaded with `next/dynamic` where appropriate; no layout shift (reserve height; fixed aspect or `min-height`); only the first slide's images are eager.
+- **No-JS / pre-hydration:** a native `overflow-x:auto; scroll-snap-type:inline mandatory` row that already looks intentional.
+
+## 8. RESPONSIVE SPECIFICATION (treat laptop screens as first-class — a past build failed here)
+
+Mobile-first. Container `var(--container)`. Fluid type/spacing with `clamp()`. Use `svh/dvh` (never plain `100vh`) and **container queries** for cards. Hover effects only under `@media (hover:hover)`. Honor safe-area insets. All icons that imply direction are mirrored in RTL.
+
+**Required viewport test matrix** (Playwright; screenshot each; fix before delivery):
+- Mobile: 360×640 · 375×667 · 390×844 · 412×915 · 430×932
+- Tablet: 768×1024 · 820×1180 · 1024×768 (landscape) · 1180×820
+- **Laptop (critical):** 1280×720 · **1366×768** · 1440×900 · 1536×864 · and **short-height cases 1280×600 and 1366×625** (Windows laptops at 125–150% scaling have ~600px usable height)
+- Desktop: 1920×1080 · 2560×1440 (content capped by the container; no stretched layouts)
+
+Acceptance per viewport: no horizontal scroll (`documentElement.scrollWidth <= innerWidth`); header + H1 + primary CTA visible above the fold on **360×640 and 1366×768**; tap targets ≥ 44px; no text clipped, overlapped or < 16px on mobile; images never distort; slider peek visible; focus ring visible; no sticky element covering more than 15% of the viewport height on short screens (shrink the header on `max-height: 700px`).
+
+## 9. PERFORMANCE BUDGET (hard gates)
+
+Targets on mobile (Lighthouse mobile profile, throttled): **Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100**; **LCP ≤ 2.0 s · INP ≤ 200 ms · CLS ≤ 0.05 · TBT ≤ 150 ms**. First-load JS ≤ **120 kB gzip** on Home; total transferred ≤ **800 kB** above the fold + lazy.
+- Server Components by default; keep client islands tiny; dynamic-import non-critical islands; no unused deps; run bundle analyzer and record results.
+- Images: `next/image`, AVIF/WebP, explicit `width/height`, correct `sizes`, quality 70–75, `priority`/`fetchPriority="high"` only for the real LCP element, lazy for everything else. SVG optimized (SVGO), logo inlined or served as optimized SVG.
+- Fonts: `next/font` only; limit weights; subset; `display: swap`; preconnect none (self-hosted by next/font).
+- No render-blocking third-party scripts. Analytics (if any) via `next/script` `strategy="lazyOnload"` behind an env flag, default OFF.
+- Cache: immutable long-cache for static assets; sensible `Cache-Control` for HTML; enable compression.
+- Avoid CLS: reserve space for slider, images, fonts; no late-injected banners.
+
+## 10. ACCESSIBILITY (WCAG 2.2 AA minimum)
+
+`<html lang="ar" dir="rtl">`; semantic landmarks (`header/nav/main/footer`), one `h1` per page with logical heading order; **skip link** «تخطي إلى المحتوى الرئيسي»; visible `:focus-visible` ring (gold-light, ≥ 3:1) on every interactive element; full keyboard operability (mobile menu focus-trap, `Esc`, carousel keys); contrast ≥ 4.5:1; no information by color alone; target size ≥ 44px; reflow at 400% zoom without 2D scrolling; text resizable to 200%; honest Arabic `alt` text (decorative art `alt=""` + `aria-hidden`); forms with real `<label>`s, `aria-invalid`, `aria-describedby`, error summary with `aria-live="polite"`; `prefers-reduced-motion` and `prefers-contrast` respected; video (if ever added) captioned. Run axe via Playwright on every page/viewport — zero serious/critical violations.
+
+## 11. SEO + AI-SEARCH (GEO)
+
+- **Metadata API** per page: unique Arabic `title` (≤ ~60 chars) and `description` (≤ ~155 chars), `canonical`, `metadataBase`, Open Graph (`locale: ar_EG`) + Twitter card, and a generated `opengraph-image` (Arabic font loaded in the OG route).
+- Seed titles `[WRITER-REVIEW]`: Home `بابادو | كل حاجة… ببساطة — منظومة للسوق المحلي من الزقازيق` · About `عن بابادو | الحكاية والرؤية والرسالة` · Individuals `بابادو للأفراد | اكتشف الأنشطة والخدمات القريبة` · Businesses `بابادو للأنشطة | حضور رقمي أوضح لنشاطك` · Contact `تواصل مع بابادو`.
+- **Structured data (JSON-LD), only what is true:** `Organization` (name Arabic, `alternateName` Latin, url, logo, `sameAs` = confirmed profiles only, `address` = city-level `addressLocality: الزقازيق`, `addressRegion: الشرقية`, `addressCountry: EG`), `WebSite`, `BreadcrumbList` on inner pages. **Do NOT add** `LocalBusiness` until a full address is confirmed, and **never** add `Review`, `AggregateRating`, or `FAQPage` unless a real visible FAQ exists.
+- `sitemap.ts` (only published routes), `robots.ts` (allow all; `Disallow` for preview/staging via env), `noindex` for hidden/draft pages and non-production deployments, clean canonical URLs, no duplicate paths (trailing-slash policy fixed).
+- Content for answer engines: answer-first intro paragraphs, a clear "ما هي بابادو؟" definition, descriptive headings, plain-language short paragraphs, consistent brand/entity naming (Arabic + Latin) across title, schema, footer and copy; optional `/llms.txt` summarizing the company and key pages (low priority).
+- i18n-ready now (content keyed by locale, `lang`/`dir` from config) but Arabic-only; when English is enabled later: `/en` prefix + `hreflang` + translated metadata.
+- Internal linking: every page links to Contact and to its sibling audience page; descriptive anchor text (no "اضغط هنا").
+- Non-code checklist for the human (put in `README`): Google Search Console + Bing Webmaster verification, Google Business Profile (when address confirmed), consistent name/address/phone across profiles.
+
+## 12. SECURITY & PRIVACY
+
+Security headers via `next.config`: strict CSP (nonce or hashes; no `unsafe-inline` scripts), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (disable camera/mic/geolocation), `frame-ancestors 'none'`. Validate and sanitize all inputs server-side; no secrets in the client bundle; `.env.example` with `CONTACT_DESTINATION`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_ANALYTICS_ID` (all optional). No cookies unless needed; if analytics is enabled later, add consent logic.
+
+## 13. CONTENT LAYER & COPYWRITER HANDOFF
+
+- All copy lives in `src/shared/content/ar/*.ts` (typed). **No hard-coded strings in components.** Every item carries `{ text, source: 'brief' | 'seed' | 'writer', status }`.
+- `scripts/check-content.ts` runs in CI and `prebuild` and **fails the build** if it finds: (a) any rendered `pending` / `TODO` / `[FILL]` / lorem text in production; (b) forbidden claim patterns: `نضمن`, `مضمون`, `الأفضل`, `رقم 1`, `الأول في`, `آلاف`, `24/7`, `٢٤/٧`, `نسيطر`, `حمّل الآن`, `اطلب الآن`, `خصم على كل`; (c) a number adjacent to `عميل|شريك|تاجر|%` without a linked confirmed fact; (d) wrong brand spellings; (e) missing logo files; (f) any use of blue/brown tokens.
+- Generate `CONTENT_GUIDE.md` in **Arabic** for the copywriter: how to edit files, tone rules, SEO rules (one primary topic per page, natural keywords: بابادو، الزقازيق، الشرقية، منظومة السوق المحلي، دليل الأنشطة والخدمات، تطوير حضور الأنشطة — **no keyword stuffing**), what must never be claimed, and the fact-verification workflow.
+- Generate `ASSETS_NEEDED.md` (Arabic): official logo files (dark/light/horizontal SVG), confirmed contact channels, legal name/address, approved works + permissions, founder text/photo, domain decision.
+
+## 14. WORKFLOW (follow in order)
+
+1. **Plan first.** Produce an implementation plan (stack confirmation, FSD slice map, component inventory, risks, assumptions). If interactive review is available, pause for approval; otherwise proceed. Do not ask questions you can answer with a flag or placeholder.
+2. Scaffold project, tooling, tokens, fonts, linting (FSD rules), CI scripts.
+3. Build `shared` (UI kit) → `entities` → `features` (carousel, contact form, nav, reveal) → `widgets` → `pages` → Next routing shell.
+4. Implement SEO (metadata, JSON-LD, sitemap, robots, OG) and security headers.
+5. **Verify with real tools** (browser agent if available): `build`, `lint`, `typecheck`, `check:content`, Playwright viewport matrix + screenshots, axe, Lighthouse CI (mobile + desktop), bundle analysis.
+6. Fix everything that fails; re-run. Iterate until gates pass.
+7. Write `QA_REPORT.md`: viewport screenshots list, Lighthouse scores, axe results, bundle sizes, a "Not verified" section, and open questions.
+
+## 15. DELIVERABLES
+
+Complete repository; `README.md` (setup, scripts, deploy notes, flags, SEO checklist); `ARCHITECTURE.md`; `CONTENT_GUIDE.md` (Arabic); `ASSETS_NEEDED.md` (Arabic); `QA_REPORT.md`; `.env.example`; Playwright + Lighthouse CI configs; screenshot folder `qa/screens/`.
+
+## 16. DEFINITION OF DONE (all must be true)
+
+- [ ] Arabic RTL everywhere; logical CSS properties only; no horizontal scroll in the full viewport matrix.
+- [ ] Laptop sizes incl. 1366×768 and short-height cases look intentional (CTA above the fold).
+- [ ] The 4-card audience block and other card groups are sliders per §7, autoplay pausable and reduced-motion safe.
+- [ ] Colors/brand follow §4; logo untouched; no blue/brown.
+- [ ] FSD boundaries enforced by lint; `ARCHITECTURE.md` present.
+- [ ] No fabricated facts; hidden sections hidden; `check:content` passes.
+- [ ] Lighthouse mobile: Performance ≥ 95, A11y 100, BP 100, SEO 100 (or documented, honest exceptions); CWV targets met; axe: zero serious/critical.
+- [ ] SEO: metadata, canonical, OG, JSON-LD (true data only), sitemap, robots, noindex for drafts.
+- [ ] Contact: real server validation, no fake success, safe fallback.
+- [ ] QA report written honestly, including what was NOT verified.
+
+=== END PROMPT ===

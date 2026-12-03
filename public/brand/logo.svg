@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" fill="none" role="img" aria-label="BABBADOO بابادو">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7CD7B" />
+      <stop offset="100%" stop-color="#B57A34" />
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#E7CD7B" />
+      <stop offset="100%" stop-color="#B57A34" />
+    </linearGradient>
+  </defs>
+
+  <!-- Monogram Mark -->
+  <g transform="translate(10, 14)">
+    <!-- Outer shield / polygon contour -->
+    <rect x="0" y="0" width="52" height="52" rx="14" fill="#231F20" stroke="url(#goldGrad)" stroke-width="1.5" />
+    <!-- Geometric 'B' interlocking arcs -->
+    <path d="M 18 14 H 31 C 36 14 39 17 39 21 C 39 24.5 36.5 27 33 27.5 C 37.5 28 40 31 40 35 C 40 39.5 36.5 43 31 43 H 18 V 14 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M 23 20 H 30 C 32 20 34 21 34 23 C 34 25 32 26 30 26 H 23 V 20 Z" fill="#E7CD7B" opacity="0.9" />
+    <path d="M 23 31 H 31 C 33.5 31 35 32.5 35 34.5 C 35 36.5 33.5 38 31 38 H 23 V 31 Z" fill="#E7CD7B" opacity="0.9" />
+    <!-- Center focal golden node -->
+    <circle cx="27" cy="28.5" r="1.5" fill="#FFFFFF" />
+  </g>
+
+  <!-- Brand Typography Latin -->
+  <text x="76" y="38" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" letter-spacing="0.18em" fill="#FFFFFF">
+    BABBADOO
+  </text>
+
+  <!-- Brand Arabic Subtitle / Signature -->
+  <text x="77" y="56" font-family="'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="url(#goldGrad)" letter-spacing="0.05em">
+    بابادو
+  </text>
+
+  <!-- Fine separator line -->
+  <line x1="126" y1="52" x2="190" y2="52" stroke="#E7CD7B" stroke-opacity="0.3" stroke-width="1" />
+  <text x="198" y="55" font-family="'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#E0DDDC" opacity="0.75">
+    كل حاجة… ببساطة
+  </text>
+</svg>

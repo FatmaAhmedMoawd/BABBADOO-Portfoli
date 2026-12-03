@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="BABBADOO Monogram">
+  <defs>
+    <linearGradient id="goldGradMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7CD7B" />
+      <stop offset="100%" stop-color="#B57A34" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#030404" stroke="url(#goldGradMark)" stroke-width="2" />
+  <path d="M 20 16 H 36 C 42 16 46 19.5 46 24.5 C 46 28.5 43 31.5 39 32.5 C 44 33.5 47 37 47 42 C 47 47.5 42.5 51 36 51 H 20 V 16 Z" fill="none" stroke="url(#goldGradMark)" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M 26 23 H 35 C 37.5 23 39.5 24.5 39.5 27 C 39.5 29.5 37.5 31 35 31 H 26 V 23 Z" fill="#E7CD7B" />
+  <path d="M 26 36 H 36 C 39 36 40.5 37.8 40.5 40.2 C 40.5 42.6 39 44.5 36 44.5 H 26 V 36 Z" fill="#E7CD7B" />
+  <circle cx="32" cy="33.5" r="2" fill="#FFFFFF" />
+</svg>

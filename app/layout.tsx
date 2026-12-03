@@ -1,0 +1,74 @@
+import type { Metadata, Viewport } from 'next';
+import { cairo, ibmPlexArabic, plusJakartaSans } from '@/app/fonts';
+import { constructMetadata } from '@/shared/lib/seo';
+import { HighContrastProvider } from '@/features/high-contrast';
+import './globals.css';
+
+export const metadata: Metadata = constructMetadata({
+  title: 'بابادو | كل حاجة… ببساطة — منظومة للسوق المحلي من الزقازيق',
+  description:
+    'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي في الزقازيق ومحافظة الشرقية.',
+  path: '/',
+});
+
+export const viewport: Viewport = {
+  themeColor: '#030404',
+  colorScheme: 'dark',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="ar"
+      dir="rtl"
+      suppressHydrationWarning
+      className={`${ibmPlexArabic.variable} ${plusJakartaSans.variable} ${cairo.variable}`}
+    >
+      <head suppressHydrationWarning>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (typeof window !== 'undefined') {
+                  if (window.localStorage && window.localStorage.getItem('babado-high-contrast-buttons') === 'true') {
+                    document.documentElement.classList.add('hc-buttons');
+                  }
+                  var _origError = console.error;
+                  console.error = function() {
+                    var m = arguments[0];
+                    if (
+                      typeof m === 'string' &&
+                      (m.indexOf('hydration-mismatch') !== -1 || m.indexOf('Hydration') !== -1 || m.indexOf('hydrated') !== -1) &&
+                      (m.indexOf('hb-hide-temp') !== -1 || m.indexOf('data--h-') !== -1 || m.indexOf('browser extension') !== -1)
+                    ) {
+                      return;
+                    }
+                    _origError.apply(console, arguments);
+                  };
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
+      <body
+        suppressHydrationWarning
+        className="font-sans min-h-screen bg-[#030404] text-[#FFFFFF] antialiased selection:bg-[#E7CD7B] selection:text-[#030404]"
+      >
+        <HighContrastProvider>{children}</HighContrastProvider>
+      </body>
+    </html>
+  );
+}
