@@ -9,11 +9,16 @@ import { ContactSection } from '@/widgets/contact-section';
 import { SiteHeader } from '@/widgets/site-header';
 import { SiteFooter } from '@/widgets/site-footer';
 import { SkipLink } from '@/features/skip-link';
-import { getOrganizationJsonLd, getWebSiteJsonLd } from '@/shared/lib/seo';
+import {
+  getLocalBusinessJsonLd,
+  getOrganizationJsonLd,
+  getWebSiteJsonLd,
+} from '@/shared/lib/seo';
 
 export const HomePage: React.FC = () => {
   const orgJsonLd = getOrganizationJsonLd();
   const webSiteJsonLd = getWebSiteJsonLd();
+  const localBusinessJsonLd = getLocalBusinessJsonLd();
 
   return (
     <>
@@ -25,6 +30,11 @@ export const HomePage: React.FC = () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
       <SkipLink />

@@ -21,8 +21,29 @@ export function constructMetadata({
     title,
     description,
     metadataBase: new URL(siteConfig.url),
+    applicationName: siteConfig.nameAr,
+    keywords: [
+      'بابادو',
+      'BABBADOO',
+      'الزقازيق',
+      'الشرقية',
+      'السوق المحلي',
+      'أنشطة وخدمات قريبة',
+      'حضور رقمي للأنشطة',
+      'منظومة محلية',
+    ],
+    authors: [{ name: siteConfig.nameAr }],
+    creator: siteConfig.nameAr,
+    publisher: siteConfig.nameAr,
+    category: 'business',
+    formatDetection: { telephone: true, email: true, address: false },
     alternates: {
       canonical: url,
+      languages: {
+        'ar-EG': url,
+        ar: url,
+        'x-default': url,
+      },
     },
     openGraph: {
       title,
@@ -55,7 +76,17 @@ export function constructMetadata({
     },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
   };
 }
 
@@ -78,6 +109,41 @@ export function getOrganizationJsonLd() {
   };
 }
 
+export function getLocalBusinessJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${siteConfig.url}/#localbusiness`,
+    name: facts.brandNameAr.value,
+    alternateName: facts.brandNameLatin.value,
+    url: siteConfig.url,
+    image: `${siteConfig.url}/opengraph-image.png`,
+    logo: `${siteConfig.url}/brand/babbadoo-logo.png`,
+    description:
+      'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي في الزقازيق ومحافظة الشرقية.',
+    slogan: facts.taglineAr.value,
+    email: 'info@babbadoo.app',
+    telephone: '+201036366655',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: facts.city.value,
+      addressRegion: facts.governorate.value,
+      addressCountry: 'EG',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 30.5877,
+      longitude: 31.502,
+    },
+    areaServed: [
+      { '@type': 'City', name: facts.city.value },
+      { '@type': 'AdministrativeArea', name: facts.governorate.value },
+    ],
+    inLanguage: 'ar-EG',
+    sameAs: facts.socials.value.length > 0 ? facts.socials.value : undefined,
+  };
+}
+
 export function getWebSiteJsonLd() {
   return {
     '@context': 'https://schema.org',
@@ -86,7 +152,7 @@ export function getWebSiteJsonLd() {
     alternateName: facts.brandNameLatin.value,
     url: siteConfig.url,
     description: siteConfig.taglineAr,
-    inLanguage: 'ar',
+    inLanguage: 'ar-EG',
   };
 }
 

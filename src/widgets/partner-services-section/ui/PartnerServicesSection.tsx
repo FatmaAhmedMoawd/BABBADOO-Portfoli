@@ -1,5 +1,6 @@
 'use client';
 
+import { Reveal } from '@/shared/ui/Reveal';
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowUpRight, Handshake } from 'lucide-react';
@@ -161,7 +162,7 @@ export const PartnerServicesSection: React.FC<PartnerServicesSectionProps> = ({
       <div className="relative z-10 space-y-9 sm:space-y-11">
         {/* Clean Header: Title & Short Intro Description Only */}
         <div className="babbadoo-container px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center space-y-3">
+          <Reveal variant="fromBottom" distance={14} duration={0.45} className="max-w-2xl mx-auto text-center space-y-3">
             <h2 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-bold text-white leading-[1.24] tracking-tight text-balance">
               شركاء بابادو
             </h2>
@@ -169,7 +170,7 @@ export const PartnerServicesSection: React.FC<PartnerServicesSectionProps> = ({
             <p className="text-sm sm:text-base text-[#E0DDDC]/80 leading-relaxed text-balance">
               أنشطة وخدمات محلية مميزة ضمن عائلة بابادو.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         {/* Continuous Infinite Horizontal Marquee with Strict Zigzag Vertical Rhythm */}
