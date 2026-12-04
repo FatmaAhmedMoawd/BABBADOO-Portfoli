@@ -11,8 +11,12 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="bg-white text-[#181615] py-16 sm:py-20 lg:py-24 border-t border-zinc-200/80 overflow-x-clip scroll-mt-24"
+      className="relative bg-white text-[#181615] py-16 sm:py-20 lg:py-24 border-t border-zinc-200/80 overflow-x-clip scroll-mt-24"
     >
+      <div
+        aria-hidden="true"
+        className="section-fade-from-charcoal pointer-events-none absolute inset-x-0 top-0 z-0 h-20 sm:h-28"
+      />
       <div className="babbadoo-container px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <Reveal
@@ -20,7 +24,7 @@ export const ContactSection: React.FC = () => {
           duration={0.4}
           className="max-w-2xl mx-auto text-center space-y-3.5 sm:space-y-4"
         >
-          <span className="text-xs font-semibold text-[#B57A34] tracking-wide block">
+          <span className="text-xs font-semibold text-[#8A5A16] tracking-wide block">
             {hero.badge.text}
           </span>
           <h2 className="font-fluid-h1 font-bold text-[#181615] leading-tight text-balance">

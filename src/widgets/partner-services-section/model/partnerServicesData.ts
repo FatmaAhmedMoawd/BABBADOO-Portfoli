@@ -1,9 +1,9 @@
 import type { StaticImageData } from 'next/image';
-import mrShaheenImg from '@/assets/images/partner_mr_shaheen_cleaning_1796284375249.jpg';
-import lavenderImg from '@/assets/images/partner_lavender_laundry_1796284376366.jpg';
-import abdullahOmarImg from '@/assets/images/partner_abdullah_omar_market_1796284375469.jpg';
-import sorourImg from '@/assets/images/partner_sorour_stationery_1796284376272.jpg';
-import helmyImg from '@/assets/images/partner_helmy_atelier_1796284377866.jpg';
+import mrShaheenImg from '@/assets/images/partner_mr_shaheen_cleaning_1796284375249.webp';
+import lavenderImg from '@/assets/images/partner_lavender_laundry_1796284376366.webp';
+import abdullahOmarImg from '@/assets/images/partner_abdullah_omar_market_1796284375469.webp';
+import sorourImg from '@/assets/images/partner_sorour_stationery_1796284376272.webp';
+import helmyImg from '@/assets/images/partner_helmy_atelier_1796284377866.webp';
 
 export type PartnerCardTone = 'cream' | 'sage' | 'butter' | 'beige';
 

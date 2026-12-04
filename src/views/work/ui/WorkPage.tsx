@@ -73,7 +73,7 @@ export const WorkPage: React.FC = () => {
                     </Card>
                   ))}
                 </div>
-                <p className="text-xs text-[#E0DDDC]/60 text-start">
+                <p className="text-xs text-[#E0DDDC]/80 text-start">
                   {illustrativeDisclaimer.text}
                 </p>
               </div>

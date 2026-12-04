@@ -14,20 +14,6 @@ const createNextConfig = (phase: string): NextConfig => ({
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'i.postimg.cc',
-        port: '',
-        pathname: '/**',
-      },
-    ],
   },
   output: 'standalone',
   transpilePackages: ['motion'],

@@ -42,7 +42,7 @@ export const WorksShowcase: React.FC = () => {
         </div>
 
         <div className="mt-8 text-start">
-          <p className="text-xs text-[#E0DDDC]/60">{illustrativeDisclaimer.text}</p>
+          <p className="text-xs text-[#E0DDDC]/80">{illustrativeDisclaimer.text}</p>
         </div>
       </div>
     </section>

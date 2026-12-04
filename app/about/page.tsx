@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import { redirect, permanentRedirect } from 'next/navigation';
 
 export default function Page() {
-  redirect('/#about');
+  permanentRedirect('/#about');
 }

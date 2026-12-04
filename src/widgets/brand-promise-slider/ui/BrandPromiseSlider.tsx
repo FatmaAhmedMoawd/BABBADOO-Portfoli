@@ -10,6 +10,10 @@ export const BrandPromiseSlider: React.FC = () => {
       aria-label="اكتشاف بابادو"
       className="relative bg-[#FCFBF9] text-[#1E1B1A] mt-28 sm:mt-32 md:mt-0 pt-16 pb-12 sm:pt-20 sm:pb-12 md:py-10 lg:py-12 border-t border-zinc-200/80 overflow-hidden"
     >
+      <div
+        aria-hidden="true"
+        className="section-fade-from-dark pointer-events-none absolute inset-x-0 top-0 z-0 h-24 sm:h-36"
+      />
       {/* Tablet, Laptop & Desktop (md+): Infinite Elliptical Orbit Gallery */}
       <div className="babbadoo-container hidden md:block">
         <DesktopOrbitGallery />

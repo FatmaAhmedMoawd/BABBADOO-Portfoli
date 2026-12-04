@@ -27,10 +27,10 @@ export const Logo: React.FC<LogoProps> = ({
   const content = (
     <div className={cn('inline-flex items-center shrink-0 select-none', className)}>
       <Image
-        src="/brand/babbadoo-logo.png"
+        src="/brand/babbadoo-logo.webp"
         alt="شعار بابادو BABBADOO"
-        width={514}
-        height={800}
+        width={400}
+        height={623}
         priority={priority}
         className={cn('w-auto object-contain transition-transform duration-200 hover:scale-[1.03]', sizeClasses[size])}
       />

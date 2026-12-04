@@ -4,7 +4,7 @@ import { homeContentAr } from '@/shared/content/ar/home';
 import { Button } from '@/shared/ui/Button';
 import { Reveal } from '@/shared/ui/Reveal';
 
-const HERO_BG_LOGO_URL = 'https://i.postimg.cc/Jzc067wf/bria-rmbg3-cutout.png';
+const HERO_WATERMARK_URL = '/brand/babbadoo-logo.webp';
 
 export const Hero: React.FC = () => {
   const { hero } = homeContentAr;
@@ -19,14 +19,16 @@ export const Hero: React.FC = () => {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
       >
+        {/* Soft gold halo behind the headline so the hero does not read as empty */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[820px] max-w-[130vw] max-h-[130vw] rounded-full bg-[radial-gradient(circle,rgba(231,205,123,0.10)_0%,rgba(231,205,123,0.04)_38%,rgba(3,4,4,0)_70%)]" />
+
         {/* Bottom-end (bottom-left in RTL) decorative logo */}
-        <div className="absolute bottom-5 sm:bottom-8 lg:bottom-10 end-4 sm:end-10 lg:end-16 w-24 sm:w-28 md:w-32 aspect-square opacity-[0.06] animate-hero-logo-2">
+        <div className="absolute bottom-5 sm:bottom-8 lg:bottom-10 end-4 sm:end-10 lg:end-16 w-32 sm:w-40 md:w-48 lg:w-56 aspect-square opacity-[0.10] animate-hero-logo-2">
           <Image
-            src={HERO_BG_LOGO_URL}
+            src={HERO_WATERMARK_URL}
             alt=""
             fill
-            sizes="(max-width: 768px) 96px, 128px"
-            referrerPolicy="no-referrer"
+            sizes="(max-width: 768px) 160px, 224px"
             className="object-contain"
           />
         </div>
@@ -54,13 +56,7 @@ export const Hero: React.FC = () => {
           <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-[3rem] 2xl:text-[3.25rem] font-bold text-[#FFFFFF] leading-[1.48] tracking-tight">
             <span className="lg:whitespace-nowrap">{hero.headlineLine1.text}</span>
             <br />
-            <span className="lg:whitespace-nowrap">
-              {hero.headlineLine2.text}
-              <span
-                aria-hidden="true"
-                className="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#E7CD7B] ms-2 align-baseline"
-              />
-            </span>
+            <span className="lg:whitespace-nowrap">{hero.headlineLine2.text}</span>
           </h1>
 
           {/* Single descriptive line matching Line 1 width on desktop */}

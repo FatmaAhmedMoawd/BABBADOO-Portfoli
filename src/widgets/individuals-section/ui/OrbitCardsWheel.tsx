@@ -91,7 +91,7 @@ const OrbitCardFace: React.FC<OrbitCardFaceProps> = ({ card }) => {
       {/* Clear Concise Description */}
       <p
         style={{ color: card.descColor }}
-        className="text-[9.5px] md:text-[10.5px] lg:text-[11.5px] xl:text-[12px] font-semibold leading-[1.32] md:leading-[1.38] lg:leading-relaxed"
+        className="text-[10.5px] md:text-[11.5px] lg:text-[12.5px] xl:text-[13px] font-semibold leading-[1.35] md:leading-[1.4] lg:leading-relaxed"
       >
         {card.description}
       </p>

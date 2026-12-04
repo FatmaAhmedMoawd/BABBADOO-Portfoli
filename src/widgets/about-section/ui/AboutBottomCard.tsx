@@ -217,7 +217,7 @@ export const AboutBottomCard: React.FC<AboutBottomCardProps> = ({
             aria-hidden="true"
             className={cn(
               'text-[11px] font-semibold tracking-wide transition-colors duration-300',
-              isActive ? 'text-[#B57A34]' : 'text-zinc-400'
+              isActive ? 'text-[#8A5A16]' : 'text-zinc-500'
             )}
           >
             بابادو

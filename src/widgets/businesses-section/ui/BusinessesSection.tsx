@@ -103,7 +103,7 @@ const PortfolioCategoryCard: React.FC<PortfolioCategoryCardProps> = ({
             )}
           >
             <div>
-              <span className="block text-[11px] font-semibold tracking-wider text-zinc-500 mb-2">
+              <span className="block text-[11.5px] font-semibold tracking-wider text-zinc-600 mb-2">
                 {category.sectorLabel}
               </span>
 
@@ -118,13 +118,13 @@ const PortfolioCategoryCard: React.FC<PortfolioCategoryCardProps> = ({
 
             {/* Bottom Editorial Metadata & Details Action */}
             <div className="mt-5 pt-3.5 border-t border-zinc-900/10 flex items-center justify-between gap-3">
-              <span className="text-[11px] font-medium text-zinc-500 tabular-nums">
+              <span className="text-[11.5px] font-medium text-zinc-600 tabular-nums">
                 فئة {category.number}
               </span>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C25E1A] transition-colors duration-200 hover:text-[#9A430D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-sm"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A430D] transition-colors duration-200 hover:text-[#7A340A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-sm"
               >
                 <span>عرض التفاصيل</span>
                 <ArrowLeft

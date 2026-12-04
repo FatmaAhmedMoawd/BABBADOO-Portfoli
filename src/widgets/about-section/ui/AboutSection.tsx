@@ -1,10 +1,10 @@
 import React from 'react';
 import type { StaticImageData } from 'next/image';
 import { homeContentAr } from '@/shared/content/ar/home';
-import discoverImg from '@/assets/images/about_discover_local_1796280250486.jpg';
-import manageImg from '@/assets/images/about_manage_business_1796280250665.jpg';
-import usersImg from '@/assets/images/about_users_experience_1796280252719.jpg';
-import businessesImg from '@/assets/images/about_business_owners_1796280251475.jpg';
+import discoverImg from '@/assets/images/about_discover_local_1796280250486.webp';
+import manageImg from '@/assets/images/about_manage_business_1796280250665.webp';
+import usersImg from '@/assets/images/about_users_experience_1796280252719.webp';
+import businessesImg from '@/assets/images/about_business_owners_1796280251475.webp';
 import { AboutTitleAnimated } from './AboutTitleAnimated';
 import { AboutBottomSidebar } from './AboutBottomSidebar';
 import { AboutBottomCardData } from './AboutBottomCard';

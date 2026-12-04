@@ -33,9 +33,9 @@ export function constructMetadata({
       type: 'website',
       images: [
         {
-          url: `${siteConfig.url}/brand/logo.svg`,
-          width: 320,
-          height: 80,
+          url: '/opengraph-image.png',
+          width: 1200,
+          height: 630,
           alt: `${siteConfig.nameAr} - ${siteConfig.nameEn}`,
         },
       ],
@@ -44,7 +44,14 @@ export function constructMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [`${siteConfig.url}/brand/logo.svg`],
+      images: [
+        {
+          url: '/opengraph-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${siteConfig.nameAr} - ${siteConfig.nameEn}`,
+        },
+      ],
     },
     robots: noIndex
       ? { index: false, follow: false }
@@ -59,7 +66,7 @@ export function getOrganizationJsonLd() {
     name: facts.brandNameAr.value,
     alternateName: facts.brandNameLatin.value,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/logo.svg`,
+    logo: `${siteConfig.url}/brand/babbadoo-logo.png`,
     slogan: facts.taglineAr.value,
     address: {
       '@type': 'PostalAddress',

@@ -1,52 +1,18 @@
 import { MetadataRoute } from 'next';
 import { siteConfig } from '@/shared/config/site';
-import { flags } from '@/shared/config/flags';
 
+/**
+ * Only the homepage is listed: every other public URL (/about, /individuals,
+ * /businesses, /work, /contact) is a permanent redirect to a section of the
+ * homepage, so listing them here would submit redirects instead of pages.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url;
-
-  const routes = [
+  return [
     {
-      url: baseUrl,
+      url: siteConfig.url,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/individuals`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/businesses`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    ...(flags.showWorks
-      ? [
-          {
-            url: `${baseUrl}/work`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-          },
-        ]
-      : []),
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
+      changeFrequency: 'weekly',
+      priority: 1,
     },
   ];
-
-  return routes;
 }

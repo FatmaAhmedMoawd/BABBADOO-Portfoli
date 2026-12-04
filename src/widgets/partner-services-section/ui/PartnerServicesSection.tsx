@@ -89,7 +89,7 @@ const PartnerMarqueeCard: React.FC<PartnerMarqueeCardProps> = ({
                 <span className="text-[11px] font-semibold text-[#E7CD7B] tabular-nums tracking-wider shrink-0">
                   {service.number}/
                 </span>
-                <span className="text-[10.5px] font-medium text-[#E0DDDC]/65 truncate">
+                <span className="text-[11.5px] font-medium text-[#E0DDDC]/85 truncate">
                   {service.partnerLabel}
                 </span>
               </div>
@@ -107,7 +107,7 @@ const PartnerMarqueeCard: React.FC<PartnerMarqueeCardProps> = ({
               )}
 
               {/* Concise Honest Description */}
-              <p className="mt-1.5 text-xs text-[#E0DDDC]/75 leading-relaxed">
+              <p className="mt-1.5 text-[12.5px] text-[#E0DDDC]/85 leading-relaxed">
                 {service.summary}
               </p>
             </div>
@@ -148,6 +148,10 @@ export const PartnerServicesSection: React.FC<PartnerServicesSectionProps> = ({
       id="partner-services"
       className="relative bg-[#292A2D] text-white py-14 sm:py-20 border-t border-white/10 overflow-x-clip scroll-mt-24"
     >
+      <div
+        aria-hidden="true"
+        className="section-fade-from-cream pointer-events-none absolute inset-x-0 top-0 z-0 h-20 sm:h-28"
+      />
       {/* Subtle Charcoal Film Grain Texture */}
       <div
         aria-hidden="true"

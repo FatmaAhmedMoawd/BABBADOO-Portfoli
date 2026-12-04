@@ -1,8 +1,8 @@
 import type { StaticImageData } from 'next/image';
-import stage1Img from '@/assets/images/stage_find_local_1796247600559.jpg';
-import stage2Img from '@/assets/images/stage_understand_details_1796247600783.jpg';
-import stage3Img from '@/assets/images/stage_choose_best_1796247601779.jpg';
-import stage4Img from '@/assets/images/stage_act_connect_1796247600646.jpg';
+import stage1Img from '@/assets/images/stage_find_local_1796247600559.webp';
+import stage2Img from '@/assets/images/stage_understand_details_1796247600783.webp';
+import stage3Img from '@/assets/images/stage_choose_best_1796247601779.webp';
+import stage4Img from '@/assets/images/stage_act_connect_1796247600646.webp';
 
 export interface DiscoveryImageItem {
   readonly id: string;

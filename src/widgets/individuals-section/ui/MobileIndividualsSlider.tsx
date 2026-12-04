@@ -22,14 +22,14 @@ import {
 } from 'lucide-react';
 import { cn } from '@/shared/lib/cn';
 import { Reveal } from '@/shared/ui/Reveal';
-import stageFindImg from '@/assets/images/stage_find_local_1796247600559.jpg';
-import stageUnderstandImg from '@/assets/images/stage_understand_details_1796247600783.jpg';
-import stageChooseImg from '@/assets/images/stage_choose_best_1796247601779.jpg';
-import stageActImg from '@/assets/images/stage_act_connect_1796247600646.jpg';
-import aboutDiscoverImg from '@/assets/images/about_discover_local_1796280250486.jpg';
-import aboutManageImg from '@/assets/images/about_manage_business_1796280250665.jpg';
-import aboutUsersImg from '@/assets/images/about_users_experience_1796280252719.jpg';
-import aboutBusinessesImg from '@/assets/images/about_business_owners_1796280251475.jpg';
+import stageFindImg from '@/assets/images/stage_find_local_1796247600559.webp';
+import stageUnderstandImg from '@/assets/images/stage_understand_details_1796247600783.webp';
+import stageChooseImg from '@/assets/images/stage_choose_best_1796247601779.webp';
+import stageActImg from '@/assets/images/stage_act_connect_1796247600646.webp';
+import aboutDiscoverImg from '@/assets/images/about_discover_local_1796280250486.webp';
+import aboutManageImg from '@/assets/images/about_manage_business_1796280250665.webp';
+import aboutUsersImg from '@/assets/images/about_users_experience_1796280252719.webp';
+import aboutBusinessesImg from '@/assets/images/about_business_owners_1796280251475.webp';
 import {
   INDIVIDUAL_ORBIT_CARDS,
   type IndividualOrbitCard,

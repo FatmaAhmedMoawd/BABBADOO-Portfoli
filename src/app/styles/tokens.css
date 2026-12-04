@@ -1150,3 +1150,38 @@ html.hc-buttons .babado-btn-dot-wrap:focus-visible {
 
 
 
+
+
+/* Soft section transitions (dark <-> light) */
+.section-fade-from-dark {
+  background-image: linear-gradient(
+    to bottom,
+    #030404 0%,
+    rgba(3, 4, 4, 0.78) 26%,
+    rgba(3, 4, 4, 0.42) 52%,
+    rgba(3, 4, 4, 0.16) 76%,
+    rgba(3, 4, 4, 0) 100%
+  );
+}
+
+.section-fade-from-cream {
+  background-image: linear-gradient(
+    to bottom,
+    #faf7f2 0%,
+    rgba(250, 247, 242, 0.7) 28%,
+    rgba(250, 247, 242, 0.32) 56%,
+    rgba(250, 247, 242, 0.1) 80%,
+    rgba(250, 247, 242, 0) 100%
+  );
+}
+
+.section-fade-from-charcoal {
+  background-image: linear-gradient(
+    to bottom,
+    #292a2d 0%,
+    rgba(41, 42, 45, 0.7) 28%,
+    rgba(41, 42, 45, 0.32) 56%,
+    rgba(41, 42, 45, 0.1) 80%,
+    rgba(41, 42, 45, 0) 100%
+  );
+}

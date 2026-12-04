@@ -1,6 +1,25 @@
 import { flags } from './flags';
 import { facts } from '../content/facts';
 
+/**
+ * Canonical public URL of the site.
+ * Set NEXT_PUBLIC_SITE_URL to the final domain (no trailing slash).
+ * When it is not set, Vercel's own production/preview URL is used so the
+ * canonical, sitemap, robots and share tags always match the deployed host.
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, '');
+
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (vercelHost) return `https://${vercelHost.replace(/\/+$/, '')}`;
+
+  return 'http://localhost:3000';
+}
+
+export const siteUrl = resolveSiteUrl();
+
 export const siteConfig = {
   nameAr: facts.brandNameAr.value,
   nameEn: facts.brandNameLatin.value,
@@ -9,7 +28,7 @@ export const siteConfig = {
   city: facts.city.value,
   governorate: facts.governorate.value,
   country: facts.country.value,
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://babbadoo.net',
+  url: siteUrl,
   locale: 'ar_EG',
   lang: 'ar',
   dir: 'rtl' as const,

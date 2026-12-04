@@ -112,13 +112,6 @@ const CurvedCarouselCard: React.FC<CurvedCarouselCardProps> = ({
     return Math.max(0, 1 - Math.pow(absD / 2.55, 1.45));
   });
 
-  const filter = useTransform(progress, (p) => {
-    const absD = Math.abs(wrapDiff(index, p, total));
-    if (absD < 0.08) return 'blur(0px)';
-    const blurPx = Math.min(4, absD * 1.45);
-    return `blur(${blurPx.toFixed(2)}px)`;
-  });
-
   const zIndex = useTransform(progress, (p) => {
     const absD = Math.abs(wrapDiff(index, p, total));
     return Math.round(50 - absD * 10);
@@ -151,11 +144,10 @@ const CurvedCarouselCard: React.FC<CurvedCarouselCardProps> = ({
         rotateY,
         scale,
         opacity,
-        filter,
         zIndex,
         pointerEvents,
         transformStyle: 'preserve-3d',
-        willChange: 'transform, opacity, filter',
+        willChange: 'transform, opacity',
       }}
       className={cn(
         'absolute origin-center',
