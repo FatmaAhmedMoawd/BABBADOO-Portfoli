@@ -12,6 +12,7 @@ export interface IndividualOrbitCard {
   readonly id: string;
   readonly title: string;
   readonly description: string;
+  readonly tag: string;
   readonly icon: IndividualOrbitIconId;
   readonly bgColor: string;
   readonly borderColor: string;
@@ -33,6 +34,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'discover-nearby',
     title: 'اكتشاف الأنشطة القريبة',
     description: 'تعرّف على المتاجر والخدمات المحيطة بك في مدينتك بوضوح.',
+    tag: 'استكشاف',
     icon: 'compass',
     bgColor: '#FFFFFF',
     borderColor: 'rgba(30, 27, 26, 0.09)',
@@ -52,6 +54,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'working-hours',
     title: 'مواعيد العمل الفعلية',
     description: 'اعرف أوقات الفتح والإغلاق المحدّثة لكل نشاط قبل التحرك.',
+    tag: 'مواعيد',
     icon: 'clock',
     bgColor: '#ECF6F0',
     borderColor: 'rgba(21, 128, 61, 0.14)',
@@ -71,6 +74,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'available-services',
     title: 'الخدمات المتاحة فعليًا',
     description: 'اطّلع على الخدمة المتوفرة والحجز المسبق أو الاستلام المباشر.',
+    tag: 'خدمات',
     icon: 'check-circle',
     bgColor: '#FBF6EB',
     borderColor: 'rgba(181, 122, 52, 0.18)',
@@ -90,6 +94,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'direct-contact',
     title: 'أرقام وتواصل مباشر',
     description: 'تواصل مع النشاط عبر الاتصال أو الرسائل بدون وسطاء.',
+    tag: 'تواصل',
     icon: 'phone-call',
     bgColor: '#EDF3FA',
     borderColor: 'rgba(36, 82, 133, 0.14)',
@@ -109,6 +114,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'clear-route',
     title: 'مسار وصول واضح',
     description: 'حدد موقع النشاط بدقة واختر الطريق الأنسب للوصول بثقة.',
+    tag: 'وصول',
     icon: 'map-pin',
     bgColor: '#F3ECE2',
     borderColor: 'rgba(110, 86, 59, 0.14)',
@@ -128,6 +134,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'organized-choice',
     title: 'مقارنة منظمة للخيارات',
     description: 'قارن بين الأنشطة القريبة بناءً على بيانات واضحة ومرتبة.',
+    tag: 'مقارنة',
     icon: 'sliders',
     bgColor: '#F8EED2',
     borderColor: 'rgba(181, 122, 52, 0.22)',
@@ -145,8 +152,9 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
   },
   {
     id: 'local-directory',
-    title: 'دليل الزقازيق المحلي',
+    title: 'الدليل المحلي',
     description: 'دليل تعريفي يجمع الأنشطة والخدمات اليومية في مكان واحد.',
+    tag: 'دليل',
     icon: 'store',
     bgColor: '#F6F4F0',
     borderColor: 'rgba(35, 31, 32, 0.11)',
@@ -166,6 +174,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
     id: 'next-step',
     title: 'خطوة تالية مباشرة',
     description: 'انتقل من الاستكشاف إلى الحجز أو الزيارة حسب المتاح.',
+    tag: 'بداية',
     icon: 'navigation',
     bgColor: '#FBF1E6',
     borderColor: 'rgba(224, 122, 34, 0.18)',

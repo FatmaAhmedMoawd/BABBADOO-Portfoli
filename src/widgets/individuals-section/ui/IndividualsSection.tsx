@@ -3,8 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { individualsContentAr } from '@/shared/content/ar/individuals';
 import { Button } from '@/shared/ui/Button';
 import { Reveal } from '@/shared/ui/Reveal';
-import { OrbitCardsWheel } from './OrbitCardsWheel';
-import { MobileIndividualsSlider } from './MobileIndividualsSlider';
+import { PaperCardsGrid } from './PaperCardsGrid';
 
 export const IndividualsSection: React.FC = () => {
   const { hero } = individualsContentAr;
@@ -12,12 +11,16 @@ export const IndividualsSection: React.FC = () => {
   return (
     <section
       id="individuals"
-      className="relative bg-[#FAF6EE] text-[#1E1B1A] py-14 sm:py-20 border-t border-zinc-200/80 overflow-x-clip scroll-mt-24"
+      className="relative bg-[#F4EAD6] text-[#1E1B1A] pt-9 pb-12 sm:pt-12 sm:pb-16 overflow-x-clip scroll-mt-24"
+      style={{
+        backgroundImage: 'radial-gradient(rgba(150,112,44,0.07) 1px, transparent 1.2px)',
+        backgroundSize: '7px 7px',
+      }}
     >
       <div className="space-y-6 sm:space-y-8">
         {/* Concise Editorial Header */}
-        <div className="babbadoo-container px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center space-y-3">
+        <div className="babbadoo-container px-4 sm:px-6 lg:px-8 -mb-3 sm:-mb-1">
+          <div className="max-w-2xl mx-auto text-center space-y-1.5">
             <Reveal variant="fromBottom" duration={0.4}>
               <h2 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-bold text-[#1E1B1A] leading-tight text-balance">
                 {hero.headline.text}
@@ -32,15 +35,8 @@ export const IndividualsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile (< 640px): Responsive Horizontal Auto-Slider */}
-        <div className="sm:hidden">
-          <MobileIndividualsSlider />
-        </div>
-
-        {/* Tablet & Desktop (640px+): 8-Card Rotating Circular Orbit Wheel */}
-        <div className="hidden sm:block w-full max-w-[1240px] mx-auto px-2 sm:px-3 lg:px-6">
-          <OrbitCardsWheel />
-        </div>
+        {/* Paper-collage cards: 2 per row on desktop, 1 per row on mobile */}
+        <PaperCardsGrid />
 
         {/* Single Clean Action CTA */}
         <div className="babbadoo-container px-4 sm:px-6 lg:px-8 pt-1 flex justify-center">

@@ -33,7 +33,7 @@ export const MobileNavTrigger: React.FC<MobileNavTriggerProps> = ({
         }
         aria-expanded={isOpen}
         aria-controls="mobile-nav-drawer"
-        className="babado-mobile-menu-trigger w-10 h-10 -me-1 flex items-center justify-center rounded-full text-[#FFFFFF] hover:text-[#E7CD7B] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
+        className="babado-mobile-menu-trigger w-10 h-10 -me-1 flex items-center justify-center rounded-full text-[#3A3330] hover:text-[#8A5A1F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
       >
         {isOpen ? (
           <svg
@@ -153,11 +153,11 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="قائمة التصفح"
-      className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-[#0D0D0D] border-t border-[#E7CD7B]/15 overflow-y-auto text-start"
+      className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-[#FBF6EA] border-t border-[#E9DDBB] overflow-y-auto text-start"
     >
       <div className="babbadoo-container flex-1 flex flex-col justify-between px-4 py-6">
         {/* Vertical Navigation Links */}
-        <nav aria-label="قائمة التصفح للموبايل" className="divide-y divide-white/10">
+        <nav aria-label="قائمة التصفح للموبايل" className="divide-y divide-[#2A2421]/10">
           {siteConfig.navLinks.map((link) => {
             const isActive = activeSection === link.href;
             return (
@@ -166,10 +166,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className={cn(
-                  'group flex items-center justify-between py-4 px-1 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B] rounded-md',
+                  'group flex items-center justify-between py-4 px-1 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-md',
                   isActive
-                    ? 'text-[#E7CD7B] font-bold'
-                    : 'text-[#FFFFFF] font-semibold hover:text-[#E7CD7B]'
+                    ? 'text-[#8A5A1F] font-bold'
+                    : 'text-[#2A2421] font-semibold hover:text-[#8A5A1F]'
                 )}
               >
                 <span>{link.label}</span>
@@ -179,8 +179,8 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                   className={cn(
                     'w-4 h-4 transition-transform duration-200',
                     isActive
-                      ? 'text-[#E7CD7B]'
-                      : 'text-[#E0DDDC]/50 group-hover:text-[#E7CD7B] group-hover:-translate-x-0.5'
+                      ? 'text-[#B57A34]'
+                      : 'text-[#2A2421]/40 group-hover:text-[#8A5A1F] group-hover:-translate-x-0.5'
                   )}
                 />
               </a>
@@ -191,40 +191,31 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
         {/* Bottom 3 Full-Width Stacked Arabic Action Buttons + High Contrast Toggle */}
         <div className="pt-6 mt-4 space-y-3 pb-4">
           <div className="flex items-center justify-between px-2 py-1 mb-1 text-sm">
-            <span className="font-medium text-xs text-[#E0DDDC]/80">تغيير تباين الأزرار</span>
-            <HighContrastToggle />
+            <span className="font-medium text-xs text-[#5A514D]">تغيير تباين الأزرار</span>
+            <HighContrastToggle className="!text-[#8A5A1F] focus-visible:ring-offset-[#FBF6EA]" />
           </div>
-          <Button
+          <a
             href="#about"
-            variant="glow-subtle"
-            surface="dark"
-            glowTone="gold"
-            size="lg"
-            className="w-full"
-            coreClassName="justify-center py-3 text-base font-bold"
-            onClick={(e) => handleLinkClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#about')}
+            onClick={(e) => handleLinkClick(e, '#about')}
+            className="babado-btn-filled babado-btn-surface-light flex w-full items-center justify-center rounded-full bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] py-3.5 text-base font-bold text-[#1E1B1A] shadow-[0_8px_22px_rgba(201,154,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
           >
             اعرف بابادو
-          </Button>
-          <Button
-            href="#businesses"
-            variant="outline"
-            size="lg"
-            className="w-full justify-center py-3.5 text-base font-bold rounded-full border-[#E7CD7B] text-[#E7CD7B] hover:bg-[#E7CD7B]/10"
-            onClick={(e) => handleLinkClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#businesses')}
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => handleLinkClick(e, '#contact')}
+            className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#C99A3F] bg-transparent py-3.5 text-base font-bold text-[#8A5A1F] hover:bg-[#C99A3F]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
           >
-            عندك نشاط؟
-          </Button>
-          <div className="pt-3 mt-1 border-t border-white/10">
-            <Button
+            تواصل معنا
+          </a>
+          <div className="pt-3 mt-1 border-t border-[#2A2421]/10">
+            <a
               href="#contact"
-              variant="ghost"
-              size="lg"
-              className="w-full justify-center py-3.5 text-base font-bold rounded-full bg-[#1E1B1C] text-[#FFFFFF] border border-white/15 hover:border-[#E7CD7B]/50 hover:bg-[#231F20] hover:text-[#E7CD7B]"
-              onClick={(e) => handleLinkClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#contact')}
+              onClick={(e) => handleLinkClick(e, '#contact')}
+              className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#E0CFA2] bg-white py-3.5 text-base font-bold text-[#2A2421] hover:border-[#B57A34] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
             >
               تسجيل الدخول
-            </Button>
+            </a>
           </div>
         </div>
       </div>

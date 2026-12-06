@@ -10,7 +10,7 @@ export const facts = {
   brandNameLatin: { value: 'BABBADOO', status: 'confirmed' },
   taglineAr: { value: 'كل حاجة… ببساطة', status: 'proposed' },
   taglineEn: { value: 'Everything. Simply.', status: 'confirmed' },
-  city: { value: 'الزقازيق', status: 'confirmed' },
+  city: { value: 'الشرقية', status: 'confirmed' },
   governorate: { value: 'الشرقية', status: 'confirmed' },
   country: { value: 'مصر', status: 'confirmed' },
   founderName: { value: 'زياد عبدالمحسن جودة', status: 'pending' },

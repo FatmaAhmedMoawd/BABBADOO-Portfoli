@@ -35,8 +35,6 @@ export const BrandAbstractArt: React.FC = () => {
         {/* Brand name and city subtitle below logo */}
         <div className="relative z-20 pt-4 flex items-center gap-2 text-xs font-semibold text-[#E7CD7B] tracking-wider">
           <span>BABBADOO</span>
-          <span aria-hidden="true" className="text-[#E7CD7B]/50">·</span>
-          <span className="text-[#E0DDDC]">الزقازيق</span>
         </div>
       </div>
     </div>

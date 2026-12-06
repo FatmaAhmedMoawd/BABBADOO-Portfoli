@@ -12,6 +12,7 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { cn } from '@/shared/lib/cn';
+import { labelIcon } from '../model/labelIcons';
 import { DISCOVERY_IMAGES, type DiscoveryImageItem } from '../model/discoveryData';
 
 interface StageGeometry {
@@ -210,20 +211,21 @@ const CurvedCarouselCard: React.FC<CurvedCarouselCardProps> = ({
           {/* Card Text Below Image */}
           <div
             dir="rtl"
-            className="relative z-10 shrink-0 px-4 py-3 flex items-center justify-between gap-2 bg-white/90 backdrop-blur-md border-t border-black/[0.04]"
+            className="relative z-10 flex shrink-0 items-center justify-center gap-2 border-t border-black/[0.04] bg-white/90 px-4 py-3.5 backdrop-blur-md"
           >
-            <span className="text-[15px] font-bold text-[#1E1B1A] leading-tight truncate">
-              {item.label}
-            </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                'w-2 h-2 rounded-full shrink-0 transition-transform duration-300',
-                isActive
-                  ? 'bg-gradient-to-br from-[#E7CD7B] to-[#B57A34] scale-110'
-                  : 'bg-[#1E1B1A]/15 scale-90'
-              )}
-            />
+            <motion.span
+              key={isActive ? `on-${item.id}` : `off-${item.id}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38, ease: 'easeOut' }}
+              className="flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              {(() => {
+                const WordIcon = labelIcon(item.id);
+                return <WordIcon className="h-5 w-5 shrink-0" strokeWidth={1.9} style={{ color: '#A9762A' }} aria-hidden="true" />;
+              })()}
+              <span className="text-[20px] font-extrabold leading-none text-[#141110]">{item.label}</span>
+            </motion.span>
           </div>
         </article>
       </motion.div>
@@ -525,39 +527,6 @@ export const MobileCurvedCarousel: React.FC = () => {
             />
           ))}
         </div>
-      </div>
-
-      {/* Dot Indicators */}
-      <div
-        dir="rtl"
-        role="tablist"
-        aria-label="اختيار الشريحة"
-        className="mt-2 flex items-center justify-center gap-1"
-      >
-        {DISCOVERY_IMAGES.map((item, idx) => {
-          const isCurrent = activeIndex === idx;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              aria-label={`عرض ${item.label}`}
-              onClick={() => handleDotClick(idx)}
-              className="babado-btn-dot-wrap p-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-[#B57A34] focus-visible:outline-offset-2"
-            >
-              <span
-                data-active={isCurrent ? 'true' : 'false'}
-                className={cn(
-                  'babado-btn-dot block h-1.5 rounded-full transition-all duration-300',
-                  isCurrent
-                    ? 'w-5 bg-[#B57A34]'
-                    : 'w-1.5 bg-[#1E1B1A]/20 hover:bg-[#1E1B1A]/40'
-                )}
-              />
-            </button>
-          );
-        })}
       </div>
 
       {/* Screen Reader Announcement */}

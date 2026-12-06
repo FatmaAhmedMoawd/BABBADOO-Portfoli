@@ -40,7 +40,7 @@ export const individualsContentAr = {
     title: createCopy('ما هو متاح الآن وما نبنيه', 'seed', 'confirmed'),
     availableNow: {
       title: createCopy('المتاح حاليًا', 'seed', 'confirmed'),
-      description: createCopy('التصفح والاطلاع على الدليل التعريفي الأولي للأنشطة والخدمات في الزقازيق، والتواصل المباشر مع أصحاب الأعمال.', 'seed', 'confirmed'),
+      description: createCopy('التصفح والاطلاع على الدليل التعريفي الأولي للأنشطة والخدمات في محافظة الشرقية، والتواصل المباشر مع أصحاب الأعمال.', 'seed', 'confirmed'),
     },
     upcoming: {
       title: createCopy('مزايا العضويات والخدمات الإضافية', 'seed', 'confirmed'),

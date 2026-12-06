@@ -77,7 +77,7 @@ const CARD_IMAGES: Record<string, { src: StaticImageData; alt: string }> = {
   },
   'local-directory': {
     src: aboutDiscoverImg,
-    alt: 'دليل الزقازيق المحلي للأنشطة والخدمات اليومية',
+    alt: 'الدليل المحلي للأنشطة والخدمات اليومية',
   },
   'next-step': {
     src: aboutBusinessesImg,

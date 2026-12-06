@@ -5,7 +5,7 @@ export const siteContentAr = {
   brandNameLatin: createCopy('BABBADOO', 'brief', 'confirmed'),
   tagline: createCopy('كل حاجة… ببساطة', 'seed', 'confirmed'),
   taglineEn: createCopy('Everything. Simply.', 'brief', 'confirmed'),
-  city: createCopy('الزقازيق', 'brief', 'confirmed'),
+  city: createCopy('الشرقية', 'brief', 'confirmed'),
   governorate: createCopy('الشرقية', 'brief', 'confirmed'),
   country: createCopy('مصر', 'brief', 'confirmed'),
   skipLink: createCopy('تخطي إلى المحتوى الرئيسي', 'brief', 'confirmed'),
@@ -24,7 +24,7 @@ export const siteContentAr = {
       'brief',
       'confirmed'
     ),
-    origin: createCopy('انطلقت من الزقازيق، محافظة الشرقية', 'brief', 'confirmed'),
+    origin: createCopy('انطلقت من محافظة الشرقية', 'brief', 'confirmed'),
     copyright: createCopy('جميع الحقوق محفوظة © بابادو', 'brief', 'confirmed'),
     rightsReserved: createCopy('بابادو | كل حاجة… ببساطة', 'brief', 'confirmed'),
     contactPendingNotice: createCopy('قناة التواصل قيد التجهيز المباشر', 'seed', 'confirmed'),

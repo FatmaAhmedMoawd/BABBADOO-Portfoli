@@ -37,6 +37,7 @@ export const siteConfig = {
     { href: '#about', label: 'عن بابادو' },
     { href: '#individuals', label: 'بابادو للأفراد' },
     { href: '#businesses', label: 'بابادو للأنشطة' },
+    { href: '#works', label: 'أعمالنا' },
     { href: '#contact', label: 'تواصل معنا' },
   ],
   headerCtas: [

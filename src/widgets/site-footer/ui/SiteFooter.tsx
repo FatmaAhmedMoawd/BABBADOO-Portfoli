@@ -7,7 +7,6 @@ import {
   Compass,
   Layers,
   Mail,
-  MapPin,
   Phone,
   PhoneCall,
 } from 'lucide-react';
@@ -277,14 +276,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     </a>
                   </li>
 
-                  <li className="sm:col-span-2 md:col-span-1 pt-1 md:pt-0.5 px-1 md:px-0 flex items-center gap-2.5 text-[#D4D0CD]/75">
-                    <span className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#E7CD7B]/85 flex items-center justify-center shrink-0">
-                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                    <span className="text-xs leading-relaxed">
-                      {siteContentAr.city.text}، محافظة {siteContentAr.governorate.text}
-                    </span>
-                  </li>
                 </ul>
               </div>
             </div>

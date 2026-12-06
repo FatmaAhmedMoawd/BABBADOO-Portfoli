@@ -2,7 +2,7 @@
 
 > **كل حاجة… ببساطة** — *Everything. Simply.*
 
-A premium, fast, accessible, Arabic-first (RTL) corporate portfolio website for **BABBADOO** — a local-market ecosystem originating in Zagazig, Sharqia, Egypt.
+A premium, fast, accessible, Arabic-first (RTL) corporate portfolio website for **BABBADOO** — a local-market ecosystem originating in Sharqia, Egypt.
 
 ---
 
@@ -109,7 +109,7 @@ export const flags = {
 - [x] Canonical URL handling and strict title/meta descriptions per page.
 - [ ] Connect Google Search Console and verify DNS records.
 - [ ] Connect Bing Webmaster Tools.
-- [ ] Create Google Business Profile for Zagazig office once street address is confirmed.
+- [ ] Create Google Business Profile for the office once street address is confirmed.
 
 ---
 

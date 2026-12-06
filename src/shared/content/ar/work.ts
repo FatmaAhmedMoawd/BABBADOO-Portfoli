@@ -16,9 +16,18 @@ export interface WorkProject {
 
 export const workContentAr = {
   meta: {
-    title: createCopy('أعمالنا | نماذج ومشاريع بابادو', 'brief', 'confirmed'),
+    title: createCopy('أنشطة انضمت لبابادو | الأنشطة على المنظومة', 'brief', 'confirmed'),
     description: createCopy(
-      'استعرض نماذج العمل والتصورات الإبداعية لتطوير الحضور الرقمي والهويات البصرية للأنشطة التجارية.',
+      'الأنشطة اللي انضمت لمنظومة بابادو، بصورها ووصفها زي ما هي عند كل نشاط.',
+      'brief',
+      'confirmed'
+    ),
+  },
+  platform: {
+    badge: createCopy('أنشطة المنظومة', 'brief', 'confirmed'),
+    headline: createCopy('الأنشطة اللي بقت على بابادو', 'brief', 'confirmed'),
+    lead: createCopy(
+      'صفحة بتجمع الأنشطة اللي انضمت للمنظومة، وصور كل نشاط ووصفه زي ما هي عنده.',
       'brief',
       'confirmed'
     ),

@@ -34,7 +34,7 @@ export const contactContentAr = {
       },
       city: {
         label: createCopy('المدينة', 'brief', 'confirmed'),
-        placeholder: createCopy('الزقازيق، أو مدينتك الحالية', 'seed', 'confirmed'),
+        placeholder: createCopy('مدينتك الحالية', 'seed', 'confirmed'),
       },
       requestType: {
         label: createCopy('نوع الطلب', 'brief', 'confirmed'),
@@ -72,6 +72,6 @@ export const contactContentAr = {
     title: createCopy('قنوات التواصل المباشرة', 'seed', 'confirmed'),
     notice: createCopy('قناة التواصل قيد التجهيز المباشر', 'brief', 'confirmed'),
     locationLabel: createCopy('المدينة والمقر الحالي:', 'seed', 'confirmed'),
-    locationValue: createCopy('الزقازيق، محافظة الشرقية، مصر', 'brief', 'confirmed'),
+    locationValue: createCopy('محافظة الشرقية، مصر', 'brief', 'confirmed'),
   },
 } as const;

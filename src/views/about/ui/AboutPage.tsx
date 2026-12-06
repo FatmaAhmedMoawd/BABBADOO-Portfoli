@@ -107,7 +107,7 @@ export const AboutPage: React.FC = () => {
                 <span>{startLocation.title.text}</span>
               </div>
               <h2 className="font-fluid-h2 font-bold text-[#FFFFFF]">
-                {startLocation.city.text}، {startLocation.governorate.text}
+                {startLocation.governorate.text}
               </h2>
               <p className="text-base text-[#E0DDDC] leading-relaxed">
                 {startLocation.description.text}
@@ -152,7 +152,7 @@ export const AboutPage: React.FC = () => {
               كن جزءًا من الحكاية
             </h2>
             <p className="text-sm sm:text-base text-[#E0DDDC] leading-relaxed">
-              سواء كنت صاحب نشاط في الزقازيق أو شريكًا مهتمًا، يسعدنا تواصلك لنبدأ الحوار.
+              سواء كنت صاحب نشاط أو شريكًا مهتمًا، يسعدنا تواصلك لنبدأ الحوار.
             </p>
             <div className="pt-2 flex justify-center">
               <Button href="/contact" variant="primary" size="lg">

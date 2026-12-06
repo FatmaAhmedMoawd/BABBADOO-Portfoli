@@ -93,7 +93,7 @@ export default async function Image() {
             color: '#E0DDDC',
           }}
         >
-          كل حاجة… ببساطة · الزقازيق، الشرقية
+          كل حاجة… ببساطة · الشرقية
         </div>
       </div>
     ),

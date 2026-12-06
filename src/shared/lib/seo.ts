@@ -25,7 +25,6 @@ export function constructMetadata({
     keywords: [
       'بابادو',
       'BABBADOO',
-      'الزقازيق',
       'الشرقية',
       'السوق المحلي',
       'أنشطة وخدمات قريبة',
@@ -120,7 +119,7 @@ export function getLocalBusinessJsonLd() {
     image: `${siteConfig.url}/opengraph-image.png`,
     logo: `${siteConfig.url}/brand/babbadoo-logo.png`,
     description:
-      'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي في الزقازيق ومحافظة الشرقية.',
+      'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي في محافظة الشرقية.',
     slogan: facts.taglineAr.value,
     email: 'info@babbadoo.app',
     telephone: '+201036366655',

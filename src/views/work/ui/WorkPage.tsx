@@ -1,23 +1,18 @@
 import React from 'react';
-import { flags } from '@/shared/config/flags';
-import { facts } from '@/shared/content/facts';
 import { workContentAr } from '@/shared/content/ar/work';
 import { SiteHeader } from '@/widgets/site-header';
 import { SiteFooter } from '@/widgets/site-footer';
 import { SkipLink } from '@/features/skip-link';
-import { Card } from '@/shared/ui/Card';
-import { Heading } from '@/shared/ui/Heading';
-import { Button } from '@/shared/ui/Button';
+import Image from 'next/image';
+import { PARTNER_SERVICES } from '@/widgets/partner-services-section/model/partnerServicesData';
 import { getBreadcrumbJsonLd } from '@/shared/lib/seo';
 
 export const WorkPage: React.FC = () => {
-  const { hero, emptyState, projects, illustrativeDisclaimer } = workContentAr;
+  const { platform } = workContentAr;
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: 'الرئيسية', path: '/' },
     { name: 'أعمالنا', path: '/work' },
   ]);
-
-  const hasApprovedWorks = flags.showWorks && facts.worksApproved.value.length > 0;
 
   return (
     <>
@@ -28,61 +23,90 @@ export const WorkPage: React.FC = () => {
       <SkipLink />
       <SiteHeader />
 
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="bg-[#FAF6EE] text-[#1E1B1A] focus:outline-none">
         {/* Work Hero */}
-        <section className="pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-[#231F20]">
-          <div className="babbadoo-container px-4 sm:px-6 lg:px-8 text-start">
+        <section className="border-b border-zinc-200/80 pb-12 pt-10 sm:pb-16 sm:pt-14">
+          <div className="babbadoo-container px-4 text-start sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <span className="text-xs font-semibold text-[#E7CD7B] tracking-wide block">
-                {hero.badge.text}
+              <span className="block text-xs font-semibold tracking-wide text-[#8A5A1F]">
+                {platform.badge.text}
               </span>
-              <h1 className="font-fluid-h1 font-bold text-[#FFFFFF] leading-tight">
-                {hero.headline.text}
+              <h1 className="font-fluid-h1 font-bold leading-tight text-balance text-[#1E1B1A]">
+                {platform.headline.text}
               </h1>
-              <p className="font-fluid-body text-[#E0DDDC] leading-relaxed">
-                {hero.lead.text}
-              </p>
+              <p className="font-fluid-body leading-relaxed text-[#5A514D]">{platform.lead.text}</p>
             </div>
           </div>
         </section>
 
-        {/* Content Section */}
-        <section className="py-16 sm:py-24">
+        {/* Activities on the platform */}
+        <section className="bg-white py-14 sm:py-20">
           <div className="babbadoo-container px-4 sm:px-6 lg:px-8">
-            {!hasApprovedWorks ? (
-              <div className="max-w-2xl mx-auto text-center p-8 sm:p-12 rounded-[var(--radius-l)] bg-[#231F20] border border-[#E7CD7B]/20 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#FFFFFF]">
-                  {emptyState.title.text}
+            <div className="space-y-10">
+              <div className="mx-auto max-w-2xl space-y-3 text-center">
+                <h2 className="text-2xl font-bold leading-tight text-balance text-[#1E1B1A] sm:text-3xl lg:text-[2.35rem]">
+                  أنشطة انضمت للمنظومة
                 </h2>
-                <p className="text-sm sm:text-base text-[#E0DDDC] leading-relaxed">
-                  {emptyState.description.text}
-                </p>
-                <div className="pt-4 flex justify-center">
-                  <Button href="/contact" variant="primary" size="md">
-                    تواصل لمناقشة مشروعك
-                  </Button>
-                </div>
               </div>
-            ) : (
-              <div className="space-y-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-start">
-                  {projects.map((proj) => (
-                    <Card key={proj.id} className="p-6">
-                      <h3 className="text-xl font-bold text-[#FFFFFF]">{proj.businessName}</h3>
-                      <p className="text-sm text-[#E0DDDC]">{proj.need}</p>
-                    </Card>
-                  ))}
-                </div>
-                <p className="text-xs text-[#E0DDDC]/80 text-start">
-                  {illustrativeDisclaimer.text}
-                </p>
+
+              <div className="grid grid-cols-1 gap-5 text-start sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                {PARTNER_SERVICES.map((partner, index) => {
+                  const isFeatured = index === 0;
+                  const isCompanion = index === 1;
+                  return (
+                    <article
+                      key={partner.id}
+                      className={`flex h-full flex-col overflow-hidden rounded-[var(--radius-l)] border border-[#EDE2C9] bg-[#FDFAF3] shadow-[0_12px_30px_-24px_rgba(120,90,30,0.5)] transition-[border-color,box-shadow,translate] duration-300 hover:border-[#D9B35A] hover:[translate:0_-3px] hover:shadow-[0_18px_36px_-24px_rgba(120,90,30,0.55)] motion-reduce:transition-none motion-reduce:hover:[translate:0_0] ${
+                        isFeatured ? 'sm:col-span-2' : ''
+                      }`}
+                    >
+                      <div
+                        className={`relative w-full overflow-hidden bg-[#F1E7D2] ${
+                          isFeatured
+                            ? 'aspect-[4/3] sm:aspect-[16/10]'
+                            : isCompanion
+                              ? 'aspect-[4/3] sm:aspect-auto sm:min-h-[240px] sm:flex-1'
+                              : 'aspect-[4/3]'
+                        }`}
+                      >
+                        <Image
+                          src={partner.imageSrc}
+                          alt={partner.imageAlt}
+                          fill
+                          sizes={
+                            isFeatured
+                              ? '(max-width: 639px) 92vw, (max-width: 1023px) 92vw, 62vw'
+                              : '(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 30vw'
+                          }
+                          className="object-cover object-center"
+                        />
+                      </div>
+                      <div className={`space-y-2 ${isFeatured ? 'p-5 sm:p-6 lg:p-7' : 'p-5 sm:p-6'}`}>
+                        <h3
+                          className={`font-bold text-[#1E1B1A] ${
+                            isFeatured ? 'text-lg sm:text-xl lg:text-2xl' : 'text-base sm:text-[17px]'
+                          }`}
+                        >
+                          {partner.title}
+                        </h3>
+                        <p
+                          className={`leading-relaxed text-[#5A514D] ${
+                            isFeatured ? 'text-sm sm:text-[15px]' : 'text-[13px] sm:text-sm'
+                          }`}
+                        >
+                          {partner.summary}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-            )}
+            </div>
           </div>
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter surface="light" />
     </>
   );
 };

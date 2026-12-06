@@ -71,26 +71,6 @@ export const AboutSection: React.FC = () => {
             </Reveal>
           </div>
         </div>
-
-        {/* خط فاصل خفيف بين الجزء العلوي والسفلي */}
-        <div className="h-px w-full bg-gradient-to-l from-transparent via-amber-600/25 to-transparent" />
-
-        {/* الجزء السفلي: تقسيم المحتوى + كاروسيل الكروت ثلاثي الأبعاد */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start lg:items-center">
-          {/* العمود الجانبي (5 أعمدة) */}
-          <AboutBottomSidebar
-            badgeText={bottom.badge.text}
-            headlineText={bottom.headline.text}
-            subtitleText={bottom.subtitle.text}
-            primaryCtaText={bottom.primaryCta.text}
-            secondaryCtaText={bottom.secondaryCta.text}
-          />
-
-          {/* عمود الكاروسيل التفاعلي ثلاثي الأبعاد (7 أعمدة) */}
-          <div className="lg:col-span-7 min-w-0">
-            <AboutCards3DCarousel cards={cardsData} />
-          </div>
-        </div>
       </div>
     </section>
   );

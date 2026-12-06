@@ -1188,3 +1188,131 @@ html.hc-buttons .babado-btn-dot-wrap:focus-visible {
     rgba(41, 42, 45, 0) 100%
   );
 }
+
+/* Hero: decorative cards scale with the viewport so the whole hero fits one screen (desktop only) */
+.hero-dots {
+  background-image: radial-gradient(circle, rgba(176, 138, 58, 0.32) 1.1px, transparent 1.6px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 48% 62% at 50% 50%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 48% 62% at 50% 50%, transparent 55%, #000 100%);
+  opacity: 0.4;
+}
+.hero-cluster { scale: 0.62; }
+.hero-top-card { scale: 0.8; }
+@media (min-width: 1280px) { .hero-cluster { scale: 0.72; } .hero-top-card { scale: 0.85; } }
+@media (min-width: 1280px) and (min-height: 650px) { .hero-cluster { scale: 0.95; } .hero-top-card { scale: 0.95; } }
+@media (min-width: 1280px) and (min-height: 760px) { .hero-cluster { scale: 1.15; } .hero-top-card { scale: 1.05; } }
+@media (min-width: 1280px) and (min-height: 850px) { .hero-cluster { scale: 1.2; } .hero-top-card { scale: 1.15; } }
+@media (min-width: 1280px) and (min-height: 1000px) { .hero-cluster { scale: 1.35; } .hero-top-card { scale: 1.3; } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 699px) { .hero-cluster { scale: 0.5; } .hero-top-card { scale: 0.75; } }
+
+/* ==========================================================================
+   Hero floating cards — gentle idle motion
+   Uses the `translate` property so the cards keep their `transform` rotation.
+   ========================================================================== */
+@keyframes hero-card-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -10px;
+  }
+}
+
+.hero-float {
+  animation: hero-card-float 7s ease-in-out infinite alternate;
+  will-change: translate;
+}
+
+.hero-float-b {
+  animation-duration: 8.6s;
+  animation-delay: -1.4s;
+}
+
+.hero-float-c {
+  animation-duration: 7.9s;
+  animation-delay: -3.1s;
+}
+
+.hero-float-d {
+  animation-duration: 9.2s;
+  animation-delay: -0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .hero-float-b,
+  .hero-float-c,
+  .hero-float-d {
+    animation: none;
+    translate: 0 0;
+  }
+}
+
+/* Hero card hover: lift + reveal the arrow, only where hover exists. */
+.hero-card-arrow {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-card:hover .hero-card-arrow {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-arrow {
+    transition: none;
+  }
+}
+
+/* أعمال سابقة pager: every page's cards share the same grid cells, so all cards get the tallest height */
+.works-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+.works-pager > li {
+  grid-column: var(--c2);
+  grid-row: var(--r2);
+}
+@media (min-width: 640px) {
+  .works-pager { gap: 20px; }
+}
+@media (min-width: 1024px) {
+  .works-pager { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .works-pager > li { grid-column: var(--c4); grid-row: 1; }
+}
+
+/* Options cards: solid accent backing card behind the white face.
+   Desktop keeps the full tilt; on mobile the tilt and offset shrink so the backing
+   stays inside the card's own footprint (no rise into the heading, no overlap with
+   the next card in the slider). */
+.opt-backing {
+  transform: translate(-10px, -10px) rotate(4deg);
+}
+
+@media (max-width: 639px) {
+  .opt-backing {
+    transform: translate(-5px, -4px) rotate(1.25deg);
+  }
+}
+@keyframes partner-slide-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.partner-track { animation: partner-slide-left 70s linear infinite; }
+.partner-track-right { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .partner-track { animation: none; } }
+
+/* approach wires: slow travelling gold highlight, staggered per wire */
+@keyframes approach-flow {
+  from { stroke-dashoffset: 109; }
+  to { stroke-dashoffset: 0; }
+}
+.approach-flow {
+  animation: approach-flow 5.6s linear infinite;
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach-flow { animation: none; opacity: 0; }
+}

@@ -3,19 +3,64 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/shared/config/site';
 import { Logo } from '@/shared/ui/Logo';
-import { Button } from '@/shared/ui/Button';
 import { MobileNavDrawer, MobileNavTrigger } from '@/features/mobile-nav';
 import { HighContrastToggle } from '@/features/high-contrast';
 import { cn } from '@/shared/lib/cn';
+import { ActivitiesMegaMenu } from './ActivitiesMegaMenu';
 
 export const SiteHeader: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMegaOpen, setIsMegaOpen] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'individuals', 'businesses', 'contact'];
+    if (!isMegaOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (barRef.current && !barRef.current.contains(e.target as Node)) setIsMegaOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMegaOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isMegaOpen]);
+
+  const goToActivity = (id: string) => {
+    setIsMegaOpen(false);
+    if (document.getElementById('businesses')) {
+      window.dispatchEvent(new CustomEvent('babbadoo:goto-activity', { detail: id }));
+    } else {
+      window.location.href = `/#activity-${id}`;
+    }
+  };
+  const mobileSearchRef = useRef<HTMLInputElement>(null);
+  const hasScrolledToResults = useRef(false);
+
+  const closeMobileSearch = useCallback(() => {
+    setIsSearchOpen(false);
+    hasScrolledToResults.current = false;
+    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: '' }));
+  }, []);
+
+  useEffect(() => {
+    if (isSearchOpen) mobileSearchRef.current?.focus();
+  }, [isSearchOpen]);
+
+  const scrollToResults = () => {
+    const el = document.getElementById('businesses-results') ?? document.getElementById('businesses');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  useEffect(() => {
+    const sectionIds = ['home', 'about', 'individuals', 'businesses', 'works', 'contact'];
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -65,59 +110,112 @@ export const SiteHeader: React.FC = () => {
     <>
       <header
         className={cn(
-          'sticky top-0 w-full transition-colors duration-300 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)] h-16 md:h-auto',
+          'sticky top-0 w-full transition-colors duration-300 px-3 sm:px-5 lg:px-8 pt-3 pb-2 md:pt-4',
           isMobileMenuOpen ? 'z-50 md:z-40' : 'z-40',
-          isScrolled
-            ? 'bg-[#0D0D0D]/95 border-b border-[#E7CD7B]/20 md:py-3'
-            : 'bg-[#111111]/95 border-b border-white/10 md:py-5',
-          isMobileMenuOpen && 'max-md:bg-[#0D0D0D] max-md:border-b max-md:border-[#E7CD7B]/20'
+          isScrolled ? 'bg-transparent' : 'bg-[#FBF6EA]'
         )}
       >
-        <div className="babbadoo-container h-full px-4 sm:px-6 lg:px-8">
+        <div
+          ref={barRef}
+          onKeyDown={(e) => { if (e.key === 'Escape') setIsMegaOpen(false); }}
+          className={cn(
+            'relative mx-auto max-w-[1240px] rounded-2xl border bg-white/90 backdrop-blur-md transition-shadow duration-300 px-3 sm:px-5 lg:px-6 h-14 md:h-[68px]',
+            isMegaOpen && 'md:rounded-b-none',
+            isScrolled
+              ? 'border-[#E7CD7B]/60 shadow-[0_8px_30px_rgba(120,90,30,0.18)]'
+              : 'border-[#E9DDBB] shadow-[0_4px_20px_rgba(120,90,30,0.08)]'
+          )}
+        >
           <div className="flex flex-row-reverse md:flex-row items-center justify-between gap-3 lg:gap-6 xl:gap-8 h-full">
-            {/* Zone 1: Single element brand mark (Logo on left on mobile, right on desktop RTL) */}
             <div className="shrink-0 flex items-center">
               <a
                 href="#home"
                 onClick={(e) => handleNavClick(e, '#home')}
-                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded-[var(--radius-s)]"
+                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-lg"
                 aria-label="الرئيسية"
               >
-                <Logo variant="dark" isLink={false} priority={true} size="md" />
+                <Logo variant="dark" isLink={false} priority={true} size="sm" />
               </a>
+              <form
+                role="search"
+                aria-label="بحث في الأنشطة"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const q = String(new FormData(e.currentTarget).get('q') ?? '');
+                  const target = document.getElementById('businesses');
+                  if (target) {
+                    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: q }));
+                    target.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    try {
+                      window.sessionStorage.setItem('babbadoo-search', q);
+                    } catch {
+                      /* storage unavailable */
+                    }
+                    window.location.href = '/#businesses';
+                  }
+                }}
+                className="hidden lg:flex items-center ms-4 xl:ms-5 h-10 w-40 xl:w-52 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 ps-3 pe-3 gap-2 transition-colors hover:border-[#C99A3F] focus-within:border-[#C99A3F]"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                <input
+                  type="search"
+                  name="q"
+                  aria-label="ابحث عن نشاط"
+                  placeholder="ابحث عن نشاط"
+                  onChange={(e) => {
+                    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: e.target.value }));
+                  }}
+                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#2A2421] placeholder:text-[#7A6A50] !outline-none focus:!outline-none focus-visible:!outline-none !shadow-none !ring-0 [&::-webkit-search-cancel-button]:appearance-none"
+                />
+              </form>
             </div>
 
-            {/* Zone 2: Navigation links with yellow hover and pulling underline animation (Desktop only) */}
             <nav
               aria-label="التصفح الرئيسي"
-              className="hidden md:flex items-center md:gap-3 lg:gap-6 xl:gap-7 text-[13.5px] lg:text-[15px] xl:text-base font-semibold"
+              className="hidden md:flex items-center md:gap-3 lg:gap-4 xl:gap-6 text-[13.5px] lg:text-[15px] xl:text-base font-semibold"
             >
               {siteConfig.navLinks.map((link) => {
                 const isActive = activeSection === link.href;
+                if (link.href === '#businesses') {
+                  return (
+                    <span key={link.href} className="inline-flex items-center">
+                      <button
+                        type="button"
+                        onClick={() => setIsMegaOpen((o) => !o)}
+                        aria-haspopup="true"
+                        aria-expanded={isMegaOpen}
+                        aria-controls="activities-mega-menu"
+                        className={cn(
+                          'group relative inline-flex items-center gap-1 py-2 px-1 whitespace-nowrap shrink-0 transition-colors duration-200 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-lg',
+                          isActive || isMegaOpen ? 'text-[#8A5A1F] font-bold' : 'text-[#3A3330] hover:text-[#8A5A1F]'
+                        )}
+                      >
+                        <span className="relative z-10">{link.label}</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className={cn('h-3.5 w-3.5 transition-transform', isMegaOpen && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                        <span aria-hidden="true" className={cn('absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none', isActive || isMegaOpen ? 'w-full' : 'w-0 group-hover:w-full')} />
+                      </button>
+                    </span>
+                  );
+                }
                 return (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={cn(
-                      'group relative py-2 px-1 whitespace-nowrap shrink-0 transition-colors duration-200 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded-[var(--radius-s)]',
+                      'group relative py-2 px-1 whitespace-nowrap shrink-0 transition-colors duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-lg',
                       isActive
-                        ? 'text-[#E7CD7B] font-bold'
-                        : 'text-[#E0DDDC] hover:text-[#E7CD7B]'
+                        ? 'text-[#8A5A1F] font-bold'
+                        : 'text-[#3A3330] hover:text-[#8A5A1F]'
                     )}
                   >
-                    <span className="relative z-10 transition-colors duration-200">
-                      {link.label}
-                    </span>
-
-                    {/* Underline animation that pulls / expands on hover and when active */}
+                    <span className="relative z-10">{link.label}</span>
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#E7CD7B] transition-all duration-300 ease-out pointer-events-none',
-                        isActive
-                          ? 'w-full shadow-[0_0_8px_rgba(231,205,123,0.6)]'
-                          : 'w-0 group-hover:w-full'
+                        'absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none',
+                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
                       )}
                     />
                   </a>
@@ -125,31 +223,30 @@ export const SiteHeader: React.FC = () => {
               })}
             </nav>
 
-            {/* Zone 3: Two Action Buttons + High Contrast Toggle on Desktop + Mobile Controls */}
             <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
-              <Button
-                href="#about"
-                variant="glow-subtle"
-                surface="dark"
-                glowTone="gold"
-                size="md"
-                className="hidden md:inline-flex md:min-w-0 lg:min-w-[124px] xl:min-w-[132px]"
-                coreClassName="md:px-3.5 lg:px-5 xl:px-6 py-2 md:text-[13px] lg:text-[15px] font-bold"
-                onClick={(e) => handleNavClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#about')}
-              >
-                اعرف بابادو
-              </Button>
-              <Button
+              <a
                 href="#businesses"
-                variant="secondary"
-                size="md"
-                className="hidden md:inline-flex md:min-w-0 lg:min-w-[124px] xl:min-w-[132px] md:px-3.5 lg:px-5 xl:px-6 py-2.5 md:text-[13px] lg:text-[15px] font-bold rounded-full"
-                onClick={(e) => handleNavClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#businesses')}
+                onClick={(e) => handleNavClick(e, '#businesses')}
+                className="hidden md:inline-flex lg:hidden items-center justify-center rounded-xl border border-[#E0CFA2] bg-white px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#3A3330] transition-colors hover:border-[#B57A34] hover:bg-[#FBF3DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
               >
                 عندك نشاط؟
-              </Button>
+              </a>
+              <a
+                href="#businesses"
+                onClick={(e) => handleNavClick(e, '#businesses')}
+                className="hidden lg:inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#1E1B1A] shadow-[0_6px_16px_rgba(201,154,63,0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
+              >
+                عندك نشاط؟
+              </a>
+              <a
+                href="#about"
+                onClick={(e) => handleNavClick(e, '#about')}
+                className="hidden md:inline-flex lg:hidden items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#1E1B1A] shadow-[0_6px_16px_rgba(201,154,63,0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
+              >
+                اعرف بابادو
+              </a>
               <HighContrastToggle
-                className="hidden md:inline-flex"
+                className="hidden md:inline-flex !text-[#8A5A1F] hover:!text-[#B57A34]"
               />
               <MobileNavTrigger
                 isOpen={isMobileMenuOpen}
@@ -157,27 +254,76 @@ export const SiteHeader: React.FC = () => {
                 buttonRef={mobileTriggerRef}
               />
               {!isMobileMenuOpen && (
-                <Button
-                  href="#about"
-                  variant="glow-subtle"
-                  surface="dark"
-                  glowTone="gold"
-                  size="sm"
-                  className="md:hidden"
-                  coreClassName="px-3.5 py-1.5 min-h-[34px] text-xs font-bold"
-                  onClick={(e) => handleNavClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '#about')}
+                <button
+                  type="button"
+                  onClick={() => (isSearchOpen ? closeMobileSearch() : setIsSearchOpen(true))}
+                  aria-label={isSearchOpen ? 'إغلاق البحث' : 'بحث عن نشاط'}
+                  aria-expanded={isSearchOpen}
+                  className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full text-[#3A3330] hover:text-[#8A5A1F] focus-visible:outline-none"
                 >
-                  اعرف بابادو
-                </Button>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                </button>
               )}
               {!isMobileMenuOpen && (
-                <HighContrastToggle
-                  className="md:hidden"
-                />
+                <a
+                  href="#businesses"
+                  onClick={(e) => handleNavClick(e, '#businesses')}
+                  className="md:hidden inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-3 py-1.5 min-h-[34px] text-xs font-bold text-[#1E1B1A] whitespace-nowrap"
+                >
+                  عندك نشاط؟
+                </a>
+              )}
+              {!isMobileMenuOpen && (
+                <HighContrastToggle className="md:hidden !text-[#8A5A1F]" />
               )}
             </div>
           </div>
+          {isMegaOpen && (
+            <ActivitiesMegaMenu
+              onNavigate={(e, href) => { setIsMegaOpen(false); handleNavClick(e, href); }}
+              onActivity={(e, id) => { e.preventDefault(); goToActivity(id); }}
+            />
+          )}
         </div>
+        {isSearchOpen && !isMobileMenuOpen && (
+          <form
+            role="search"
+            aria-label="بحث في الأنشطة"
+            onSubmit={(e) => {
+              e.preventDefault();
+              scrollToResults();
+              mobileSearchRef.current?.blur();
+            }}
+            className="md:hidden absolute inset-x-3 top-full -mt-0.5 z-30 flex items-center gap-2 rounded-2xl border border-[#E9DDBB] bg-white p-2 shadow-[0_12px_30px_rgba(120,90,30,0.18)]"
+          >
+            <div className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 px-3.5 transition-colors focus-within:border-[#C99A3F]">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input
+                ref={mobileSearchRef}
+                type="search"
+                name="q"
+                enterKeyHint="search"
+                aria-label="ابحث عن نشاط"
+                placeholder="ابحث عن نشاط"
+                onChange={(e) => {
+                  window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: e.target.value }));
+                  if (!hasScrolledToResults.current && e.target.value.trim()) {
+                    hasScrolledToResults.current = true;
+                    scrollToResults();
+                  }
+                }}
+                className="min-w-0 flex-1 bg-transparent text-base text-[#2A2421] placeholder:text-[#7A6A50] !outline-none focus:!outline-none focus-visible:!outline-none !shadow-none !ring-0 [&::-webkit-search-cancel-button]:appearance-none"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={closeMobileSearch}
+              className="shrink-0 rounded-full px-3 py-2 text-sm font-bold text-[#3A3330] hover:text-[#8A5A1F] focus-visible:outline-none"
+            >
+              إغلاق
+            </button>
+          </form>
+        )}
       </header>
 
       <MobileNavDrawer

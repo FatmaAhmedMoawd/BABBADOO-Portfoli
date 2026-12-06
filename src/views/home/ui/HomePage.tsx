@@ -1,9 +1,12 @@
 import React from 'react';
 import { Hero } from '@/widgets/hero';
-import { BrandPromiseSlider } from '@/widgets/brand-promise-slider';
+import { ApproachSection } from '@/widgets/approach-section';
 import { AboutSection } from '@/widgets/about-section';
+import { AudienceSectionB } from '@/widgets/audience-section';
+import { WhyChooseUs } from '@/widgets/why-choose-us';
 import { IndividualsSection } from '@/widgets/individuals-section';
 import { BusinessesSection } from '@/widgets/businesses-section';
+import { WorksGallery } from '@/widgets/works-gallery';
 import { PartnerServicesSection } from '@/widgets/partner-services-section';
 import { ContactSection } from '@/widgets/contact-section';
 import { SiteHeader } from '@/widgets/site-header';
@@ -43,16 +46,25 @@ export const HomePage: React.FC = () => {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         {/* سيكشن 1: الرئيسية */}
         <Hero />
-        <BrandPromiseSlider />
+        <ApproachSection />
 
         {/* سيكشن 2: عن بابادو */}
         <AboutSection />
+
+        {/* سيكشن 3: من نخدم */}
+        <AudienceSectionB />
 
         {/* سيكشن 3: بابادو للأفراد */}
         <IndividualsSection />
 
         {/* سيكشن 4: بابادو للأنشطة */}
         <BusinessesSection />
+
+        {/* ليه تختارنا */}
+        <WhyChooseUs />
+
+        {/* سابقة أعمال */}
+        <WorksGallery />
 
         {/* سيكشن 5: حلول وخدمات من خلال شركائنا */}
         <PartnerServicesSection />

@@ -144,15 +144,58 @@ export interface BusinessesSectionProps {
   categories?: readonly BusinessCategoryItem[];
 }
 
+const normalizeAr = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export const SEARCH_EVENT = 'babbadoo:search';
+export const SEARCH_STORAGE_KEY = 'babbadoo-search';
+
 export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
-  categories = BUSINESS_CATEGORIES,
+  categories: allCategories = BUSINESS_CATEGORIES,
 }) => {
+  const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem(SEARCH_STORAGE_KEY);
+      if (saved) {
+        setQuery(saved);
+        window.sessionStorage.removeItem(SEARCH_STORAGE_KEY);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    const onSearch = (e: Event) => {
+      setQuery(String((e as CustomEvent<string>).detail ?? ''));
+      setCurrentPage(1);
+    };
+    window.addEventListener(SEARCH_EVENT, onSearch);
+    return () => window.removeEventListener(SEARCH_EVENT, onSearch);
+  }, []);
+
+  const categories = useMemo(() => {
+    const tokens = normalizeAr(query).split(' ').filter(Boolean);
+    if (tokens.length === 0) return allCategories;
+    return allCategories.filter((c) => {
+      const hay = normalizeAr(`${c.title} ${c.sectorLabel} ${c.summary} ${c.imageAlt}`);
+      return tokens.every((t) => hay.includes(t));
+    });
+  }, [allCategories, query]);
+
   const prefersReducedMotion = useReducedMotion() ?? false;
   const gridContainerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isTwoCol, setIsTwoCol] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [pendingActivity, setPendingActivity] = useState<string | null>(null);
 
   useEffect(() => {
     const mobileMql = window.matchMedia('(max-width: 639px)');
@@ -173,6 +216,33 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
   const perPage = isMobile ? MOBILE_CATEGORIES_PER_PAGE : CATEGORIES_PER_PAGE;
   const totalPages = Math.max(1, Math.ceil(categories.length / perPage));
   const safePage = Math.min(currentPage, totalPages);
+
+  useEffect(() => {
+    const goTo = (id: string) => {
+      const idx = allCategories.findIndex((c) => c.id === id);
+      if (idx < 0) return;
+      setQuery('');
+      setCurrentPage(Math.floor(idx / perPage) + 1);
+      setPendingActivity(id);
+    };
+    const onGoto = (e: Event) => goTo(String((e as CustomEvent<string>).detail ?? ''));
+    window.addEventListener('babbadoo:goto-activity', onGoto);
+    const m = window.location.hash.match(/^#activity-(.+)$/);
+    if (m) goTo(decodeURIComponent(m[1]));
+    return () => window.removeEventListener('babbadoo:goto-activity', onGoto);
+  }, [allCategories, perPage]);
+
+  useEffect(() => {
+    if (!pendingActivity) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(`activity-${pendingActivity}`)?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+      setPendingActivity(null);
+    }, 450);
+    return () => window.clearTimeout(t);
+  }, [pendingActivity, safePage, prefersReducedMotion]);
 
   const visibleCategories = useMemo(() => {
     const startIndex = (safePage - 1) * perPage;
@@ -265,14 +335,34 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
         {/* 2. Paginated Category Cards Grid (Mobile & Desktop) */}
         <div
           ref={gridContainerRef}
-          className="babbadoo-container px-4 sm:px-6 lg:px-8 scroll-mt-28"
+          id="businesses-results"
+          className="babbadoo-container px-4 sm:px-6 lg:px-8 scroll-mt-40 lg:scroll-mt-28"
           role="region"
           aria-label="فئات الأنشطة التجارية"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
+          {query.trim() && (
+            <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-zinc-700" role="status">
+              <span>
+                {categories.length > 0
+                  ? `نتائج البحث عن «${query.trim()}»: ${categories.length}`
+                  : `مفيش نتائج لـ «${query.trim()}»`}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: '' }));
+                }}
+                className="rounded-full border border-zinc-300 bg-white px-3 py-1 font-semibold hover:border-[#B57A34]"
+              >
+                مسح البحث
+              </button>
+            </div>
+          )}
           <div
-            key={`${perPage}-${safePage}`}
+            key={`${perPage}-${safePage}-${query}`}
             className="flex flex-wrap justify-center gap-6 lg:gap-7 py-2"
           >
             {visibleCategories.map((category, idx) => {
@@ -292,7 +382,8 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
               return (
                 <div
                   key={category.id}
-                  className="w-full max-w-[340px] sm:max-w-none sm:w-[calc(50%-12px)] lg:w-[calc(25%-21px)] flex"
+                  id={`activity-${category.id}`}
+                  className="scroll-mt-28 w-full max-w-[340px] sm:max-w-none sm:w-[calc(50%-12px)] lg:w-[calc(25%-21px)] flex"
                 >
                   <Reveal
                     variant={isRightItem ? 'fromRight' : 'fromLeft'}
