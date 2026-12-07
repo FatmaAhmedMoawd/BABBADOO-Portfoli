@@ -24,7 +24,7 @@ export const HighContrastToggle: React.FC<HighContrastToggleProps> = ({
       aria-pressed={isHighContrast}
       onClick={toggleHighContrast}
       className={cn(
-        'group relative inline-flex items-center justify-center p-2 rounded-full cursor-pointer select-none bg-transparent border-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E09F3E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]',
+        'hc-toggle group relative inline-flex items-center justify-center p-2 rounded-full cursor-pointer select-none bg-transparent border-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E09F3E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]',
         isHighContrast
           ? 'text-[#E09F3E] drop-shadow-[0_0_8px_rgba(224,159,62,0.65)]'
           : 'text-[#E7CD7B] hover:text-[#E09F3E] hover:drop-shadow-[0_0_8px_rgba(224,159,62,0.5)]',

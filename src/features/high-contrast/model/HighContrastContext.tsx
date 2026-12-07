@@ -7,6 +7,7 @@ import React, {
   useMemo,
   useSyncExternalStore,
 } from 'react';
+import { useButtonsOnlyPalette } from './useButtonsOnlyPalette';
 
 const STORAGE_KEY = 'babado-high-contrast-buttons';
 const HC_CLASS = 'hc-buttons';
@@ -61,6 +62,8 @@ function getServerSnapshot(): boolean {
 export const HighContrastProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  useButtonsOnlyPalette();
+
   const isHighContrast = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -69,7 +72,13 @@ export const HighContrastProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const setHighContrast = useCallback((value: boolean) => {
     try {
-      document.documentElement.classList.toggle(HC_CLASS, value);
+      const root = document.documentElement;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        root.classList.add('hc-fade');
+        window.setTimeout(() => root.classList.remove('hc-fade'), 520);
+      }
+      root.classList.toggle(HC_CLASS, value);
       window.localStorage.setItem(STORAGE_KEY, value ? 'true' : 'false');
       window.dispatchEvent(new Event(CHANGE_EVENT));
     } catch {

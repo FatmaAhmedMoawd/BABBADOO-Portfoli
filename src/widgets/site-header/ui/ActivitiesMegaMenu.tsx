@@ -95,7 +95,7 @@ export const ActivitiesMegaMenu: React.FC<Props> = ({ onNavigate, onActivity }) 
           onClick={(e) => onNavigate(e, '#contact')}
           className="whitespace-nowrap rounded-full border border-[#E0CFA2] bg-white px-5 py-2 text-[13.5px] font-semibold text-[#2A2421] hover:border-[#B57A34]"
         >
-          عندك نشاط؟ عرّفنا بيه
+          عندك نشاط؟ عّرفنا بيه
         </a>
       </div>
     </div>

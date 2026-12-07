@@ -53,7 +53,7 @@ export const contactContentAr = {
     submitButton: createCopy('إرسال الطلب', 'brief', 'confirmed'),
     submitting: createCopy('جاري الإرسال...', 'seed', 'confirmed'),
     success: createCopy(
-      'وصلت رسالتك. فريق بابادو هيراجعها ويتواصل معاك على الوسيلة اللي سجلتها.',
+      'جهزنا رسالتك على واتساب. افتح واتساب واضغط إرسال عشان توصلنا.',
       'brief',
       'confirmed'
     ),

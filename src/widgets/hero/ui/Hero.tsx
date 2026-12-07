@@ -13,17 +13,20 @@ const HERO_WATERMARK_URL = '/brand/babbadoo-logo.webp';
  * the same destination the footer already uses for its social icons.
  * Swap these hrefs once the real accounts are confirmed.
  */
-const SOCIAL_CONTACT_HREF = '/#contact';
 
 /**
  * PLACEHOLDER hero figures.
  * Example numbers shown where the "شركاؤنا +10 شريك" row used to sit.
  * Replace with the real counts once they are confirmed.
  */
-const HERO_STATS = [
-  { value: '+40', label: 'نشاط' },
-  { value: '6', label: 'مناطق' },
-  { value: '3', label: 'سنين شغل' },
+/** Partner logos already shipped with the site, used in the hero trust strip. */
+const STACK_LOGOS = [
+  '/assets/clients/abdullah-omar-logo.webp',
+  '/assets/clients/islam-cash-logo.webp',
+  '/assets/clients/sakr-logo.webp',
+  '/assets/clients/sorour-logo.webp',
+  '/assets/clients/helmy-logo.webp',
+  '/assets/clients/elbob-logo.webp',
 ] as const;
 
 const YouTubeIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -102,11 +105,11 @@ type SocialTile = {
 };
 
 const SOCIAL_TILES: SocialTile[] = [
-  { id: 'facebook', label: 'فيسبوك', Icon: FacebookIcon, tilt: -14, offset: 13, iconClassName: 'h-6 w-6 sm:h-7 sm:w-7' },
-  { id: 'tiktok', label: 'تيك توك', Icon: TikTokIcon, tilt: -9, offset: -13, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
-  { id: 'instagram', label: 'إنستجرام', Icon: InstagramIcon, tilt: 11, offset: 15, iconClassName: 'h-7 w-7 sm:h-8 sm:w-8' },
-  { id: 'linkedin', label: 'لينكدإن', Icon: LinkedInIcon, tilt: -9, offset: -11, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
-  { id: 'x', label: 'إكس (تويتر)', Icon: XIcon, tilt: 13, offset: 13, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
+  { id: 'facebook', label: 'فيسبوك', Icon: FacebookIcon, tilt: 0, offset: 0, iconClassName: 'h-6 w-6 sm:h-7 sm:w-7' },
+  { id: 'tiktok', label: 'تيك توك', Icon: TikTokIcon, tilt: 0, offset: 0, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
+  { id: 'instagram', label: 'إنستجرام', Icon: InstagramIcon, tilt: 0, offset: 0, iconClassName: 'h-7 w-7 sm:h-8 sm:w-8' },
+  { id: 'linkedin', label: 'لينكدإن', Icon: LinkedInIcon, tilt: 0, offset: 0, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
+  { id: 'x', label: 'إكس (تويتر)', Icon: XIcon, tilt: 0, offset: 0, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
 ];
 
 /**
@@ -302,23 +305,32 @@ export const Hero: React.FC = () => {
             {hero.description.text}
           </p>
 
-          {/* PLACEHOLDER numbers strip: example figures, replace with the real counts */}
+          {/* Trust strip: real partner logos, no invented figures */}
           <div
             className="mt-7 sm:mt-8 lg:mt-[clamp(0.8rem,2.8vh,2.25rem)] flex items-center justify-center"
-            aria-label="أرقام بابادو"
+            aria-label="شركاء بابادو"
           >
-            <div className="flex items-stretch divide-x divide-[#EBDCB8] rounded-full border border-[#EBDCB8] bg-white/70 px-1.5 py-1 shadow-[0_4px_14px_rgba(150,112,44,0.10)]">
-              {HERO_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="whitespace-nowrap px-3 text-sm font-semibold text-[#5A514D] sm:px-4 sm:text-[15px] [@media(min-width:1024px)_and_(max-height:649px)]:px-3 [@media(min-width:1024px)_and_(max-height:649px)]:text-[13px]"
-                >
-                  <span dir="ltr" className="font-bold text-[#8A5A1F]">
-                    {stat.value}
-                  </span>{' '}
-                  <span>{stat.label}</span>
-                </div>
-              ))}
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="whitespace-nowrap text-[12.5px] font-semibold text-[#5A514D] sm:text-[13.5px]">
+                أكثر من 15 نشاط معانا
+              </span>
+              <div className="flex items-center" dir="ltr" aria-hidden="true">
+                {STACK_LOGOS.map((logo, i) => (
+                  <span
+                    key={logo}
+                    className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#EBDCB8] bg-white shadow-[0_2px_6px_rgba(150,112,44,0.16)] sm:h-9 sm:w-9"
+                    style={{ marginLeft: i === 0 ? 0 : -10, zIndex: STACK_LOGOS.length - i }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={logo}
+                      alt=""
+                      className="h-full w-full object-contain p-[3px]"
+                      draggable={false}
+                    />
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -342,17 +354,18 @@ export const Hero: React.FC = () => {
             aria-label="حسابات بابادو على منصات التواصل"
             className="pointer-events-auto mt-12 sm:mt-14 lg:mt-[clamp(2.5rem,10vh,7rem)] [@media(min-width:1024px)_and_(max-height:649px)]:mt-[3.25rem] flex items-start justify-center gap-5 sm:gap-7 lg:gap-8"
           >
-            {SOCIAL_TILES.map(({ id, label, Icon, tilt, offset, iconClassName }) => (
+            {SOCIAL_TILES.map(({ id, label, Icon, tilt, offset, iconClassName }, index) => (
               <li key={id} style={{ transform: `translateY(${offset}px)` }}>
-                <a
-                  href={SOCIAL_CONTACT_HREF}
-                  aria-label={`بابادو على ${label}`}
+                <div className="hero-social-float" style={{ animationDelay: `${index * 0.32}s` }}>
+                <span
+                  aria-label={`بابادو على ${label} (الحساب قريبًا)`}
                   title={label}
                   style={{ '--tile-tilt': `${tilt}deg` } as React.CSSProperties}
                   className="flex h-12 w-12 sm:h-14 sm:w-14 2xl:h-16 2xl:w-16 [@media(min-width:1024px)_and_(max-height:649px)]:h-12 [@media(min-width:1024px)_and_(max-height:649px)]:w-12 items-center justify-center rounded-[16px] sm:rounded-[20px] border border-black/[0.04] bg-white shadow-[0_10px_22px_rgba(120,90,30,0.16)] transition-[transform,box-shadow] duration-300 [transform:rotate(var(--tile-tilt))] hover:[transform:rotate(0deg)_translateY(-3px)] hover:shadow-[0_14px_28px_rgba(120,90,30,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"
                 >
                   <Icon className={iconClassName} />
-                </a>
+                </span>
+                </div>
               </li>
             ))}
           </ul>

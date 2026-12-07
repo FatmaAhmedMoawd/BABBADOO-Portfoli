@@ -10,7 +10,7 @@ export const ValuesSlider: React.FC = () => {
   const { values } = homeContentAr;
 
   return (
-    <section className="py-14 sm:py-20 border-t border-[#231F20]">
+    <section id="values" className="py-14 sm:py-20 border-t border-[#231F20] scroll-mt-24">
       <div className="babbadoo-container px-4 sm:px-6 lg:px-8">
         <div className="mb-8 sm:mb-10 text-start">
           <Heading level={2} kicker={values.sectionSubtitle.text}>

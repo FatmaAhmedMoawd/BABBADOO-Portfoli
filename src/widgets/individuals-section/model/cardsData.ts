@@ -33,7 +33,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
   {
     id: 'discover-nearby',
     title: 'اكتشاف الأنشطة القريبة',
-    description: 'تعرّف على المتاجر والخدمات المحيطة بك في مدينتك بوضوح.',
+    description: 'تعّرف على المتاجر والخدمات المحيطة بك في مدينتك بوضوح.',
     tag: 'استكشاف',
     icon: 'compass',
     bgColor: '#FFFFFF',
@@ -172,7 +172,7 @@ export const INDIVIDUAL_ORBIT_CARDS: readonly IndividualOrbitCard[] = [
   },
   {
     id: 'next-step',
-    title: 'خطوة تالية مباشرة',
+    title: 'الخطوة التالية مباشرة',
     description: 'انتقل من الاستكشاف إلى الحجز أو الزيارة حسب المتاح.',
     tag: 'بداية',
     icon: 'navigation',

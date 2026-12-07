@@ -44,7 +44,7 @@ export const WhyChooseUs: React.FC = () => {
           </Reveal>
           <Reveal variant="fromBottom" duration={0.4} delay={0.06}>
             <p className="text-sm leading-relaxed text-zinc-600 text-balance sm:text-base">
-              أربع حاجات بتفرق لما تكون بتدوّر على نشاط، أو بتحاول نشاطك يظهر للناس.
+              أربع حاجات بتفرق لما تكون بتدور على نشاط، أو بتحاول نشاطك يظهر للناس.
             </p>
           </Reveal>
         </div>

@@ -13,6 +13,8 @@ export interface WorkExample {
   readonly summary: string;
   readonly logo: WorkPhoto;
   readonly photos: readonly WorkPhoto[];
+  /** Highest-resolution file available for this work, used by the image modal. */
+  readonly hero?: WorkPhoto;
 }
 
 const photos = (slug: string, name: string, count = 3): readonly WorkPhoto[] =>
@@ -146,4 +148,40 @@ const MORE_WORKS: readonly WorkExample[] = [
   },
 ];
 
-export const ALL_WORKS: readonly WorkExample[] = [...EXAMPLE_WORKS, ...MORE_WORKS];
+/** Pulls the asset slug out of a photo path, e.g. /assets/clients/wash-1.webp -> wash */
+const slugOf = (work: WorkExample): string => {
+  const match = work.photos[0]?.src.match(/\/([^/]+)-\d+\.webp$/);
+  return match ? match[1] : work.id;
+};
+
+/** Works whose source photos were small enough to need a rebuilt, larger file. */
+const HERO_SLUGS = new Set([
+  'antik',
+  'arena',
+  'aswaq',
+  'divo',
+  'elbob',
+  'helmy',
+  'joybooth',
+  'lavender',
+  'moaaz',
+  'musa',
+  'rahma',
+  'sorour',
+  'tawasol',
+]);
+
+const withHero = (works: readonly WorkExample[]): readonly WorkExample[] =>
+  works.map((work) => {
+    const slug = slugOf(work);
+    if (!HERO_SLUGS.has(slug)) return work;
+    return {
+      ...work,
+      hero: {
+        src: `/assets/clients/${slug}-hero.webp`,
+        alt: work.photos[0]?.alt ?? work.name,
+      },
+    };
+  });
+
+export const ALL_WORKS: readonly WorkExample[] = withHero([...EXAMPLE_WORKS, ...MORE_WORKS]);

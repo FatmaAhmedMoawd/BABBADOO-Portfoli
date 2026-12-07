@@ -31,6 +31,7 @@ const SECTION_LINKS = [
   { href: '/#individuals', hash: '#individuals', label: 'بابادو للأفراد' },
   { href: '/#businesses', hash: '#businesses', label: 'بابادو للأنشطة' },
   { href: '/#partner-services', hash: '#partner-services', label: 'خدمات الشركاء' },
+  { href: '/#values', hash: '#values', label: 'مبادئنا' },
 ] as const;
 
 const PAGE_LINKS = [
@@ -154,15 +155,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
 
                 {/* Social Icons: LinkedIn - WhatsApp - Facebook - X */}
                 <div className="grid grid-cols-4 gap-2.5 sm:flex sm:items-center sm:gap-2.5 shrink-0 pt-0.5 lg:pt-1">
-                  <Link
-                    href="/#contact"
-                    onClick={(e) => handleHashLinkClick(e, '#contact')}
+                  <span
                     aria-label="لينكدإن بابادو"
                     title="LinkedIn"
+                    aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <LinkedInIcon className="w-4 h-4" />
-                  </Link>
+                  </span>
 
                   <a
                     href={WHATSAPP_URL}
@@ -175,25 +175,23 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     <WhatsAppIcon className="w-4 h-4" />
                   </a>
 
-                  <Link
-                    href="/#contact"
-                    onClick={(e) => handleHashLinkClick(e, '#contact')}
+                  <span
                     aria-label="فيسبوك بابادو"
                     title="Facebook"
+                    aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <FacebookIcon className="w-4 h-4" />
-                  </Link>
+                  </span>
 
-                  <Link
-                    href="/#contact"
-                    onClick={(e) => handleHashLinkClick(e, '#contact')}
+                  <span
                     aria-label="منصة X بابادو"
                     title="X"
+                    aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <XIcon className="w-3.5 h-3.5" />
-                  </Link>
+                  </span>
                 </div>
               </div>
 

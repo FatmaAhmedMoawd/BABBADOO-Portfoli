@@ -209,13 +209,12 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
             تواصل معنا
           </a>
           <div className="pt-3 mt-1 border-t border-[#2A2421]/10">
-            <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, '#contact')}
-              className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#E0CFA2] bg-white py-3.5 text-base font-bold text-[#2A2421] hover:border-[#B57A34] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
+            <span
+              aria-disabled="true"
+              className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#E0CFA2] bg-white py-3.5 text-base font-bold text-[#2A2421]/60"
             >
               تسجيل الدخول
-            </a>
+            </span>
           </div>
         </div>
       </div>

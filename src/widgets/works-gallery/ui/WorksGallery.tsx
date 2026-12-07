@@ -95,6 +95,19 @@ const MobileWorksSlider: React.FC = () => {
   );
 
   useEffect(() => {
+    const onGoto = (event: Event) => {
+      if (window.matchMedia('(min-width: 640px)').matches) return;
+      const id = (event as CustomEvent<string>).detail;
+      const target = ALL_WORKS.findIndex((work) => work.id === id);
+      if (target < 0) return;
+      goTo(target);
+      window.setTimeout(() => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    };
+    window.addEventListener('babbadoo:goto-work', onGoto);
+    return () => window.removeEventListener('babbadoo:goto-work', onGoto);
+  }, [goTo]);
+
+  useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
     let onScreen = false;
@@ -184,6 +197,19 @@ const DesktopWorksPager: React.FC = () => {
   const pageCount = Math.ceil(ALL_WORKS.length / PER_PAGE);
   const start = page * PER_PAGE;
   const visible = ALL_WORKS.slice(start, start + PER_PAGE);
+
+  useEffect(() => {
+    const onGoto = (event: Event) => {
+      if (!window.matchMedia('(min-width: 640px)').matches) return;
+      const id = (event as CustomEvent<string>).detail;
+      const target = ALL_WORKS.findIndex((work) => work.id === id);
+      if (target < 0) return;
+      setPage(Math.floor(target / PER_PAGE));
+      window.setTimeout(() => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    };
+    window.addEventListener('babbadoo:goto-work', onGoto);
+    return () => window.removeEventListener('babbadoo:goto-work', onGoto);
+  }, []);
 
   return (
     <>

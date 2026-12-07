@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ALL_WORKS } from '@/widgets/works-gallery/model/worksData';
+import { WorkModal } from './WorkModal';
 
 /** The three strings above the arc, kept in one place so they are easy to swap. */
 export const APPROACH_COPY = {
@@ -29,6 +30,17 @@ export const ApproachSection: React.FC = () => {
   const dragX = useRef(0);
   const dragPhase = useRef(0);
   const pauseUntil = useRef(0);
+  const movedRef = useRef(false);
+  const [active, setActive] = useState<number | null>(null);
+
+  const closeModal = useCallback(() => {
+    const index = active;
+    setActive(null);
+    if (index === null) return;
+    requestAnimationFrame(() => {
+      cardRefs.current[index]?.querySelector<HTMLElement>('[role="button"]')?.focus();
+    });
+  }, [active]);
 
   const layout = useCallback(() => {
     const viewport = viewportRef.current;
@@ -83,15 +95,22 @@ export const ApproachSection: React.FC = () => {
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     dragging.current = true;
+    movedRef.current = false;
     dragX.current = event.clientX;
     dragPhase.current = phase.current;
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging.current) return;
     const cardW = cardRefs.current[0]?.offsetWidth || 152;
-    phase.current = dragPhase.current - (event.clientX - dragX.current) / (cardW * SPACING_RATIO);
+    const dx = event.clientX - dragX.current;
+    if (Math.abs(dx) > 6) {
+      movedRef.current = true;
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }
+    }
+    phase.current = dragPhase.current - dx / (cardW * SPACING_RATIO);
   };
 
   const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -143,7 +162,22 @@ export const ApproachSection: React.FC = () => {
             }}
             className="absolute left-0 top-0 h-[136px] w-[108px] will-change-transform sm:h-[162px] sm:w-[128px] lg:h-[190px] lg:w-[152px]"
           >
-            <div className="relative h-full w-full overflow-hidden rounded-[12px] bg-[#EFE6D2] shadow-[0_16px_34px_-20px_rgba(120,90,30,0.55)] ring-1 ring-black/5">
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label={`فتح تفاصيل ${work.name}`}
+              onClick={() => {
+                if (movedRef.current) return;
+                setActive(index);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setActive(index);
+                }
+              }}
+              className="relative h-full w-full cursor-pointer overflow-hidden rounded-[12px] bg-[#EFE6D2] shadow-[0_16px_34px_-20px_rgba(120,90,30,0.55)] ring-1 ring-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
+            >
               <Image
                 src={work.photos[0].src}
                 alt={work.photos[0].alt}
@@ -157,6 +191,7 @@ export const ApproachSection: React.FC = () => {
         ))}
       </div>
 
+      {active !== null && <WorkModal work={ALL_WORKS[active]} onClose={closeModal} />}
     </section>
   );
 };

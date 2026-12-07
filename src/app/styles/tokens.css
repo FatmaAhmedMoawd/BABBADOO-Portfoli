@@ -869,287 +869,356 @@ body {
 }
 
 /* ==========================================================================
-   BUTTONS-ONLY High Contrast Mode (.hc-buttons on <html>)
-   Affects ONLY actual buttons. Zero changes to backgrounds, typography, cards,
-   images, non-button icons, or navigation links.
-   Theme: High-Contrast Warm Gold (#E09F3E) & Midnight Black (#030404)
+   BUTTONS-ONLY colour mode (.hc-buttons on <html>)
+   The page itself never changes: same ground, sections, cards, text, nav and
+   footer. Only buttons and CTAs take a different colour.
+   Rule (her instruction):
+     - cream-filled buttons  -> brand orange, white label
+     - white buttons         -> light cream wash, orange border, dark ink label
+     - numbered page circles -> only the active circle takes the orange
+     - header search/menu    -> glyph only, no background, orange glyph
+     - sliders stay exactly as they already are in this mode (palette below)
+   The blue version she asked to keep is available by adding .hc-blue to <html>.
    ========================================================================== */
 
 html.hc-buttons {
-  /* High-Contrast Gold Button Palette (#E09F3E Primary + Pale Tint Secondary) */
-  --hc-btn-bg: #E09F3E;
-  --hc-btn-bg-hover: #ECA945;
-  --hc-btn-bg-active: #C88928;
-  --hc-btn-text: #030404;
-  --hc-btn-border-dark: #F7C97E;
-  --hc-btn-border-light: #7A4E0D;
-  --hc-btn-border-hover: #030404;
-
-  /* Secondary / Outlined Buttons (Visually Lighter Translucent #E09F3E Tint) */
-  --hc-btn-secondary-bg-dark: rgba(251, 240, 217, 0.9);
-  --hc-btn-secondary-bg-dark-hover: rgba(252, 244, 226, 0.96);
-  --hc-btn-secondary-bg-dark-active: rgba(245, 226, 184, 0.94);
-  --hc-btn-secondary-bg-light: rgba(224, 159, 62, 0.14);
-  --hc-btn-secondary-bg-light-hover: rgba(224, 159, 62, 0.24);
-  --hc-btn-secondary-bg-light-active: rgba(224, 159, 62, 0.32);
-  --hc-btn-secondary-border: #E09F3E;
-  --hc-btn-secondary-shadow: 0 2px 10px -3px rgba(224, 159, 62, 0.22);
-  --hc-btn-secondary-shadow-hover: 0 4px 14px -3px rgba(224, 159, 62, 0.34);
-
-  --hc-btn-shadow:
-    0 4px 16px -3px rgba(224, 159, 62, 0.42),
-    0 2px 6px rgba(3, 4, 4, 0.18);
-  --hc-btn-shadow-hover:
-    0 0 18px rgba(224, 159, 62, 0.45),
-    0 6px 20px -3px rgba(3, 4, 4, 0.28);
-
-  /* Slider & Carousel Dots */
-  --hc-btn-dot-active-bg: #E09F3E;
-  --hc-btn-dot-active-border: #7A4E0D;
-  --hc-btn-dot-inactive-bg: rgba(224, 159, 62, 0.42);
-  --hc-btn-dot-hover-bg: #ECA945;
-
-  /* Focus Rings */
-  --hc-btn-focus-dark: #F7C97E;
-  --hc-btn-focus-light: #030404;
+  --hcb-fill: #e09f3e;
+  --hcb-fill-hover: #ecae55;
+  --hcb-fill-active: #c8892a;
+  --hcb-fill-label: #ffffff;
+  --hcb-fill-border: #b57a34;
+  --hcb-tint-bg: rgba(224, 159, 62, 0.14);
+  --hcb-tint-bg-hover: rgba(224, 159, 62, 0.24);
+  --hcb-tint-bg-active: rgba(224, 159, 62, 0.32);
+  --hcb-tint-border: #e09f3e;
+  --hcb-tint-label: #2b2118;
+  --hcb-glyph: #e09f3e;
+  --hcb-glyph-hover: #c8892a;
 }
 
-/* 1. Illuminated Glow Buttons (Primary) */
-html.hc-buttons .babado-glow-shell {
-  background: rgba(224, 159, 62, 0.24);
-  border-color: rgba(224, 159, 62, 0.72);
-  box-shadow: var(--hc-btn-shadow);
-  transition-property: border-color, box-shadow, transform;
-  transition-duration: 250ms;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Optional blue build, off by default */
+html.hc-buttons.hc-blue {
+  --hcb-fill: #aec4d4;
+  --hcb-fill-hover: #bcd0de;
+  --hcb-fill-active: #9db7ca;
+  --hcb-fill-label: #ffffff;
+  --hcb-fill-border: #93adc1;
+  --hcb-tint-bg: rgba(174, 196, 212, 0.16);
+  --hcb-tint-bg-hover: rgba(174, 196, 212, 0.28);
+  --hcb-tint-bg-active: rgba(174, 196, 212, 0.36);
+  --hcb-tint-border: #e0cfa2;
+  --hcb-tint-label: #2b2118;
+  --hcb-glyph: #aec4d4;
+  --hcb-glyph-hover: #93adc1;
 }
 
-html.hc-buttons .babado-glow-shell.babado-btn-surface-light {
-  background: rgba(224, 159, 62, 0.28);
-  border-color: var(--hc-btn-border-light);
+/* Slider controls keep the palette they already had (arrows, dots, pager) */
+html.hc-buttons [data-hc='1'] {
+  --hc-bg: #2b2118;
+  --hc-bg-hover: #3d2f22;
+  --hc-bg-active: #1e1710;
+  --hc-fg: #f7f1e3;
+  --hc-bd: #efc476;
+}
+html.hc-buttons [data-hc='2'] {
+  --hc-bg: #a94f0b;
+  --hc-bg-hover: #bd5a0d;
+  --hc-bg-active: #8f420a;
+  --hc-fg: #fff7ea;
+  --hc-bd: #f0c48a;
+}
+html.hc-buttons [data-hc='3'] {
+  --hc-bg: #e09f3e;
+  --hc-bg-hover: #eeb058;
+  --hc-bg-active: #c8892a;
+  --hc-fg: #2b2118;
+  --hc-bd: #7a4e0d;
+}
+html.hc-buttons [data-hc='4'] {
+  --hc-bg: #f2c14e;
+  --hc-bg-hover: #f8d06a;
+  --hc-bg-active: #dcac3c;
+  --hc-fg: #2b2118;
+  --hc-bd: #8a5a1f;
+}
+html.hc-buttons [data-hc='5'] {
+  --hc-bg: #6b4e2a;
+  --hc-bg-hover: #7e5c33;
+  --hc-bg-active: #593f21;
+  --hc-fg: #f7f1e3;
+  --hc-bd: #e9c894;
+}
+html.hc-buttons [data-hc='6'] {
+  --hc-bg: #c8892a;
+  --hc-bg-hover: #d9973a;
+  --hc-bg-active: #b07722;
+  --hc-fg: #2b2118;
+  --hc-bd: #6b4e2a;
+}
+html.hc-buttons [data-hc='7'] {
+  --hc-bg: #8a5a1f;
+  --hc-bg-hover: #9c6825;
+  --hc-bg-active: #754b18;
+  --hc-fg: #fff4e0;
+  --hc-bd: #f2c14e;
+}
+html.hc-buttons [data-hc='8'] {
+  --hc-bg: #f7e7c4;
+  --hc-bg-hover: #fbf0d8;
+  --hc-bg-active: #eedab0;
+  --hc-fg: #4a3210;
+  --hc-bd: #b4560e;
 }
 
-html.hc-buttons .babado-glow-shell::before {
-  background-image: repeating-conic-gradient(
-    from 2deg at 50% 50%,
-    rgba(224, 159, 62, 0.28) 0deg 0.7deg,
-    transparent 0.7deg 9deg
-  );
+/* 1. Slider / pager controls */
+html.hc-buttons [data-hc='1'],
+html.hc-buttons [data-hc='2'],
+html.hc-buttons [data-hc='3'],
+html.hc-buttons [data-hc='4'],
+html.hc-buttons [data-hc='5'],
+html.hc-buttons [data-hc='6'],
+html.hc-buttons [data-hc='7'],
+html.hc-buttons [data-hc='8'] {
+  background-color: var(--hc-bg) !important;
+  background-image: none !important;
+  color: var(--hc-fg) !important;
+  border-color: var(--hc-bd) !important;
 }
 
-html.hc-buttons .babado-glow-core {
-  color: var(--hc-btn-text) !important;
-  background: var(--hc-btn-bg) !important;
-  box-shadow:
-    inset 0 1px 1.5px rgba(255, 246, 224, 0.65),
-    inset 0 -1px 3px rgba(122, 78, 13, 0.28);
-  transition-property: color, background, box-shadow;
-  transition-duration: 250ms;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html.hc-buttons .babado-glow-core * {
-  color: var(--hc-btn-text) !important;
+html.hc-buttons [data-hc='1'] *,
+html.hc-buttons [data-hc='2'] *,
+html.hc-buttons [data-hc='3'] *,
+html.hc-buttons [data-hc='4'] *,
+html.hc-buttons [data-hc='5'] *,
+html.hc-buttons [data-hc='6'] *,
+html.hc-buttons [data-hc='7'] *,
+html.hc-buttons [data-hc='8'] * {
+  color: var(--hc-fg) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.hc-buttons .babado-glow-shell:not(:disabled):hover {
-    border-color: var(--hc-btn-border-dark);
-    box-shadow: var(--hc-btn-shadow-hover);
-  }
-
-  html.hc-buttons .babado-glow-shell.babado-btn-surface-light:not(:disabled):hover {
-    border-color: var(--hc-btn-border-hover);
-  }
-
-  html.hc-buttons .babado-glow-shell:not(:disabled):hover .babado-glow-core {
-    background: var(--hc-btn-bg-hover) !important;
-    color: var(--hc-btn-text) !important;
-    filter: none;
+  html.hc-buttons [data-hc='1']:not(:disabled):hover,
+  html.hc-buttons [data-hc='2']:not(:disabled):hover,
+  html.hc-buttons [data-hc='3']:not(:disabled):hover,
+  html.hc-buttons [data-hc='4']:not(:disabled):hover,
+  html.hc-buttons [data-hc='5']:not(:disabled):hover,
+  html.hc-buttons [data-hc='6']:not(:disabled):hover,
+  html.hc-buttons [data-hc='7']:not(:disabled):hover,
+  html.hc-buttons [data-hc='8']:not(:disabled):hover {
+    background-color: var(--hc-bg-hover) !important;
   }
 }
 
-html.hc-buttons .babado-glow-shell:not(:disabled):active .babado-glow-core {
-  background: var(--hc-btn-bg-active) !important;
-  filter: none;
-}
-
-html.hc-buttons .babado-glow-shell:disabled {
-  box-shadow: none;
-  opacity: 0.5;
-}
-
-/* 2. Standard Filled Buttons (Primary & Card Filled CTAs) */
-html.hc-buttons .babado-btn-filled {
-  background-color: var(--hc-btn-bg) !important;
+/* 2. Cream-filled buttons -> brand orange with a white label */
+html.hc-buttons [data-hc='fill'] {
+  background-color: var(--hcb-fill) !important;
   background-image: none !important;
-  color: var(--hc-btn-text) !important;
-  border: 1.5px solid var(--hc-btn-border-light) !important;
-  box-shadow: var(--hc-btn-shadow) !important;
-  transition-property: color, background-color, border-color, box-shadow, transform;
-  transition-duration: 250ms;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--hcb-fill-label) !important;
+  border-color: var(--hcb-fill-border) !important;
+  box-shadow: 0 3px 12px -6px rgba(43, 33, 24, 0.3) !important;
 }
 
-html.hc-buttons .babado-btn-filled.babado-btn-surface-dark {
-  border-color: var(--hc-btn-border-dark) !important;
+html.hc-buttons [data-hc='fill'] * {
+  color: var(--hcb-fill-label) !important;
 }
 
-html.hc-buttons .babado-btn-filled * {
-  color: var(--hc-btn-text) !important;
+html.hc-buttons [data-hc='fill'] svg [stroke]:not([stroke='none']) {
+  stroke: var(--hcb-fill-label) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.hc-buttons .babado-btn-filled:not(:disabled):hover {
-    background-color: var(--hc-btn-bg-hover) !important;
-    color: var(--hc-btn-text) !important;
-    border-color: var(--hc-btn-border-hover) !important;
-    box-shadow: var(--hc-btn-shadow-hover) !important;
-  }
-
-  html.hc-buttons .babado-btn-filled.babado-btn-surface-dark:not(:disabled):hover {
-    border-color: var(--hc-btn-border-dark) !important;
+  html.hc-buttons [data-hc='fill']:not(:disabled):hover {
+    background-color: var(--hcb-fill-hover) !important;
   }
 }
 
-html.hc-buttons .babado-btn-filled:not(:disabled):active {
-  background-color: var(--hc-btn-bg-active) !important;
+html.hc-buttons [data-hc='fill']:not(:disabled):active {
+  background-color: var(--hcb-fill-active) !important;
 }
 
-/* 3. Secondary, Outlined, Ghost, Pagination & Control Buttons (Light Translucent #E09F3E Tint + Thin #E09F3E Border) */
-html.hc-buttons .babado-btn-outlined {
-  background-color: var(--hc-btn-secondary-bg-dark) !important;
+/* Glow buttons carry the fill on the inner core */
+html.hc-buttons [data-hc='fill'].babado-glow-shell {
+  background: none !important;
+  border-color: var(--hcb-fill-border) !important;
+  box-shadow: 0 8px 20px -12px var(--hcb-fill) !important;
+}
+
+html.hc-buttons [data-hc='fill'].babado-glow-shell::before {
+  opacity: 0 !important;
+}
+
+html.hc-buttons [data-hc='fill'].babado-glow-shell .babado-glow-core {
+  background-color: var(--hcb-fill) !important;
   background-image: none !important;
-  color: var(--hc-btn-text) !important;
-  border: 1px solid var(--hc-btn-secondary-border) !important;
-  box-shadow: var(--hc-btn-secondary-shadow) !important;
-  transition-property: color, background-color, border-color, box-shadow, transform;
-  transition-duration: 250ms;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--hcb-fill-label) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
 }
 
-html.hc-buttons .babado-btn-outlined.babado-btn-surface-light {
-  background-color: var(--hc-btn-secondary-bg-light) !important;
-  border: 1px solid var(--hc-btn-secondary-border) !important;
+html.hc-buttons [data-hc='fill'].babado-glow-shell .babado-glow-core * {
+  color: var(--hcb-fill-label) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.hc-buttons [data-hc='fill'].babado-glow-shell:not(:disabled):hover {
+    border-color: var(--hcb-fill-label) !important;
+  }
+  html.hc-buttons [data-hc='fill'].babado-glow-shell:not(:disabled):hover .babado-glow-core {
+    background-color: var(--hcb-fill-hover) !important;
+    filter: none !important;
+  }
+}
+
+html.hc-buttons [data-hc='fill'].babado-glow-shell:not(:disabled):active .babado-glow-core {
+  background-color: var(--hcb-fill-active) !important;
+  filter: none !important;
+}
+
+/* 3. White buttons -> light cream wash, orange border, dark ink label */
+html.hc-buttons [data-hc='tint'] {
+  background-color: var(--hcb-tint-bg) !important;
+  background-image: none !important;
+  color: var(--hcb-tint-label) !important;
+  border-color: var(--hcb-tint-border) !important;
   box-shadow: none !important;
 }
 
-html.hc-buttons .babado-btn-outlined * {
-  color: var(--hc-btn-text) !important;
+html.hc-buttons [data-hc='tint'] * {
+  color: var(--hcb-tint-label) !important;
+}
+
+html.hc-buttons [data-hc='tint'] svg [stroke]:not([stroke='none']) {
+  stroke: var(--hcb-tint-label) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.hc-buttons .babado-btn-outlined:not(:disabled):hover {
-    background-color: var(--hc-btn-secondary-bg-dark-hover) !important;
-    color: var(--hc-btn-text) !important;
-    border-color: var(--hc-btn-secondary-border) !important;
-    box-shadow: var(--hc-btn-secondary-shadow-hover) !important;
-  }
-
-  html.hc-buttons .babado-btn-outlined.babado-btn-surface-light:not(:disabled):hover {
-    background-color: var(--hc-btn-secondary-bg-light-hover) !important;
-    border-color: var(--hc-btn-bg-active) !important;
-    box-shadow: var(--hc-btn-secondary-shadow) !important;
-  }
-
-  html.hc-buttons .babado-btn-outlined:not(:disabled):hover * {
-    color: var(--hc-btn-text) !important;
+  html.hc-buttons [data-hc='tint']:not(:disabled):hover {
+    background-color: var(--hcb-tint-bg-hover) !important;
+    border-color: var(--hcb-fill) !important;
   }
 }
 
-html.hc-buttons .babado-btn-outlined:not(:disabled):active {
-  background-color: var(--hc-btn-secondary-bg-dark-active) !important;
+html.hc-buttons [data-hc='tint']:not(:disabled):active {
+  background-color: var(--hcb-tint-bg-active) !important;
 }
 
-html.hc-buttons .babado-btn-outlined.babado-btn-surface-light:not(:disabled):active {
-  background-color: var(--hc-btn-secondary-bg-light-active) !important;
-}
-
-/* 3b. Mobile Hamburger Menu & X Close Icon Trigger (Color Only, Zero Background/Border/Radius) */
-html.hc-buttons .babado-mobile-menu-trigger {
+/* 3b. Icon-only header buttons: the glyph takes the colour, no background */
+html.hc-buttons [data-hc='glyph'] {
   background: transparent !important;
   background-color: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+  background-image: none !important;
+  border-color: transparent !important;
   box-shadow: none !important;
-  color: #E09F3E !important;
+  color: var(--hcb-glyph) !important;
 }
 
-html.hc-buttons .babado-mobile-menu-trigger svg,
-html.hc-buttons .babado-mobile-menu-trigger line {
-  color: #E09F3E !important;
-  stroke: #E09F3E !important;
+html.hc-buttons [data-hc='glyph'] svg,
+html.hc-buttons [data-hc='glyph'] svg * {
+  color: var(--hcb-glyph) !important;
+}
+
+html.hc-buttons [data-hc='glyph'] svg [stroke]:not([stroke='none']) {
+  stroke: var(--hcb-glyph) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.hc-buttons .babado-mobile-menu-trigger:hover {
+  html.hc-buttons [data-hc='glyph']:not(:disabled):hover {
     background: transparent !important;
-    background-color: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: #ECA945 !important;
+    color: var(--hcb-glyph-hover) !important;
   }
-
-  html.hc-buttons .babado-mobile-menu-trigger:hover svg,
-  html.hc-buttons .babado-mobile-menu-trigger:hover line {
-    color: #ECA945 !important;
-    stroke: #ECA945 !important;
+  html.hc-buttons [data-hc='glyph']:not(:disabled):hover svg,
+  html.hc-buttons [data-hc='glyph']:not(:disabled):hover svg * {
+    color: var(--hcb-glyph-hover) !important;
   }
 }
 
-html.hc-buttons .babado-mobile-menu-trigger:focus-visible {
-  outline: 2px solid #E09F3E !important;
+html.hc-buttons [data-hc='glyph']:focus-visible {
+  outline: 2px solid #2b2118 !important;
   outline-offset: 2px;
-  border-radius: 0 !important;
 }
 
-/* 4. Slider & Carousel Dot Buttons */
-html.hc-buttons .babado-btn-dot[data-active='true'] {
-  background-color: var(--hc-btn-dot-active-bg) !important;
-  border-color: var(--hc-btn-dot-active-border) !important;
-  box-shadow: 0 0 10px rgba(224, 159, 62, 0.55) !important;
+/* 4. Numbered page circles: only the active one takes the colour */
+html.hc-buttons [data-hc='dot-on'] {
+  background-color: var(--hcb-fill) !important;
+  background-image: none !important;
+  color: var(--hcb-fill-label) !important;
+  border-color: var(--hcb-fill-border) !important;
 }
 
-html.hc-buttons .babado-btn-dot[data-active='false'] {
-  background-color: var(--hc-btn-dot-inactive-bg) !important;
+html.hc-buttons [data-hc='dot-on'] * {
+  color: var(--hcb-fill-label) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html.hc-buttons .babado-btn-dot[data-active='false']:hover {
-    background-color: var(--hc-btn-dot-hover-bg) !important;
-  }
-}
-
-/* 5. High-Contrast Accessible Focus Rings on Buttons */
-html.hc-buttons .babado-glow-shell.babado-btn-surface-dark:focus-visible,
-html.hc-buttons .babado-btn-filled.babado-btn-surface-dark:focus-visible,
-html.hc-buttons .babado-btn-outlined.babado-btn-surface-dark:focus-visible {
-  outline: 2px solid var(--hc-btn-focus-dark);
+/* 5. Focus rings that follow the fill */
+html.hc-buttons [data-hc='fill']:focus-visible,
+html.hc-buttons [data-hc='tint']:focus-visible,
+html.hc-buttons [data-hc='dot-on']:focus-visible {
+  outline: 2px solid #2b2118 !important;
   outline-offset: 3px;
 }
 
-html.hc-buttons .babado-glow-shell.babado-btn-surface-light:focus-visible,
-html.hc-buttons .babado-btn-filled.babado-btn-surface-light:focus-visible,
-html.hc-buttons .babado-btn-outlined.babado-btn-surface-light:focus-visible,
-html.hc-buttons .babado-btn-dot-wrap:focus-visible {
-  outline: 2px solid var(--hc-btn-focus-light);
-  outline-offset: 3px;
+html.hc-buttons [data-hc='fill']:disabled,
+html.hc-buttons [data-hc='tint']:disabled {
+  box-shadow: none !important;
+  opacity: 0.55;
 }
 
-/* 6. Respect Reduced-Motion Preferences */
+/* 6. Variant kept ready but NOT applied: darker ink instead of the white label.
+      Enable by adding .hc-alt-ink to <html>.
+      White on the orange measures 2.35:1; this variant measures 6.4:1. */
+html.hc-buttons.hc-alt-ink [data-hc='fill'],
+html.hc-buttons.hc-alt-ink [data-hc='fill'] *,
+html.hc-buttons.hc-alt-ink [data-hc='fill'] svg [stroke]:not([stroke='none']) {
+  color: #2b2118 !important;
+  stroke: #2b2118 !important;
+}
+
+html.hc-buttons.hc-alt-ink [data-hc='dot-on'],
+html.hc-buttons.hc-alt-ink [data-hc='dot-on'] * {
+  color: #2b2118 !important;
+}
+
+html.hc-buttons.hc-alt-ink [data-hc='glyph'],
+html.hc-buttons.hc-alt-ink [data-hc='glyph'] svg,
+html.hc-buttons.hc-alt-ink [data-hc='glyph'] svg * {
+  color: #b57a34 !important;
+}
+html.hc-buttons.hc-alt-ink [data-hc='glyph'] svg [stroke]:not([stroke='none']) {
+  stroke: #b57a34 !important;
+}
+
+/* 7. The switch itself stays findable on the cream page */
+html.hc-buttons .hc-toggle {
+  color: #a94f0b !important;
+  background: transparent !important;
+}
+html.hc-buttons .hc-toggle:hover {
+  color: #c8892a !important;
+}
+
+/* 8. Soft switch between the two modes (buttons and the switch only) */
+html.hc-fade [data-hc],
+html.hc-fade [data-hc] *,
+html.hc-fade [data-hc]::before,
+html.hc-fade .babado-glow-core {
+  transition: background-color 420ms ease, color 420ms ease, border-color 420ms ease,
+    fill 420ms ease, stroke 420ms ease, box-shadow 420ms ease !important;
+}
+
+html.hc-fade .hc-toggle,
+html.hc-fade .hc-toggle * {
+  transition: color 420ms ease, transform 300ms ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html.hc-buttons .babado-glow-shell,
-  html.hc-buttons .babado-glow-core,
-  html.hc-buttons .babado-btn-filled,
-  html.hc-buttons .babado-btn-outlined,
-  html.hc-buttons .babado-btn-dot {
+  html.hc-fade [data-hc],
+  html.hc-fade [data-hc] *,
+  html.hc-fade [data-hc]::before,
+  html.hc-fade .babado-glow-core,
+  html.hc-fade .hc-toggle,
+  html.hc-fade .hc-toggle * {
     transition: none !important;
   }
 }
-
-
-
-
 
 /* Soft section transitions (dark <-> light) */
 .section-fade-from-dark {
@@ -1315,4 +1384,26 @@ html.hc-buttons .babado-btn-dot-wrap:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .approach-flow { animation: none; opacity: 0; }
+}
+
+/* ---------- hero social icons: gentle staggered float ---------- */
+@keyframes hero-social-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.hero-social-float {
+  animation: hero-social-float 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-social-float {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
 }

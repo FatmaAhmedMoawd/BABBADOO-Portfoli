@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { cairo, ibmPlexArabic, plusJakartaSans } from '@/app/fonts';
 import { constructMetadata } from '@/shared/lib/seo';
 import { HighContrastProvider } from '@/features/high-contrast';
+import { HashLinkFallback } from '@/features/hash-links/ui/HashLinkFallback';
 import './globals.css';
 
 export const metadata: Metadata = constructMetadata({
@@ -74,7 +75,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className="font-sans min-h-screen bg-[#030404] text-[#FFFFFF] antialiased selection:bg-[#E7CD7B] selection:text-[#030404]"
       >
-        <HighContrastProvider>{children}</HighContrastProvider>
+        <HighContrastProvider>
+          <HashLinkFallback />
+          {children}
+        </HighContrastProvider>
       </body>
     </html>
   );

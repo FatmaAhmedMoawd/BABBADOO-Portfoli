@@ -308,7 +308,7 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
             </h2>
 
             <p className="text-sm sm:text-base lg:text-[15.5px] xl:text-base text-zinc-600 leading-relaxed lg:whitespace-nowrap">
-              نظم حضور نشاطك المحلي واعرض خدماتك ومنتجاتك بصورة واضحة ومرتبة أمام العملاء الباحثين عنك في مدينتك.
+              نظم حضور نشاطك المحلي واعرض خدماتك ومنتجاتك بصورة واضحة أمام العملاء الباحثين عنك في مدينتك.
             </p>
 
             {/* Primary Site Background (#030404) CTA with Calm Golden Bezel */}
@@ -322,7 +322,7 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
                 className="group/cta"
                 coreClassName="px-8 py-3 min-h-[48px] text-sm sm:text-base font-bold gap-3"
               >
-                <span>عرّفنا بنشاطك</span>
+                <span>عّرفنا بنشاطك</span>
                 <ArrowLeft
                   className="w-4 h-4 shrink-0 text-[#E7CD7B] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:-translate-x-1.5 motion-reduce:transition-none"
                   aria-hidden="true"

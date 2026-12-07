@@ -13,11 +13,11 @@ export const businessesContentAr = {
     badge: createCopy('لأصحاب الأعمال والأنشطة', 'seed', 'confirmed'),
     headline: createCopy('قيمة نشاطك تستحق تظهر بوضوح', 'brief', 'confirmed'),
     lead: createCopy(
-      'عرّفنا بنشاطك وهدفك، ونناقش معاك المسار المناسب: الاهتمام بالانضمام لبابادو، أو احتياج لتطوير الهوية والمحتوى بحسب الخدمة المتاحة والاتفاق.',
+      'عّرفنا بنشاطك وهدفك، ونناقش معاك المسار المناسب: الاهتمام بالانضمام لبابادو، أو احتياج لتطوير الهوية والمحتوى بحسب الخدمة المتاحة والاتفاق.',
       'brief',
       'confirmed'
     ),
-    primaryCta: createCopy('عرّفنا بنشاطك', 'brief', 'confirmed'),
+    primaryCta: createCopy('عّرّفنا بنشاطك', 'brief', 'confirmed'),
   },
   paths: {
     title: createCopy('مساران مستقلان لدعم نشاطك', 'seed', 'confirmed'),

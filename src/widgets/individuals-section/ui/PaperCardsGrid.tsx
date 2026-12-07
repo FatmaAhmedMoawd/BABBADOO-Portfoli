@@ -235,7 +235,7 @@ const MobileSlider: React.FC = () => {
               aria-selected={i === active}
               aria-label={`البطاقة ${i + 1}`}
               onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = i; goTo(i); }}
-              className={`h-2.5 rounded-full transition-all ${i === active ? 'w-10 bg-[#A2703A]' : 'w-2.5 bg-[#D9C6A0]'}`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-9 bg-[#A2703A]' : 'w-2.5 border border-[#D3C3A4] bg-transparent hover:bg-[#EFE4CE]'}`}
             />
           ))}
         </div>

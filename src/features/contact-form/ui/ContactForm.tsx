@@ -24,6 +24,9 @@ export interface ContactFormProps {
 
 const EASE_CALM = [0.16, 1, 0.3, 1] as const;
 
+/** Babbadoo WhatsApp line that receives the form requests. */
+const WHATSAPP_NUMBER = '201026370649';
+
 export const ContactForm: React.FC<ContactFormProps> = ({
   initialRequestType = 'join',
   surface = 'dark',
@@ -108,25 +111,32 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
     setStatus('submitting');
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fullPayload),
-      });
+    // The request leaves through WhatsApp, prefilled with what she just wrote.
+    const requestTypeLabel =
+      contactContentAr.form.fields.requestType.options.find(
+        (opt) => opt.value === result.data.requestType
+      )?.label.text ?? result.data.requestType;
 
-      const data = await response.json();
+    const lines = [
+      'طلب جديد من موقع بابادو',
+      '',
+      `الاسم: ${result.data.name}`,
+      `وسيلة التواصل: ${result.data.contactMethod}`,
+      `اسم النشاط: ${result.data.businessName?.trim() || '—'}`,
+      `المدينة: ${result.data.city}`,
+      `نوع الطلب: ${requestTypeLabel}`,
+      '',
+      'التفاصيل:',
+      result.data.message,
+    ];
 
-      if (response.ok && data.success) {
-        setStatus('success');
-      } else {
-        setStatus('error');
-        setErrorMessage(data.message || contactContentAr.form.sendFailure.text);
-      }
-    } catch {
-      setStatus('error');
-      setErrorMessage(contactContentAr.form.sendFailure.text);
-    }
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) window.location.href = whatsappUrl;
+    setStatus('success');
   };
 
   const resetForm = () => {
@@ -185,7 +195,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               isLight ? 'text-[#181615]' : 'text-[#FFFFFF]'
             )}
           >
-            تم استلام رسالتك بنجاح
+            افتح واتساب وابعت الرسالة
           </h3>
           <p
             className={cn(

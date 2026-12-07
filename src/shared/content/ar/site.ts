@@ -9,7 +9,7 @@ export const siteContentAr = {
   governorate: createCopy('الشرقية', 'brief', 'confirmed'),
   country: createCopy('مصر', 'brief', 'confirmed'),
   skipLink: createCopy('تخطي إلى المحتوى الرئيسي', 'brief', 'confirmed'),
-  headerCta: createCopy('عرّفنا بنشاطك', 'brief', 'confirmed'),
+  headerCta: createCopy('عّرفنا بنشاطك', 'brief', 'confirmed'),
   nav: {
     home: createCopy('الرئيسية', 'brief', 'confirmed'),
     about: createCopy('عن بابادو', 'brief', 'confirmed'),
