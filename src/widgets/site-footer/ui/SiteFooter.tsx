@@ -11,6 +11,7 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { flags } from '@/shared/config/flags';
+import { FACEBOOK_PROFILE_URL } from '@/shared/config/socials';
 import { siteContentAr } from '@/shared/content/ar/site';
 import { cn } from '@/shared/lib/cn';
 import { Logo } from '@/shared/ui/Logo';
@@ -31,7 +32,6 @@ const SECTION_LINKS = [
   { href: '/#individuals', hash: '#individuals', label: 'بابادو للأفراد' },
   { href: '/#businesses', hash: '#businesses', label: 'بابادو للأنشطة' },
   { href: '/#partner-services', hash: '#partner-services', label: 'خدمات الشركاء' },
-  { href: '/#values', hash: '#values', label: 'مبادئنا' },
 ] as const;
 
 const PAGE_LINKS = [
@@ -156,7 +156,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                 {/* Social Icons: LinkedIn - WhatsApp - Facebook - X */}
                 <div className="grid grid-cols-4 gap-2.5 sm:flex sm:items-center sm:gap-2.5 shrink-0 pt-0.5 lg:pt-1">
                   <span
-                    aria-label="لينكدإن بابادو"
+                    role="img"
+                  aria-label="لينكدإن بابادو"
                     title="LinkedIn"
                     aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
@@ -175,17 +176,20 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     <WhatsAppIcon className="w-4 h-4" />
                   </a>
 
-                  <span
+                  <a
+                    href={FACEBOOK_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label="فيسبوك بابادو"
                     title="Facebook"
-                    aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <FacebookIcon className="w-4 h-4" />
-                  </span>
+                  </a>
 
                   <span
-                    aria-label="منصة X بابادو"
+                    role="img"
+                  aria-label="منصة X بابادو"
                     title="X"
                     aria-disabled="true"
                     className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"

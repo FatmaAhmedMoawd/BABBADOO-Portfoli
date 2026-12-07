@@ -57,6 +57,9 @@ interface OptionCardProps {
 }
 
 /** White card, solid accent backing offset behind it, icon on top, filled number circle at the bottom. */
+// Carousels are arrow-only (client request, round 62): set to true to re-enable auto-advance.
+const AUTO_ADVANCE_ENABLED: boolean = false;
+
 const OptionCard: React.FC<OptionCardProps> = ({ index, tag, title, description, iconId }) => {
   const accent = ACCENTS[index % ACCENTS.length];
   const Icon = CARD_ICONS[iconId];
@@ -171,14 +174,16 @@ const MobileSlider: React.FC = () => {
       onScreen = entries.some((e) => e.isIntersecting);
     }, { threshold: 0.35 });
     io.observe(el);
-    const id = window.setInterval(() => {
-      if (!onScreen) return;
-      if (!window.matchMedia('(max-width: 639px)').matches) return;
-      if (Date.now() < pauseUntilRef.current) return;
-      autoIndexRef.current = (autoIndexRef.current + 1) % total;
-      setActive(autoIndexRef.current);
-      goTo(autoIndexRef.current);
-    }, 4000);
+    const id = AUTO_ADVANCE_ENABLED
+      ? window.setInterval(() => {
+          if (!onScreen) return;
+          if (!window.matchMedia('(max-width: 639px)').matches) return;
+          if (Date.now() < pauseUntilRef.current) return;
+          autoIndexRef.current = (autoIndexRef.current + 1) % total;
+          setActive(autoIndexRef.current);
+          goTo(autoIndexRef.current);
+        }, 4000)
+      : undefined;
     const pause = () => {
       pauseUntilRef.current = Date.now() + 6000;
     };
@@ -204,8 +209,6 @@ const MobileSlider: React.FC = () => {
       <ul
         ref={trackRef}
         onScroll={sync}
-        role="region"
-        aria-roledescription="carousel"
         aria-label="الاختيارات القريبة"
         className="flex items-stretch gap-x-[15%] overflow-x-auto scroll-smooth px-[8%] scroll-px-[8%] pb-8 pt-7 [scrollbar-width:none] snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
       >
@@ -235,8 +238,12 @@ const MobileSlider: React.FC = () => {
               aria-selected={i === active}
               aria-label={`البطاقة ${i + 1}`}
               onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = i; goTo(i); }}
-              className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-9 bg-[#A2703A]' : 'w-2.5 border border-[#D3C3A4] bg-transparent hover:bg-[#EFE4CE]'}`}
-            />
+              className="flex h-6 min-w-6 items-center justify-center rounded-full"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-9 bg-[#A2703A]' : 'w-2.5 border border-[#D3C3A4] bg-transparent'}`}
+              />
+            </button>
           ))}
         </div>
         <button type="button" onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = Math.min(total - 1, active + 1); goTo(active + 1); }} disabled={atEnd} aria-label="التالي" className={btn}>

@@ -4,6 +4,7 @@ import { flags } from '@/shared/config/flags';
 import { ContactForm } from '@/features/contact-form';
 import { Card } from '@/shared/ui/Card';
 import { Reveal } from '@/shared/ui/Reveal';
+import { ContactPoints } from './ContactPoints';
 
 export const ContactSection: React.FC = () => {
   const { hero, fallbackChannel } = contactContentAr;
@@ -20,7 +21,8 @@ export const ContactSection: React.FC = () => {
           duration={0.4}
           className="max-w-2xl mx-auto text-center space-y-3.5 sm:space-y-4"
         >
-          <span className="text-xs font-semibold text-[#8A5A16] tracking-wide block">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#B57A34]/35 bg-[#E7CD7B]/16 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#8A5A1E]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B57A34]" />
             {hero.badge.text}
           </span>
           <h2 className="font-fluid-h1 font-bold text-[#181615] leading-tight text-balance">
@@ -46,6 +48,9 @@ export const ContactSection: React.FC = () => {
             </Card>
           )}
         </div>
+
+        {/* Three service points */}
+        <ContactPoints className="mt-10 sm:mt-12 max-w-[900px] mx-auto" />
       </div>
     </section>
   );

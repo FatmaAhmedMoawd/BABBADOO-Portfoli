@@ -4,9 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
-  CheckCircle2,
   ChevronDown,
-  Loader2,
+  Mail,
   RotateCcw,
   Send,
 } from 'lucide-react';
@@ -133,9 +132,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       lines.join('\n')
     )}`;
-
     const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     if (!opened) window.location.href = whatsappUrl;
+
     setStatus('success');
   };
 
@@ -185,7 +184,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               : 'bg-[#E7CD7B]/15 border-[#E7CD7B]/45 text-[#E7CD7B]'
           )}
         >
-          <CheckCircle2 className="w-7 h-7" strokeWidth={2} aria-hidden="true" />
+          <Mail className="w-7 h-7" strokeWidth={1.8} aria-hidden="true" />
         </div>
 
         <div className="space-y-2.5 max-w-md mx-auto">
@@ -258,7 +257,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={(event) => handleSubmit(event)}
       noValidate
       className={cn(
         'relative overflow-hidden p-5 sm:p-8 lg:p-10 rounded-[22px] border space-y-5 sm:space-y-6 text-start',
@@ -561,26 +560,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
         {/* Submit Action */}
         <RevealItem variant="fromBottom" duration={0.38} className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <Button
-          type="submit"
-          variant="primary"
-          surface={surface}
-          size="lg"
-          disabled={status === 'submitting'}
-          className="w-full sm:w-auto sm:min-w-[210px] rounded-full"
-        >
-          {status === 'submitting' ? (
-            <>
-              <Loader2 className="w-4 h-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-              <span>{contactContentAr.form.submitting.text}</span>
-            </>
-          ) : (
-            <>
-              <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{contactContentAr.form.submitButton.text}</span>
-            </>
-          )}
-        </Button>
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+          <Button
+            type="button"
+            onClick={(event) => handleSubmit(event)}
+            variant="primary"
+            surface={surface}
+            size="lg"
+            disabled={status === 'submitting'}
+            className="w-full sm:w-auto sm:min-w-[200px] rounded-full"
+          >
+            <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>إرسال على واتساب</span>
+          </Button>
+        </div>
 
         <p
           className={cn(

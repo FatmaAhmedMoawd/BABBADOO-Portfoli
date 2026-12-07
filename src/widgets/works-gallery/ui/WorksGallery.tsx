@@ -6,14 +6,17 @@ import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ALL_WORKS, type WorkExample } from '../model/worksData';
 import { Reveal } from '@/shared/ui/Reveal';
 
+// Carousels are arrow-only (client request, round 62): set to true to re-enable auto-advance.
+const AUTO_ADVANCE_ENABLED: boolean = false;
+
 const PER_PAGE = 4;
 
-/** Fixed-size image area: every photo keeps its own aspect ratio, nothing is cropped. */
+/** Fixed-size image area: photos cover their box, no letterboxing. */
 const PhotoArea: React.FC<{ work: WorkExample }> = ({ work }) => {
   const [a, b, c] = work.photos;
   const tile = 'relative overflow-hidden bg-[#F6F0E1]';
   const img = (p: { src: string; alt: string }, sizes: string) => (
-    <Image src={p.src} alt={p.alt} fill sizes={sizes} className="object-contain" />
+    <Image src={p.src} alt={p.alt} fill sizes={sizes} className="object-cover" />
   );
 
   return (
@@ -120,7 +123,7 @@ const MobileWorksSlider: React.FC = () => {
     io.observe(el);
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const id = reduced
+    const id = reduced || !AUTO_ADVANCE_ENABLED
       ? undefined
       : window.setInterval(() => {
           if (!onScreen) return;
@@ -165,6 +168,7 @@ const MobileWorksSlider: React.FC = () => {
         ref={trackRef}
         className="mt-8 flex items-stretch gap-x-[12%] overflow-x-auto scroll-smooth px-[6%] scroll-px-[6%] pb-2 pt-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="أعمال سابقة"
+        role="list"
       >
         {ALL_WORKS.map((work) => (
           <li key={work.id} className="flex min-w-0 basis-full shrink-0 snap-start list-none">
@@ -225,21 +229,6 @@ const DesktopWorksPager: React.FC = () => {
         <button type="button" className={btn} onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label="الصفحة السابقة">
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
-
-        <div className="flex items-center gap-1.5">
-          {Array.from({ length: pageCount }).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setPage(i)}
-              aria-label={`الصفحة ${i + 1}`}
-              aria-current={i === page}
-              className={`h-2 rounded-full transition-all ${
-                i === page ? 'w-6 bg-[#B57A34]' : 'w-2 bg-[#E3D3AC] hover:bg-[#CDB486]'
-              }`}
-            />
-          ))}
-        </div>
 
         <button
           type="button"

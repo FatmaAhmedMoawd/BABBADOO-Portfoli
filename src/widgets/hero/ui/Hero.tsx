@@ -2,16 +2,15 @@ import React from 'react';
 import Image from 'next/image';
 import { homeContentAr } from '@/shared/content/ar/home';
 import { Reveal } from '@/shared/ui/Reveal';
+import { FACEBOOK_PROFILE_URL } from '@/shared/config/socials';
 
 const HERO_WATERMARK_URL = '/brand/babbadoo-logo.webp';
 
 /**
  * Social tiles under the hero buttons.
  *
- * href: no official profile URLs exist in the project yet (facts.socials is
- * still `pending` and empty), so every tile points at the contact section,
- * the same destination the footer already uses for its social icons.
- * Swap these hrefs once the real accounts are confirmed.
+ * A tile with an `href` is a real link to a confirmed account; the rest stay
+ * inert placeholders labelled "الحساب قريبًا" until their URLs are confirmed.
  */
 
 /**
@@ -102,10 +101,12 @@ type SocialTile = {
   offset: number;
   /** Per-icon sizing: the Instagram mark is a filled square, the rest are glyphs. */
   iconClassName: string;
+  /** Confirmed profile URL. Tiles without one render as inert placeholders. */
+  href?: string;
 };
 
 const SOCIAL_TILES: SocialTile[] = [
-  { id: 'facebook', label: 'فيسبوك', Icon: FacebookIcon, tilt: 0, offset: 0, iconClassName: 'h-6 w-6 sm:h-7 sm:w-7' },
+  { id: 'facebook', label: 'فيسبوك', Icon: FacebookIcon, tilt: 0, offset: 0, iconClassName: 'h-6 w-6 sm:h-7 sm:w-7', href: FACEBOOK_PROFILE_URL },
   { id: 'tiktok', label: 'تيك توك', Icon: TikTokIcon, tilt: 0, offset: 0, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
   { id: 'instagram', label: 'إنستجرام', Icon: InstagramIcon, tilt: 0, offset: 0, iconClassName: 'h-7 w-7 sm:h-8 sm:w-8' },
   { id: 'linkedin', label: 'لينكدإن', Icon: LinkedInIcon, tilt: 0, offset: 0, iconClassName: 'h-5 w-5 sm:h-6 sm:w-6' },
@@ -354,20 +355,41 @@ export const Hero: React.FC = () => {
             aria-label="حسابات بابادو على منصات التواصل"
             className="pointer-events-auto mt-12 sm:mt-14 lg:mt-[clamp(2.5rem,10vh,7rem)] [@media(min-width:1024px)_and_(max-height:649px)]:mt-[3.25rem] flex items-start justify-center gap-5 sm:gap-7 lg:gap-8"
           >
-            {SOCIAL_TILES.map(({ id, label, Icon, tilt, offset, iconClassName }, index) => (
-              <li key={id} style={{ transform: `translateY(${offset}px)` }}>
-                <div className="hero-social-float" style={{ animationDelay: `${index * 0.32}s` }}>
-                <span
-                  aria-label={`بابادو على ${label} (الحساب قريبًا)`}
-                  title={label}
-                  style={{ '--tile-tilt': `${tilt}deg` } as React.CSSProperties}
-                  className="flex h-12 w-12 sm:h-14 sm:w-14 2xl:h-16 2xl:w-16 [@media(min-width:1024px)_and_(max-height:649px)]:h-12 [@media(min-width:1024px)_and_(max-height:649px)]:w-12 items-center justify-center rounded-[16px] sm:rounded-[20px] border border-black/[0.04] bg-white shadow-[0_10px_22px_rgba(120,90,30,0.16)] transition-[transform,box-shadow] duration-300 [transform:rotate(var(--tile-tilt))] hover:[transform:rotate(0deg)_translateY(-3px)] hover:shadow-[0_14px_28px_rgba(120,90,30,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"
-                >
-                  <Icon className={iconClassName} />
-                </span>
-                </div>
-              </li>
-            ))}
+            {SOCIAL_TILES.map(({ id, label, Icon, tilt, offset, iconClassName, href }, index) => {
+              const tileClassName =
+                'flex h-12 w-12 sm:h-14 sm:w-14 2xl:h-16 2xl:w-16 [@media(min-width:1024px)_and_(max-height:649px)]:h-12 [@media(min-width:1024px)_and_(max-height:649px)]:w-12 items-center justify-center rounded-[16px] sm:rounded-[20px] border border-black/[0.04] bg-white shadow-[0_10px_22px_rgba(120,90,30,0.16)] transition-[transform,box-shadow] duration-300 [transform:rotate(var(--tile-tilt))] hover:[transform:rotate(0deg)_translateY(-3px)] hover:shadow-[0_14px_28px_rgba(120,90,30,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2';
+              const tileStyle = { '--tile-tilt': `${tilt}deg` } as React.CSSProperties;
+
+              return (
+                <li key={id} style={{ transform: `translateY(${offset}px)` }}>
+                  <div className="hero-social-float" style={{ animationDelay: `${index * 0.32}s` }}>
+                    {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`بابادو على ${label}`}
+                        title={label}
+                        style={tileStyle}
+                        className={tileClassName}
+                      >
+                        <Icon className={iconClassName} />
+                      </a>
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={`بابادو على ${label} (الحساب قريبًا)`}
+                        title={label}
+                        style={tileStyle}
+                        className={tileClassName}
+                      >
+                        <Icon className={iconClassName} />
+                      </span>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </Reveal>

@@ -74,4 +74,23 @@ export const contactContentAr = {
     locationLabel: createCopy('المدينة والمقر الحالي:', 'seed', 'confirmed'),
     locationValue: createCopy('محافظة الشرقية، مصر', 'brief', 'confirmed'),
   },
+  points: {
+    items: [
+      {
+        id: 'identity',
+        title: createCopy('هوية بصرية كاملة', 'brief', 'confirmed'),
+        description: createCopy('لوجو وألوان وشكل البراند.', 'brief', 'confirmed'),
+      },
+      {
+        id: 'content',
+        title: createCopy('محتوى وسوشيال ميديا', 'brief', 'confirmed'),
+        description: createCopy('تصوير وتصميم وبوستات.', 'brief', 'confirmed'),
+      },
+      {
+        id: 'website',
+        title: createCopy('موقع إلكتروني', 'brief', 'confirmed'),
+        description: createCopy('من التصميم لحد ما يطلع لايف.', 'brief', 'confirmed'),
+      },
+    ],
+  },
 } as const;

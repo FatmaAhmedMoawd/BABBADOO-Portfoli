@@ -6,6 +6,9 @@ import Image, { type StaticImageData } from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { homeContentAr } from '@/shared/content/ar/home';
 import { Reveal } from '@/shared/ui/Reveal';
+
+// Carousels are arrow-only (client request, round 62): set to true to re-enable auto-advance.
+const AUTO_ADVANCE_ENABLED: boolean = false;
 import individualsImg from '@/assets/images/promise_find_card_1796133670486.webp';
 import businessesImg from '@/assets/images/about_business_owners_1796280251475.webp';
 import brandingImg from '@/assets/images/stage_understand_details_1796247600783.webp';
@@ -97,14 +100,16 @@ export const AudienceSectionB: React.FC = () => {
       onScreen = entries.some((e) => e.isIntersecting);
     }, { threshold: 0.35 });
     io.observe(track);
-    const id = window.setInterval(() => {
-      if (!onScreen) return;
-      if (!window.matchMedia('(max-width: 767px)').matches) return;
-      if (Date.now() < pauseUntilRef.current) return;
-      autoIndexRef.current = (autoIndexRef.current + 1) % total;
-      setActive(autoIndexRef.current);
-      goTo(autoIndexRef.current);
-    }, 1250);
+    const id = AUTO_ADVANCE_ENABLED
+      ? window.setInterval(() => {
+          if (!onScreen) return;
+          if (!window.matchMedia('(max-width: 767px)').matches) return;
+          if (Date.now() < pauseUntilRef.current) return;
+          autoIndexRef.current = (autoIndexRef.current + 1) % total;
+          setActive(autoIndexRef.current);
+          goTo(autoIndexRef.current);
+        }, 1250)
+      : undefined;
     const pause = () => {
       pauseUntilRef.current = Date.now() + 6000;
     };
@@ -128,7 +133,7 @@ export const AudienceSectionB: React.FC = () => {
           <p className="text-sm leading-relaxed text-zinc-600 text-balance sm:text-base">{audience.sectionSubtitle.text}</p>
         </div>
 
-        <div ref={trackRef} className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:mt-16 md:grid md:max-w-[860px] md:grid-cols-2 md:gap-x-10 md:gap-y-14 md:auto-rows-fr md:overflow-visible md:px-0 md:pb-0">
+        <div ref={trackRef} onScroll={syncActive} className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:mt-16 md:grid md:max-w-[860px] md:grid-cols-2 md:gap-x-10 md:gap-y-14 md:auto-rows-fr md:overflow-visible md:px-0 md:pb-0">
           {audience.cards.map((card, i) => {
             const t = TONES[i];
             return (
@@ -184,8 +189,12 @@ export const AudienceSectionB: React.FC = () => {
               }}
               aria-label={`اذهب إلى ${card.title.text}`}
               aria-current={active === index ? 'true' : undefined}
-              className={`h-1.5 rounded-full transition-all duration-300 ${active === index ? 'w-6 bg-[#B57A34]' : 'w-1.5 bg-[#C9B78E]'}`}
-            />
+              className="flex h-6 min-w-6 items-center justify-center rounded-full"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${active === index ? 'w-6 bg-[#B57A34]' : 'w-1.5 bg-[#C9B78E]'}`}
+              />
+            </button>
           ))}
         </div>
 

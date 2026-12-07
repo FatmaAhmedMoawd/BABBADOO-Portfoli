@@ -181,10 +181,14 @@ export const AudienceSection: React.FC = () => {
               onClick={() => goTo(index)}
               aria-label={`اذهب إلى ${card.title.text}`}
               aria-current={active === index ? 'true' : undefined}
-              className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE] ${
-                active === index ? 'w-6 bg-[#B57A34]' : 'w-1.5 bg-[#C9B78E]'
-              }`}
-            />
+              className="flex h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  active === index ? 'w-6 bg-[#B57A34]' : 'w-1.5 bg-[#C9B78E]'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
