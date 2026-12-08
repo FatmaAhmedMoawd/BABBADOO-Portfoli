@@ -73,7 +73,6 @@ const PortfolioCategoryCard: React.FC<PortfolioCategoryCardProps> = ({
                 height={category.height}
                 loading="lazy"
                 decoding="async"
-                unoptimized
                 sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 284px"
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}

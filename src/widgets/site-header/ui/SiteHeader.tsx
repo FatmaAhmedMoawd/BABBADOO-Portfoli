@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/shared/config/site';
 import { Logo } from '@/shared/ui/Logo';
 import { MobileNavDrawer, MobileNavTrigger } from '@/features/mobile-nav';
@@ -17,6 +18,10 @@ export const SiteHeader: React.FC = () => {
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const { isHighContrast } = useHighContrast();
+  // Round 80: on any route other than the home page, section links have to
+  // point at /#section, because a bare #section resolves against /work.
+  const pathname = usePathname();
+  const sectionHref = useCallback((hash: string) => (pathname === '/' ? hash : `/${hash}`), [pathname]);
   const [hasHero, setHasHero] = useState(false);
 
   useEffect(() => {
@@ -104,10 +109,10 @@ export const SiteHeader: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsMobileMenuOpen(false);
     if (href.startsWith('#')) {
-      e.preventDefault();
       const id = href.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
+        e.preventDefault();
         element.scrollIntoView({ behavior: 'smooth' });
         setActiveSection(href);
         window.history.pushState(null, '', href);
@@ -140,7 +145,7 @@ export const SiteHeader: React.FC = () => {
           <div className="flex flex-row-reverse md:flex-row items-center justify-between gap-3 lg:gap-6 xl:gap-8 h-full">
             <div className="shrink-0 flex items-center">
               <a
-                href="#home"
+                href={sectionHref('#home')}
                 onClick={(e) => handleNavClick(e, '#home')}
                 className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-lg"
                 aria-label="الرئيسية"
@@ -214,7 +219,7 @@ export const SiteHeader: React.FC = () => {
                 return (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={sectionHref(link.href)}
                     data-hc-nav=""
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={cn(
@@ -239,21 +244,21 @@ export const SiteHeader: React.FC = () => {
 
             <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 shrink-0">
               <a
-                href="#businesses"
+                href={sectionHref('#businesses')}
                 onClick={(e) => handleNavClick(e, '#businesses')}
                 className="hidden md:inline-flex lg:hidden items-center justify-center rounded-xl border border-[#E0CFA2] bg-white px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#3A3330] transition-colors hover:border-[#B57A34] hover:bg-[#FBF3DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
               >
                 عندك نشاط؟
               </a>
               <a
-                href="#businesses"
+                href={sectionHref('#businesses')}
                 onClick={(e) => handleNavClick(e, '#businesses')}
                 className="hidden lg:inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#1E1B1A] shadow-[0_6px_16px_rgba(201,154,63,0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
               >
                 عندك نشاط؟
               </a>
               <a
-                href="#about"
+                href={sectionHref('#about')}
                 onClick={(e) => handleNavClick(e, '#about')}
                 className="hidden md:inline-flex lg:hidden items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-4 lg:px-5 py-2.5 text-[13px] lg:text-[15px] font-bold text-[#1E1B1A] shadow-[0_6px_16px_rgba(201,154,63,0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
               >
@@ -280,7 +285,7 @@ export const SiteHeader: React.FC = () => {
               )}
               {!isMobileMenuOpen && (
                 <a
-                  href="#businesses"
+                  href={sectionHref('#businesses')}
                   onClick={(e) => handleNavClick(e, '#businesses')}
                   className="md:hidden inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] px-3 py-1.5 min-h-[34px] text-xs font-bold text-[#1E1B1A] whitespace-nowrap"
                 >

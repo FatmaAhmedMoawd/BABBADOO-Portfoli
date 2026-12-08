@@ -6,9 +6,9 @@ import { HashLinkFallback } from '@/features/hash-links/ui/HashLinkFallback';
 import './globals.css';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'بابادو | منظومة للسوق المحلي',
+  title: 'بابادو | منظومة للسوق المحلي والخدمات القريبة',
   description:
-    'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي.',
+    'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي. اكتشف الأنشطة والخدمات حولك.',
   path: '/',
 });
 

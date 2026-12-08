@@ -86,6 +86,8 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   triggerRef,
 }) => {
   const pathname = usePathname();
+  // Round 80: same rule as the desktop header, /#section off the home page.
+  const sectionHref = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const drawerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(76);
@@ -104,10 +106,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       onNavigate(href);
     }
     if (href.startsWith('#')) {
-      e.preventDefault();
       const id = href.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
+        e.preventDefault();
         element.scrollIntoView({ behavior: 'smooth' });
         window.history.pushState(null, '', href);
       }
@@ -178,7 +180,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={sectionHref(link.href)}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 aria-current={isActive ? 'page' : undefined}
                 {...(isActive ? { 'data-hc-drawer-active': '' } : { 'data-hc-drawer-row': '' })}
@@ -213,7 +215,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               <HighContrastToggle className="!text-[#8A5A1F] focus-visible:ring-offset-white" />
             </div>
             <a
-              href="#about"
+              href={sectionHref('#about')}
               data-hc-drawer-cta="fill"
               onClick={(e) => handleLinkClick(e, '#about')}
               className="babado-btn-filled babado-btn-surface-light mb-2.5 flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] text-[15px] font-bold text-[#1E1B1A] shadow-[0_8px_18px_-10px_rgba(201,154,63,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"

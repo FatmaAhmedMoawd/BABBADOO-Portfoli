@@ -15,6 +15,10 @@ const createNextConfig = (phase: string): NextConfig => ({
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Round 80: Next defaults to 60s, so browsers revalidated the optimizer on
+    // nearly every visit. 30 days, no immutable, because a photo can be
+    // replaced under the same filename.
+    minimumCacheTTL: 2592000,
   },
   output: 'standalone',
   transpilePackages: ['motion'],
@@ -39,7 +43,24 @@ const createNextConfig = (phase: string): NextConfig => ({
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
           },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self'",
+          },
         ],
+      },
+      {
+        // Round 80: static files under /public answer max-age=0 by default.
+        source: '/assets/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }],
+      },
+      {
+        source: '/brand/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }],
       },
     ];
   },

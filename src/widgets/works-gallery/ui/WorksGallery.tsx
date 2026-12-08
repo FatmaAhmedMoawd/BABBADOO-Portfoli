@@ -53,7 +53,7 @@ const WorkCard: React.FC<{ work: WorkExample }> = ({ work }) => (
         </span>
         <h3 className="text-[13px] font-bold leading-snug text-[#1E1B1A] sm:text-[17px]">{work.name}</h3>
       </div>
-      <p className="text-[11.5px] leading-relaxed text-[#5A514D] font-medium sm:text-sm">{work.summary}</p>
+      <p className="text-[11.5px] leading-relaxed text-[#5A514D] font-medium text-right sm:text-sm">{work.summary}</p>
     </div>
   </article>
 );

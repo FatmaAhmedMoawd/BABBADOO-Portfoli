@@ -2,9 +2,10 @@ import { MetadataRoute } from 'next';
 import { siteConfig } from '@/shared/config/site';
 
 /**
- * Only the homepage is listed: every other public URL (/about, /individuals,
- * /businesses, /work, /contact) is a permanent redirect to a section of the
- * homepage, so listing them here would submit redirects instead of pages.
+ * The homepage plus /work, which is the only other public page with its own
+ * content. /about, /individuals, /businesses and /contact are permanent
+ * redirects to a section of the homepage, so listing them would submit
+ * redirects instead of pages.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
+    },
+    {
+      url: `${siteConfig.url}/work`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
   ];
 }
