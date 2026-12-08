@@ -85,7 +85,7 @@ export const WhyChooseUs: React.FC = () => {
                 <div className="rounded-[16px] px-5 pb-5 pt-4" style={{ backgroundColor: PANEL_TONES[index] }}>
                   <span className="text-[15px] font-semibold text-[#B57A34]">{String(index + 1).padStart(2, '0')}</span>
                   <h3 className="mt-1 text-[19px] font-extrabold leading-snug text-[#1E1B1A] sm:text-[21px]">{reason.title}</h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.75] text-[#5A514D] sm:text-sm">{reason.body}</p>
+                  <p className="mt-2 text-[13.5px] leading-[1.75] text-[#5A514D] font-medium sm:text-sm">{reason.body}</p>
                 </div>
               </div>
             </Reveal>

@@ -13,7 +13,7 @@ export const ContactCta: React.FC = () => {
           <h2 className="font-fluid-h2 font-bold text-[#FFFFFF] text-balance">
             {contactCta.title.text}
           </h2>
-          <p className="text-sm sm:text-base text-[#E0DDDC] max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#E0DDDC] font-medium max-w-xl mx-auto leading-relaxed">
             {contactCta.description.text}
           </p>
           <div className="pt-2 flex justify-center">

@@ -152,7 +152,7 @@ export const AudienceSection: React.FC = () => {
                   <h3 className="mt-2.5 text-base font-bold text-[#1E1B1A] sm:text-[17px]">
                     {card.title.text}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[#5A514D] sm:text-sm">
+                  <p className="mt-2 text-[13px] leading-relaxed text-[#5A514D] font-medium sm:text-sm">
                     {card.description.text}
                   </p>
 

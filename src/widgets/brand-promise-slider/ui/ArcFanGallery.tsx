@@ -114,7 +114,7 @@ export const ArcFanGallery: React.FC = () => {
                         <span className="text-[19px] font-extrabold leading-none text-[#141110]">{item.label}</span>
                       </motion.span>
                     </div>
-                    <p className="mx-1.5 mb-2.5 mt-1.5 text-center text-[13.5px] leading-[1.7] text-[#5A514D]">{rest.join(' — ') || label}</p>
+                    <p className="mx-1.5 mb-2.5 mt-1.5 text-center text-[13.5px] leading-[1.7] text-[#5A514D] font-medium">{rest.join(' — ') || label}</p>
                   </>
                 );
               })()}
@@ -137,7 +137,7 @@ export const ArcFanGallery: React.FC = () => {
               className={`relative shrink-0 whitespace-nowrap rounded-[12px] border px-3 py-1.5 text-[13px] font-bold transition-all duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] ${
                 active
                   ? 'border-[#B57A34]/60 bg-gradient-to-b from-[#F3DE95] to-[#E0BB63] text-[#1E1B1A] shadow-[0_12px_20px_-8px_rgba(150,112,44,0.55)]'
-                  : 'border-black/[0.06] bg-white text-[#6A5A3E] shadow-[0_8px_14px_-10px_rgba(90,64,20,0.5)] hover:border-[#B57A34]/50'
+                  : 'border-black/[0.06] bg-white text-[#6A5A3E] font-medium shadow-[0_8px_14px_-10px_rgba(90,64,20,0.5)] hover:border-[#B57A34]/50'
               }`}
               style={{ transform: `translateY(${(up ? -8 : 8) + (active ? -5 : 0)}px) rotate(${active ? 0 : tilt}deg)` }}
             >

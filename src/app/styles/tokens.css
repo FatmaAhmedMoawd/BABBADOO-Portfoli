@@ -188,19 +188,43 @@ body {
     animation: aboutTitleSheen 6.5s ease-in-out infinite;
   }
 
-  @keyframes businessPageEnter {
+  /* Paging the activity categories grid: the incoming page eases in from the
+     side it came from instead of cutting, so the switch reads as movement. */
+  @keyframes businessPageEnterNext {
     from {
       opacity: 0;
-      transform: translate3d(0, 8px, 0);
+      transform: translate3d(-14px, 0, 0);
     }
     to {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes businessPageEnterPrev {
+    from {
+      opacity: 0;
+      transform: translate3d(14px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
   .animate-business-page {
-    animation: businessPageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: businessPageEnterNext 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-business-page[data-dir='prev'] {
+    animation-name: businessPageEnterPrev;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-business-page {
+      animation: none;
+    }
   }
 
   .animate-partner-marquee {
@@ -882,18 +906,45 @@ body {
    ========================================================================== */
 
 html.hc-buttons {
-  --hcb-fill: #e09f3e;
-  --hcb-fill-hover: #ecae55;
-  --hcb-fill-active: #c8892a;
+  --hcb-fill: #1d2b53;
+  --hcb-fill-hover: #263a6b;
+  --hcb-fill-active: #141f3d;
   --hcb-fill-label: #ffffff;
-  --hcb-fill-border: #b57a34;
-  --hcb-tint-bg: rgba(224, 159, 62, 0.14);
-  --hcb-tint-bg-hover: rgba(224, 159, 62, 0.24);
-  --hcb-tint-bg-active: rgba(224, 159, 62, 0.32);
-  --hcb-tint-border: #e09f3e;
-  --hcb-tint-label: #2b2118;
-  --hcb-glyph: #e09f3e;
-  --hcb-glyph-hover: #c8892a;
+  --hcb-fill-border: #101a38;
+  --hcb-tint-bg: rgba(29, 43, 83, 0.12);
+  --hcb-tint-bg-hover: rgba(29, 43, 83, 0.2);
+  --hcb-tint-bg-active: rgba(29, 43, 83, 0.28);
+  --hcb-tint-border: #1d2b53;
+  --hcb-tint-label: #1b2430;
+  --hcb-glyph: #1d2b53;
+  --hcb-glyph-hover: #141f3d;
+}
+
+/* Hero wash in contrast mode (round 73).
+   Round 72 tinted six section backgrounds; she did not like it, so every
+   section is back on its cream. Only the hero keeps a navy wash, and it is
+   lighter than round 72's: barely there, a hair cooler than white.
+   Cream mode is untouched. */
+html.hc-buttons {
+  --hcb-hero-wash-top: #f9fafb;    /* navy ~2.5% over white */
+  --hcb-hero-wash-mid: #fbfcfd;    /* navy ~1.5% over white */
+  --hcb-hero-wash-end: #fdfdfe;    /* navy ~0.7% over white */
+}
+
+html.hc-buttons [data-hc-tint='hero'] {
+  background-color: var(--hcb-hero-wash-top) !important;
+  background-image: linear-gradient(
+    180deg,
+    var(--hcb-hero-wash-top) 0%,
+    var(--hcb-hero-wash-mid) 55%,
+    var(--hcb-hero-wash-end) 100%
+  ) !important;
+}
+
+/* The bar that sits on the hero carries the hero's background, so it takes the
+   same wash while the hero is behind it and goes back to cream on scroll. */
+html.hc-buttons [data-hc-hero-panel] {
+  background-color: var(--hcb-hero-wash-top) !important;
 }
 
 /* Optional blue build, off by default */
@@ -910,6 +961,23 @@ html.hc-buttons.hc-blue {
   --hcb-tint-label: #2b2118;
   --hcb-glyph: #aec4d4;
   --hcb-glyph-hover: #93adc1;
+}
+
+/* Nav links and the hero headline follow the accent in buttons-only mode.
+   Cream mode is untouched: these rules only exist under html.hc-buttons. */
+html.hc-buttons [data-hc-nav] {
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-nav]:hover {
+  color: var(--hcb-fill-hover) !important;
+}
+html.hc-buttons [data-hc-nav-underline] {
+  background-color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-hero='accent'] {
+  background-image: none !important;
+  color: var(--hcb-fill) !important;
+  -webkit-text-fill-color: var(--hcb-fill) !important;
 }
 
 /* Slider controls keep the palette they already had (arrows, dots, pager) */
@@ -1386,6 +1454,28 @@ html.hc-fade .hc-toggle * {
   .approach-flow { animation: none; opacity: 0; }
 }
 
+/* ---------- hero entrance ----------
+   The hero must be readable in the server HTML with JavaScript off, so this is
+   a plain CSS animation that starts on parse. It never starts from opacity 0:
+   the first painted frame already shows the headline, the copy and the buttons. */
+@keyframes hero-enter {
+  from {
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.hero-enter {
+  animation: hero-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* ---------- hero social icons: gentle staggered float ---------- */
 @keyframes hero-social-float {
   0%,
@@ -1406,4 +1496,296 @@ html.hc-fade .hc-toggle * {
     transform: none;
     will-change: auto;
   }
+}
+
+/* Mobile drawer follows the same accent in buttons-only mode:
+   the current row becomes a navy fill with a white label, the other rows
+   take navy text and navy chevrons, and the card's two actions follow suit. */
+html.hc-buttons [data-hc-drawer-row] {
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-row] svg {
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-row]:hover {
+  background-color: var(--hcb-tint-bg) !important;
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-active] {
+  background-color: var(--hcb-fill) !important;
+  border-color: var(--hcb-fill-border) !important;
+  color: var(--hcb-fill-label) !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-drawer-active]:hover {
+  background-color: var(--hcb-fill-hover) !important;
+  color: var(--hcb-fill-label) !important;
+}
+html.hc-buttons [data-hc-drawer-active] svg {
+  color: var(--hcb-fill-label) !important;
+}
+html.hc-buttons [data-hc-drawer-cta='fill'] {
+  background-image: none !important;
+  background-color: var(--hcb-fill) !important;
+  border-color: var(--hcb-fill-border) !important;
+  color: var(--hcb-fill-label) !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-drawer-cta='fill']:hover {
+  background-color: var(--hcb-fill-hover) !important;
+}
+html.hc-buttons [data-hc-drawer-cta='outline'] {
+  background-color: transparent !important;
+  border-color: var(--hcb-fill) !important;
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-cta='outline']:hover {
+  background-color: var(--hcb-tint-bg) !important;
+}
+
+/* Drawer rows keep the plain cream-mode shape: no tinted box, no border. */
+html.hc-buttons [data-hc-drawer-row],
+html.hc-buttons [data-hc-drawer-row]:hover,
+html.hc-buttons [data-hc-drawer-row]:active {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-row] span {
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-row] svg [stroke]:not([stroke='none']) {
+  stroke: var(--hcb-fill) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.hc-buttons [data-hc-drawer-row]:hover {
+    background-color: var(--hcb-tint-bg) !important;
+  }
+}
+html.hc-buttons [data-hc-drawer-active] span {
+  color: var(--hcb-fill-label) !important;
+}
+html.hc-buttons [data-hc-drawer-active] svg [stroke]:not([stroke='none']) {
+  stroke: var(--hcb-fill-label) !important;
+}
+
+/* Chevrons inside the drawer rows: the palette rules above also match these
+   rows (the current one is tagged like a slider control), so pin the glyph
+   colour by id to keep it navy on the plain rows and white on the navy fill. */
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-row] svg,
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-row] svg [stroke] {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
+}
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-active] svg,
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-active] svg [stroke] {
+  color: var(--hcb-fill-label) !important;
+  stroke: var(--hcb-fill-label) !important;
+}
+
+/* ===== Round 68 ========================================================= */
+/* 1. The contrast toggle shows its own state: navy when contrast is on. */
+html.hc-buttons .hc-toggle,
+html.hc-buttons .hc-toggle svg {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
+  filter: none !important;
+}
+
+/* 2/4/6/7. Outline arrows: navy border and navy glyph in contrast mode. */
+html.hc-buttons [data-hc-arrow] {
+  border-color: var(--hcb-fill) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-arrow] svg,
+html.hc-buttons [data-hc-arrow] svg [stroke] {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.hc-buttons [data-hc-arrow]:not(:disabled):hover {
+    background-color: var(--hcb-tint-bg) !important;
+  }
+}
+
+/* 9. Filled arrows: navy fill with a white glyph. */
+html.hc-buttons [data-hc-arrow='fill'] {
+  background-color: var(--hcb-fill) !important;
+  border-color: var(--hcb-fill-border) !important;
+  color: var(--hcb-fill-label) !important;
+}
+html.hc-buttons [data-hc-arrow='fill'] svg,
+html.hc-buttons [data-hc-arrow='fill'] svg [stroke] {
+  color: var(--hcb-fill-label) !important;
+  stroke: var(--hcb-fill-label) !important;
+}
+
+/* 5. Buttons that must follow the accent: navy fill / navy outline. */
+html.hc-buttons [data-hc-follow='fill'] a,
+html.hc-buttons [data-hc-follow='fill'] button {
+  background-color: var(--hcb-fill) !important;
+  background-image: none !important;
+  border-color: var(--hcb-fill-border) !important;
+  color: var(--hcb-fill-label) !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-follow='fill'] a *,
+html.hc-buttons [data-hc-follow='fill'] button * {
+  color: var(--hcb-fill-label) !important;
+}
+html.hc-buttons [data-hc-follow='outline'] a,
+html.hc-buttons [data-hc-follow='outline'] button {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--hcb-fill) !important;
+  color: var(--hcb-fill) !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-follow='outline'] a *,
+html.hc-buttons [data-hc-follow='outline'] button * {
+  color: var(--hcb-fill) !important;
+}
+
+/* 10. Search box: navy hairline and a very light navy wash in contrast mode. */
+html.hc-buttons [data-hc-search] {
+  border-color: var(--hcb-fill) !important;
+  background-color: rgba(29, 43, 83, 0.06) !important;
+}
+html.hc-buttons [data-hc-search] svg,
+html.hc-buttons [data-hc-search] svg [stroke] {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
+}
+
+/* Glow-style CTAs that follow the accent: recolour the inner core too and
+   drop the gold sparkles, so the pill reads as one solid navy button. */
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-shell,
+html.hc-buttons [data-hc-follow='fill'] a.babado-glow-shell {
+  background-image: none !important;
+  background-color: transparent !important;
+  border-color: var(--hcb-fill-border) !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-core {
+  background-image: none !important;
+  background-color: var(--hcb-fill) !important;
+  border-color: var(--hcb-fill) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-sparkles {
+  display: none !important;
+}
+
+/* Round 69: one clean pill. In contrast mode the glow shell loses its ring,
+   its padding and its pseudo-element, so the button is just the navy core. */
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-shell,
+html.hc-buttons [data-hc-follow='fill'] a.babado-glow-shell,
+html.hc-buttons .babado-glow-shell[data-hc='fill'] {
+  padding: 0 !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-shell::before,
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-shell::after,
+html.hc-buttons .babado-glow-shell[data-hc='fill']::before,
+html.hc-buttons .babado-glow-shell[data-hc='fill']::after {
+  display: none !important;
+  content: none !important;
+}
+html.hc-buttons [data-hc-follow='fill'] .babado-glow-core,
+html.hc-buttons .babado-glow-shell[data-hc='fill'] .babado-glow-core {
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Round 70 ---------------------------------------------------------------- */
+/* 3. Drawer top bar: cream in normal mode, a faint navy hairline in contrast. */
+html.hc-buttons [data-hc-headerbar] {
+  border-color: rgba(29, 43, 83, 0.22) !important;
+}
+
+/* 8. Typewriter caret for the partners line. */
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  animation: babadoCaret 1s steps(1, end) infinite;
+}
+@keyframes babadoCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-caret { display: none; }
+}
+
+/* ===== Round 76 ========================================================= */
+/* 1. Contrast-mode mobile drawer: the panel takes the same very light blue
+   wash the hero uses, so the drawer reads light like the rest of the mode.
+   Cream mode is untouched (its drawer stays #FBF6EA). */
+html.hc-buttons #mobile-nav-drawer {
+  background-color: var(--hcb-hero-wash-top) !important;
+  color: var(--hcb-fill) !important;
+}
+
+/* The header sits above the drawer (z-50 while the menu is open) and paints
+   its own background over the drawer's top strip, so it carries the same wash
+   while the drawer is open and there is no cream band across the top. */
+html.hc-buttons.drawer-open header {
+  background-color: var(--hcb-hero-wash-top) !important;
+}
+
+/* Current row: a navy slab would keep the panel reading dark, so it becomes a
+   light navy wash with a navy bold label and a hairline edge that still reads
+   on a near-white panel. */
+html.hc-buttons [data-hc-drawer-active] {
+  background-color: var(--hcb-tint-bg) !important;
+  border-color: rgba(29, 43, 83, 0.28) !important;
+  color: var(--hcb-fill) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+html.hc-buttons [data-hc-drawer-active]:hover {
+  background-color: var(--hcb-tint-bg-hover) !important;
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons [data-hc-drawer-active] svg,
+html.hc-buttons [data-hc-drawer-active] svg [stroke]:not([stroke='none']) {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
+}
+
+/* Hover on the other rows keeps a lighter wash than the current row, so the
+   two states stay distinguishable on the light panel. */
+html.hc-buttons [data-hc-drawer-row]:hover {
+  background-color: rgba(29, 43, 83, 0.07) !important;
+}
+
+/* The bottom card keeps its lift on a light panel: white surface, navy-tinted
+   edge and shadow instead of the warm cream one. */
+html.hc-buttons [data-hc-drawer-card] {
+  border-color: rgba(29, 43, 83, 0.14) !important;
+  box-shadow: 0 10px 24px -18px rgba(16, 26, 56, 0.45) !important;
+}
+
+/* The current row's label and chevron are navy as well: an earlier rule pins
+   the row's inner span to the white label colour of the navy fill this round
+   replaces, so it is overridden here. */
+html.hc-buttons [data-hc-drawer-active] span,
+html.hc-buttons [data-hc-drawer-active] * {
+  color: var(--hcb-fill) !important;
+}
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-active] svg,
+html.hc-buttons #mobile-nav-drawer [data-hc-drawer-active] svg * {
+  color: var(--hcb-fill) !important;
+  stroke: var(--hcb-fill) !important;
 }

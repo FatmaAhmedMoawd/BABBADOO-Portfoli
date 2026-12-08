@@ -17,7 +17,7 @@ export default function NotFound() {
           <h1 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
             الصفحة غير موجودة
           </h1>
-          <p className="text-sm sm:text-base text-[#E0DDDC] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#E0DDDC] font-medium leading-relaxed">
             الصفحة التي تبحث عنها قد تكون نُقلت أو أن الرابط غير صحيح. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا.
           </p>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">

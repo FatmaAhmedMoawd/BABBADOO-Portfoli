@@ -4,7 +4,6 @@ import { flags } from '@/shared/config/flags';
 import { ContactForm } from '@/features/contact-form';
 import { Card } from '@/shared/ui/Card';
 import { Reveal } from '@/shared/ui/Reveal';
-import { ContactPoints } from './ContactPoints';
 
 export const ContactSection: React.FC = () => {
   const { hero, fallbackChannel } = contactContentAr;
@@ -48,9 +47,6 @@ export const ContactSection: React.FC = () => {
             </Card>
           )}
         </div>
-
-        {/* Three service points */}
-        <ContactPoints className="mt-10 sm:mt-12 max-w-[900px] mx-auto" />
       </div>
     </section>
   );

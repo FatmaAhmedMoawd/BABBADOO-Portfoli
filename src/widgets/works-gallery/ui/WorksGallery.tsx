@@ -53,13 +53,13 @@ const WorkCard: React.FC<{ work: WorkExample }> = ({ work }) => (
         </span>
         <h3 className="text-[13px] font-bold leading-snug text-[#1E1B1A] sm:text-[17px]">{work.name}</h3>
       </div>
-      <p className="text-[11.5px] leading-relaxed text-[#5A514D] sm:text-sm">{work.summary}</p>
+      <p className="text-[11.5px] leading-relaxed text-[#5A514D] font-medium sm:text-sm">{work.summary}</p>
     </div>
   </article>
 );
 
 const btn =
-  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E3D3AC] bg-white text-[#8A5A1F] shadow-xs transition-colors hover:border-[#B57A34] hover:bg-[#FAF1E6] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]';
+  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C99A3F] bg-[#FBF6EA] text-[#8A5A1F] shadow-xs transition-colors hover:border-[#B57A34] hover:bg-[#F6ECD5] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]';
 
 /** Mobile: one work at a time, auto-advancing, with arrows and a hand swipe. */
 const MobileWorksSlider: React.FC = () => {
@@ -177,12 +177,13 @@ const MobileWorksSlider: React.FC = () => {
         ))}
       </ul>
 
-      <div className="mt-4 flex items-center justify-center gap-3" dir="rtl">
-        <button type="button" className={btn} onClick={() => step(-1)} disabled={index === 0} aria-label="العمل السابق">
+      <div className="mt-10 flex items-center justify-center gap-3" dir="rtl">
+        <button type="button" data-hc-arrow="" className={btn} onClick={() => step(-1)} disabled={index === 0} aria-label="العمل السابق">
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <button
           type="button"
+          data-hc-arrow=""
           className={btn}
           onClick={() => step(1)}
           disabled={index === total - 1}
@@ -226,12 +227,13 @@ const DesktopWorksPager: React.FC = () => {
       </div>
 
       <div className="mt-8 hidden items-center justify-center gap-3 sm:flex" dir="rtl">
-        <button type="button" className={btn} onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label="الصفحة السابقة">
+        <button type="button" data-hc-arrow="" className={btn} onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label="الصفحة السابقة">
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <button
           type="button"
+          data-hc-arrow=""
           className={btn}
           onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
           disabled={page === pageCount - 1}

@@ -65,7 +65,7 @@ export const ActivitiesMegaMenu: React.FC<Props> = ({ onNavigate, onActivity }) 
           </span>
           <span>
             <b className="block text-[14.5px]">{c.title}</b>
-            <small className="mt-0.5 block text-xs text-[#7A6A50]">{c.line}</small>
+            <small className="mt-0.5 block text-xs text-[#7A6A50] font-medium">{c.line}</small>
           </span>
         </a>
       ))}
@@ -88,7 +88,7 @@ export const ActivitiesMegaMenu: React.FC<Props> = ({ onNavigate, onActivity }) 
           </a>
         ))}
       </div>
-      <div className="mt-4 flex items-center justify-start gap-5 border-t border-[#EFE4C8] pt-4 text-[12.5px] text-[#7A6A50]">
+      <div className="mt-4 flex items-center justify-start gap-5 border-t border-[#EFE4C8] pt-4 text-[12.5px] text-[#7A6A50] font-medium">
         <span className="whitespace-nowrap">كل رابط بينقلك لقسمه في الصفحة</span>
         <a
           href="#contact"

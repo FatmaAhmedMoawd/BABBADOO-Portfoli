@@ -73,6 +73,7 @@ const PortfolioCategoryCard: React.FC<PortfolioCategoryCardProps> = ({
                 height={category.height}
                 loading="lazy"
                 decoding="async"
+                unoptimized
                 sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 284px"
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
@@ -193,23 +194,19 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
   const gridContainerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [isTwoCol, setIsTwoCol] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageDir, setPageDir] = useState<'next' | 'prev'>('next');
   const [pendingActivity, setPendingActivity] = useState<string | null>(null);
 
   useEffect(() => {
     const mobileMql = window.matchMedia('(max-width: 639px)');
-    const tabletMql = window.matchMedia('(min-width: 640px) and (max-width: 1023px)');
     const syncViewport = () => {
       setIsMobile(mobileMql.matches);
-      setIsTwoCol(tabletMql.matches);
     };
     syncViewport();
     mobileMql.addEventListener('change', syncViewport);
-    tabletMql.addEventListener('change', syncViewport);
     return () => {
       mobileMql.removeEventListener('change', syncViewport);
-      tabletMql.removeEventListener('change', syncViewport);
     };
   }, []);
 
@@ -252,6 +249,7 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
   const handlePageChange = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
     if (clamped === safePage) return;
+    setPageDir(clamped > safePage ? 'next' : 'prev');
     setCurrentPage(clamped);
 
     if (gridContainerRef.current) {
@@ -311,24 +309,6 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
               نظم حضور نشاطك المحلي واعرض خدماتك ومنتجاتك بصورة واضحة أمام العملاء الباحثين عنك في مدينتك.
             </p>
 
-            {/* Primary Site Background (#030404) CTA with Calm Golden Bezel */}
-            <div className="pt-2 flex justify-center">
-              <Button
-                href="#contact"
-                variant="glow"
-                surface="light"
-                glowTone="dark"
-                size="lg"
-                className="group/cta"
-                coreClassName="px-8 py-3 min-h-[48px] text-sm sm:text-base font-bold gap-3"
-              >
-                <span>عّرفنا بنشاطك</span>
-                <ArrowLeft
-                  className="w-4 h-4 shrink-0 text-[#E7CD7B] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:-translate-x-1.5 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-              </Button>
-            </div>
           </div>
         </div>
 
@@ -363,7 +343,8 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
           )}
           <div
             key={`${perPage}-${safePage}-${query}`}
-            className="flex flex-wrap justify-center gap-6 lg:gap-7 py-2"
+            data-dir={pageDir}
+            className="animate-business-page flex flex-wrap justify-center gap-6 lg:gap-7 py-2"
           >
             {visibleCategories.map((category, idx) => {
               const isOddLast =
@@ -375,27 +356,18 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
                   : isOddLast
                     ? 'rotate-[1.25deg]'
                     : ROTATION_CLASSES[idx % ROTATION_CLASSES.length];
-              const isRightItem = isTwoCol
-                ? idx % 2 === 0
-                : idx < Math.ceil(visibleCategories.length / 2);
-
               return (
                 <div
                   key={category.id}
                   id={`activity-${category.id}`}
                   className="scroll-mt-28 w-full max-w-[340px] sm:max-w-none sm:w-[calc(50%-12px)] lg:w-[calc(25%-21px)] flex"
                 >
-                  <Reveal
-                    variant={isRightItem ? 'fromRight' : 'fromLeft'}
-                    duration={0.4}
-                    delay={idx * 0.06}
-                    className="w-full h-full"
-                  >
+                  <div className="w-full h-full">
                     <PortfolioCategoryCard
                       category={category}
                       tiltClass={tiltClass}
                     />
-                  </Reveal>
+                  </div>
                 </div>
               );
             })}
@@ -406,85 +378,56 @@ export const BusinessesSection: React.FC<BusinessesSectionProps> = ({
             صفحة {safePage} من {totalPages}
           </div>
 
-          {/* Pagination Controls (Mobile: arrow-only Prev/Next; Desktop/Tablet: numbered pagination) */}
+          {/* Pagination Controls: arrows only, no text and no page numbers (round 73) */}
           {totalPages > 1 && (
             <nav
               aria-label="التنقل بين صفحات فئات الأنشطة"
-              className="mt-6 sm:mt-10 flex flex-col items-center"
+              className="mt-6 sm:mt-10 flex items-center justify-center gap-5 sm:gap-6"
             >
-              {/* Mobile: Strictly Two Arrow Buttons (Previous & Next) */}
-              <div className="flex sm:hidden items-center justify-center gap-5">
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage - 1)}
-                  disabled={safePage <= 1}
-                  aria-label="السابق"
-                  className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-zinc-300/90 text-[#181615] hover:border-[#B57A34] hover:bg-[#FAF1E6] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-zinc-300/90 transition-all duration-200 cursor-pointer shrink-0 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
-                >
-                  <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
-                </button>
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage <= 1}
+                aria-label="السابق"
+                data-hc-arrow=""
+                className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#FBF6EA] border border-[#C99A3F] text-[#8A5A1F] hover:border-[#B57A34] hover:bg-[#F6ECD5] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#FBF6EA] transition-all duration-200 cursor-pointer shrink-0 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
+              >
+                <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage + 1)}
-                  disabled={safePage >= totalPages}
-                  aria-label="التالي"
-                  className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-zinc-300/90 text-[#181615] hover:border-[#B57A34] hover:bg-[#FAF1E6] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-zinc-300/90 transition-all duration-200 cursor-pointer shrink-0 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
-                >
-                  <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* Desktop & Tablet: Numbered Pagination with Prev/Next */}
-              <div className="hidden sm:flex w-full max-w-xl items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage - 1)}
-                  disabled={safePage <= 1}
-                  aria-label="الصفحة السابقة"
-                  className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-white border border-zinc-300/90 text-sm font-semibold text-[#181615] hover:border-[#B57A34] hover:bg-[#FAF1E6] hover:text-[#181615] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-zinc-300/90 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
-                >
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>السابق</span>
-                </button>
-
-                <div className="flex items-center gap-2">
-                  {Array.from({ length: totalPages }, (_, i) => {
-                    const pageNum = i + 1;
-                    const isActive = pageNum === safePage;
-                    return (
-                      <button
-                        key={pageNum}
-                        type="button"
-                        onClick={() => handlePageChange(pageNum)}
-                        aria-label={`الانتقال إلى الصفحة ${pageNum}`}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={cn(
-                          'w-10 h-10 rounded-full text-sm font-bold tabular-nums inline-flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]',
-                          isActive
-                            ? 'babado-btn-filled babado-btn-surface-light bg-[#030404] text-[#E7CD7B] border border-[#030404] shadow-[0_6px_16px_-4px_rgba(3,4,4,0.28)]'
-                            : 'babado-btn-outlined babado-btn-surface-light bg-white text-[#181615] border border-zinc-300/90 hover:border-[#B57A34] hover:text-[#B57A34] hover:bg-[#FAF1E6]'
-                        )}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handlePageChange(safePage + 1)}
-                  disabled={safePage >= totalPages}
-                  aria-label="الصفحة التالية"
-                  className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full bg-white border border-zinc-300/90 text-sm font-semibold text-[#181615] hover:border-[#B57A34] hover:bg-[#FAF1E6] hover:text-[#181615] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-zinc-300/90 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
-                >
-                  <span>التالي</span>
-                  <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage >= totalPages}
+                aria-label="التالي"
+                data-hc-arrow=""
+                className="babado-btn-outlined babado-btn-surface-light inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#FBF6EA] border border-[#C99A3F] text-[#8A5A1F] hover:border-[#B57A34] hover:bg-[#F6ECD5] disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#FBF6EA] transition-all duration-200 cursor-pointer shrink-0 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
+              >
+                <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </button>
             </nav>
           )}
+
+          {/* CTA after the activity grid and its arrows (round 68 order) */}
+          <div className="pt-8 sm:pt-10 flex justify-center">
+            <div data-hc-follow="fill" className="flex">
+              <Button
+                href="#contact"
+                variant="glow"
+                surface="light"
+                glowTone="dark"
+                size="lg"
+                className="group/cta"
+                coreClassName="px-8 py-3 min-h-[48px] text-sm sm:text-base font-bold gap-3"
+              >
+                <span>عّرّفنا بنشاطك</span>
+                <ArrowLeft
+                  className="w-4 h-4 shrink-0 text-[#E7CD7B] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:-translate-x-1.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </Button>
+            </div>
+          </div>
         </div>
       </Reveal>
     </section>

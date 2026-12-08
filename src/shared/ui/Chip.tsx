@@ -22,8 +22,8 @@ export const Chip: React.FC<ChipProps> = ({
         }
       : {
           gold: 'border border-[#E7CD7B]/40 text-[#E7CD7B] bg-[#231F20]/90',
-          neutral: 'border border-[#E0DDDC]/30 text-[#E0DDDC] bg-[#231F20]/80',
-          subtle: 'border border-[#E7CD7B]/20 text-[#E0DDDC]/80 bg-[#030404]/80',
+          neutral: 'border border-[#E0DDDC]/30 text-[#E0DDDC] font-medium bg-[#231F20]/80',
+          subtle: 'border border-[#E7CD7B]/20 text-[#E0DDDC] font-medium/80 bg-[#030404]/80',
         };
 
   return (

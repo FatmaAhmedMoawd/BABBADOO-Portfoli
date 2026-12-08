@@ -172,7 +172,7 @@ export const WorkModal: React.FC<{ work: WorkExample | null; onClose: () => void
             </ul>
           )}
 
-          <p className="mt-2.5 text-[12.5px] leading-[1.75] text-[#5A514D]">{work.summary}</p>
+          <p className="mt-2.5 text-[12.5px] leading-[1.75] text-[#5A514D] font-medium">{work.summary}</p>
 
           <button
             type="button"

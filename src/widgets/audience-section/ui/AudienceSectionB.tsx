@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/shared/ui/Button';
 import Image, { type StaticImageData } from 'next/image';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { homeContentAr } from '@/shared/content/ar/home';
 import { Reveal } from '@/shared/ui/Reveal';
 
@@ -28,6 +28,9 @@ const TONES: readonly Tone[] = [
   { band: '#FAEFC4', accent: '#8F6F1E', photo: brandingImg, alt: 'مساحة عمل لتصميم الهوية', pos: 'object-[50%_55%]' },
   { band: '#E4E8DA', accent: '#6B7458', photo: partnersImg, alt: 'لقاء تعاون بين شخصين', pos: 'object-[50%_35%]' },
 ];
+
+const ARROW_BTN =
+  'inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C99A3F] bg-[#FBF6EA] text-[#8A5A1F] transition-colors hover:bg-[#F6ECD5] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]';
 
 const NOTES = ['دوّر واختار من غير لف', 'خلّي نشاطك يبان صح', 'شكل يشبه نشاطك فعلاً', 'تعالوا نبني حاجة سوا'];
 
@@ -153,7 +156,7 @@ export const AudienceSectionB: React.FC = () => {
                   <div className="flex flex-1 flex-col rounded-bl-[14px] rounded-br-[14px] rounded-tr-[14px] px-4 pb-4 pt-3 [clip-path:polygon(100%_0,28%_0,22%_38px,0_38px,0_100%,100%_100%)]" style={{ backgroundColor: t.band }}>
                     <h3 className="text-base font-bold sm:text-[17px]" style={{ color: t.accent }}>{card.title.text}</h3>
                     <div className="mb-2 mt-3 h-px w-full bg-black/10" />
-                    <p className="line-clamp-3 min-h-[4.4rem] text-[13px] leading-relaxed text-[#5A514D] sm:text-sm">{card.description.text}</p>
+                    <p className="line-clamp-3 min-h-[4.4rem] text-[13px] leading-relaxed text-[#5A514D] font-medium sm:text-sm">{card.description.text}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[12px] font-bold" style={{ color: t.accent }}>
                       {card.cta.text}
                       <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
@@ -169,7 +172,7 @@ export const AudienceSectionB: React.FC = () => {
                     i % 2 === 0 ? 'left-full ms-3' : 'right-full me-3 flex-row-reverse'
                   }`}
                 >
-                  <span className={`block text-[14px] italic leading-snug text-[#8F7D5E] ${i % 2 === 0 ? '-rotate-2 text-end' : 'rotate-2 text-start'}`}>{NOTES[i]}</span>
+                  <span className={`block text-[14px] italic leading-snug text-[#8F7D5E] font-medium ${i % 2 === 0 ? '-rotate-2 text-end' : 'rotate-2 text-start'}`}>{NOTES[i]}</span>
                   <HandArrow className={`h-5 w-10 shrink-0 ${i % 2 === 0 ? '' : '-scale-x-100'}`} />
                 </div>
               </Reveal>
@@ -177,36 +180,51 @@ export const AudienceSectionB: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-3 flex items-center justify-center gap-2 md:hidden">
-          {audience.cards.map((card, index) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => {
-                pauseUntilRef.current = Date.now() + 6000;
-                autoIndexRef.current = index;
-                goTo(index);
-              }}
-              aria-label={`اذهب إلى ${card.title.text}`}
-              aria-current={active === index ? 'true' : undefined}
-              className="flex h-6 min-w-6 items-center justify-center rounded-full"
-            >
-              <span
-                className={`block h-1.5 rounded-full transition-all duration-300 ${active === index ? 'w-6 bg-[#B57A34]' : 'w-1.5 bg-[#C9B78E]'}`}
-              />
-            </button>
-          ))}
+        <div className="mt-4 flex items-center justify-center gap-4 md:hidden" dir="rtl">
+          <button
+            type="button"
+            onClick={() => {
+              pauseUntilRef.current = Date.now() + 6000;
+              autoIndexRef.current = Math.max(0, active - 1);
+              goTo(active - 1);
+            }}
+            disabled={active === 0}
+            aria-label="السابق"
+            data-hc-arrow=""
+            className={ARROW_BTN}
+          >
+            <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              pauseUntilRef.current = Date.now() + 6000;
+              autoIndexRef.current = Math.min(audience.cards.length - 1, active + 1);
+              goTo(active + 1);
+            }}
+            disabled={active === audience.cards.length - 1}
+            aria-label="التالي"
+            data-hc-arrow=""
+            className={ARROW_BTN}
+          >
+            <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </button>
         </div>
 
         <div className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center">
-          <Button href="/about" variant="primary" surface="light" size="md" className="md:min-h-[50px] md:min-w-[164px] md:px-8 md:py-3.5 md:text-[15px] md:gap-2.5">
-            <span>اعرف بابادو</span>
-            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Button>
-          <Button href="/#contact" variant="secondary" surface="light" size="md" className="md:min-h-[50px] md:min-w-[164px] md:px-8 md:py-3.5 md:text-[15px]">
-            <span>تواصل معنا</span>
-          </Button>
+          <div data-hc-follow="fill" className="flex">
+            <Button href="/about" variant="primary" surface="light" size="md" className="w-full md:min-h-[50px] md:min-w-[164px] md:px-8 md:py-3.5 md:text-[15px] md:gap-2.5">
+              <span>اعرف بابادو</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Button>
+          </div>
+          <div data-hc-follow="outline" className="flex">
+            <Button href="/#contact" variant="secondary" surface="light" size="md" className="w-full md:min-h-[50px] md:min-w-[164px] md:px-8 md:py-3.5 md:text-[15px]">
+              <span>تواصل معنا</span>
+            </Button>
+          </div>
         </div>
+
       </div>
     </section>
   );

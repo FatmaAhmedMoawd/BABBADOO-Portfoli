@@ -87,7 +87,6 @@ const XIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
-  const isLight = surface === 'light';
   const pathname = usePathname();
 
   const handleHashLinkClick = (
@@ -108,14 +107,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
   return (
     <footer
       dir="rtl"
-      className={cn(
-        'w-full overflow-x-hidden px-2 pt-1.5 pb-2 sm:px-3 sm:pt-2.5 sm:pb-3 lg:px-4 lg:pt-3 lg:pb-4 transition-colors',
-        isLight ? 'bg-white' : 'bg-[#030404]'
-      )}
+      data-surface={surface}
+      className="w-full overflow-x-hidden transition-colors bg-[#141F3D]"
     >
       <Reveal variant="fromBottom" distance={16} duration={0.42} className="w-full">
-        {/* Full-Width Rounded Dark Charcoal Container */}
-        <div className="relative w-full overflow-hidden rounded-[22px] sm:rounded-[28px] lg:rounded-[32px] bg-[#181716] border border-[#E7CD7B]/18 shadow-[0_24px_60px_-20px_rgba(3,4,4,0.48)]">
+        {/* Round 76: one full-bleed navy surface. No card, no rounded corners,
+            no side gap; only the gold hairline across the top. */}
+        <div className="relative w-full overflow-hidden bg-[#141F3D]">
           {/* Subtle top gold hairline accent */}
           <div
             aria-hidden="true"
@@ -142,13 +140,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                       <span className="text-base sm:text-lg font-bold tracking-tight text-[#E7CD7B] group-hover:text-[#f2da8e] transition-colors">
                         {siteContentAr.brandName.text}
                       </span>
-                      <span className="text-xs text-[#D4D0CD]/65">
+                      <span className="text-xs text-[#D4D0CD] font-medium/65">
                         {siteContentAr.tagline.text}
                       </span>
                     </div>
                   </Link>
 
-                  <p className="text-[13px] sm:text-[13.5px] leading-[1.75] sm:leading-[1.85] text-[#D4D0CD]/80 max-w-md lg:max-w-sm">
+                  <p className="text-center md:text-start mx-auto md:mx-0 text-[13px] sm:text-[13.5px] leading-[1.75] sm:leading-[1.85] text-[#D4D0CD] font-medium/80 max-w-md lg:max-w-sm">
                     {siteContentAr.footer.description.text}
                   </p>
                 </div>
@@ -160,7 +158,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                   aria-label="لينكدإن بابادو"
                     title="LinkedIn"
                     aria-disabled="true"
-                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
+                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD] font-medium/85 hover:text-[#FAF6EE] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <LinkedInIcon className="w-4 h-4" />
                   </span>
@@ -171,7 +169,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     rel="noopener noreferrer"
                     aria-label="واتساب بابادو"
                     title="WhatsApp"
-                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
+                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD] font-medium/85 hover:text-[#FAF6EE] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                   </a>
@@ -182,7 +180,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     rel="noopener noreferrer"
                     aria-label="فيسبوك بابادو"
                     title="Facebook"
-                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
+                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD] font-medium/85 hover:text-[#FAF6EE] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <FacebookIcon className="w-4 h-4" />
                   </a>
@@ -192,7 +190,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                   aria-label="منصة X بابادو"
                     title="X"
                     aria-disabled="true"
-                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD]/85 hover:text-[#E7CD7B] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
+                    className="h-10 w-full sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/[0.09] text-[#D4D0CD] font-medium/85 hover:text-[#FAF6EE] hover:border-[#E7CD7B]/45 hover:bg-[#E7CD7B]/10 flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7CD7B]"
                   >
                     <XIcon className="w-3.5 h-3.5" />
                   </span>
@@ -212,9 +210,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                       <Link
                         href={item.href}
                         onClick={(e) => handleHashLinkClick(e, item.hash)}
-                        className="text-[#D4D0CD]/80 hover:text-white transition-colors duration-200 inline-flex items-center py-1 sm:py-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded"
+                        className="group relative text-[#D4D0CD] font-medium/80 hover:text-white transition-colors duration-200 inline-flex items-center py-1 sm:py-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded"
                       >
-                        {item.label}
+                        <span className="relative z-10">{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 start-0 h-[2.5px] rounded-full bg-white transition-all duration-300 ease-out pointer-events-none w-0 group-hover:w-full"
+                        />
                       </Link>
                     </li>
                   ))}
@@ -233,9 +235,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-[#D4D0CD]/80 hover:text-white transition-colors duration-200 inline-flex items-center py-1 sm:py-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded"
+                        className="group relative text-[#D4D0CD] font-medium/80 hover:text-white transition-colors duration-200 inline-flex items-center py-1 sm:py-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B] rounded"
                       >
-                        {item.label}
+                        <span className="relative z-10">{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 start-0 h-[2.5px] rounded-full bg-white transition-all duration-300 ease-out pointer-events-none w-0 group-hover:w-full"
+                        />
                       </Link>
                     </li>
                   ))}
@@ -244,7 +250,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
 
               {/* Column 4: Direct Contact Details */}
               <div className="col-span-2 md:col-span-1 min-w-0 pt-5 border-t border-white/[0.07] md:pt-0 md:border-t-0 space-y-3 sm:space-y-4">
-                <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[#E7CD7B]">
+                <h2 className="flex w-full items-center justify-center gap-2 text-sm font-bold text-[#E7CD7B] md:inline-flex md:w-auto md:justify-start">
                   <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>التواصل المباشر</span>
                 </h2>
@@ -253,7 +259,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                   <li className="min-w-0">
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="group flex md:inline-flex items-center gap-2.5 w-full md:w-auto min-h-[44px] md:min-h-0 px-3 py-2 md:p-0 rounded-xl md:rounded bg-white/[0.03] md:bg-transparent border border-white/[0.08] md:border-0 hover:border-[#E7CD7B]/35 text-[#F4F0E7] hover:text-[#E7CD7B] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B]"
+                      className="group flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto min-h-[44px] md:min-h-0 px-3 py-2 md:p-0 rounded-xl md:rounded bg-white/[0.03] md:bg-transparent border border-white/[0.08] md:border-0 hover:border-[#E7CD7B]/35 text-[#F4F0E7] hover:text-[#E7CD7B] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B]"
                     >
                       <span className="w-8 h-8 md:w-7 md:h-7 rounded-lg bg-[#E7CD7B]/10 border border-[#E7CD7B]/20 text-[#E7CD7B] flex items-center justify-center shrink-0 group-hover:bg-[#E7CD7B]/18 transition-colors">
                         <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -267,7 +273,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                   <li className="min-w-0">
                     <a
                       href={`tel:${CONTACT_PHONE_TEL}`}
-                      className="group flex md:inline-flex items-center gap-2.5 w-full md:w-auto min-h-[44px] md:min-h-0 px-3 py-2 md:p-0 rounded-xl md:rounded bg-white/[0.03] md:bg-transparent border border-white/[0.08] md:border-0 hover:border-[#E7CD7B]/35 text-[#F4F0E7] hover:text-[#E7CD7B] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B]"
+                      className="group flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto min-h-[44px] md:min-h-0 px-3 py-2 md:p-0 rounded-xl md:rounded bg-white/[0.03] md:bg-transparent border border-white/[0.08] md:border-0 hover:border-[#E7CD7B]/35 text-[#F4F0E7] hover:text-[#E7CD7B] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E7CD7B]"
                     >
                       <span className="w-8 h-8 md:w-7 md:h-7 rounded-lg bg-[#E7CD7B]/10 border border-[#E7CD7B]/20 text-[#E7CD7B] flex items-center justify-center shrink-0 group-hover:bg-[#E7CD7B]/18 transition-colors">
                         <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -283,9 +289,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
             </div>
 
             {/* Quiet Bottom Bar */}
-            <div className="pt-4 sm:pt-5 lg:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#9E9A96]">
+            <div className="pt-4 sm:pt-5 lg:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs text-[#9E9A96] font-medium">
               <div className="flex items-center gap-2.5">
-                <span dir="ltr" className="font-medium text-[#D4D0CD]/75">
+                <span dir="ltr" className="font-semibold text-[#D4D0CD]/75">
                   © Babbadoo 2369
                 </span>
               </div>
@@ -295,19 +301,19 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ surface = 'dark' }) => {
                   <>
                     <Link
                       href="/privacy"
-                      className="text-[#9E9A96] hover:text-[#E7CD7B] transition-colors"
+                      className="text-[#9E9A96] font-medium hover:text-[#E7CD7B] transition-colors"
                     >
                       سياسة الخصوصية
                     </Link>
                     <Link
                       href="/terms"
-                      className="text-[#9E9A96] hover:text-[#E7CD7B] transition-colors"
+                      className="text-[#9E9A96] font-medium hover:text-[#E7CD7B] transition-colors"
                     >
                       الشروط والأحكام
                     </Link>
                   </>
                 ) : (
-                  <span className="text-[#9E9A96]/85">
+                  <span className="text-[#9E9A96] font-medium/85">
                     {siteContentAr.brandName.text} — {siteContentAr.tagline.text}
                   </span>
                 )}

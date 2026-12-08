@@ -88,6 +88,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const [headerHeight, setHeaderHeight] = useState(76);
 
   // Close drawer on route change
   if (prevPathname !== pathname) {
@@ -115,6 +116,10 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
 
   // Lock body scroll, handle Escape, and close if resized to desktop (>= 768px)
   useEffect(() => {
+    // Round 76: the header paints over the drawer's top strip, so it carries
+    // the drawer's wash while the drawer is open (see tokens.css).
+    document.documentElement.classList.toggle('drawer-open', isOpen);
+
     if (!isOpen) {
       document.body.style.overflow = '';
       return;
@@ -139,10 +144,18 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
     window.addEventListener('resize', handleResize);
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('drawer-open');
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
     };
   }, [isOpen, onClose, triggerRef]);
+
+  // The drawer paints over the whole viewport, so the scroll area starts below the header.
+  useEffect(() => {
+    if (!isOpen) return;
+    const height = document.querySelector('header')?.getBoundingClientRect().height;
+    if (height) setHeaderHeight(Math.round(height));
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -153,11 +166,13 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="قائمة التصفح"
-      className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-[#FBF6EA] border-t border-[#E9DDBB] overflow-y-auto text-start"
+      className="md:hidden fixed inset-0 z-40 bg-[#FBF6EA] text-start"
     >
-      <div className="babbadoo-container flex-1 flex flex-col justify-between px-4 py-6">
-        {/* Vertical Navigation Links */}
-        <nav aria-label="قائمة التصفح للموبايل" className="divide-y divide-[#2A2421]/10">
+      <div className="absolute inset-x-0 bottom-0 overflow-y-auto" style={{ top: headerHeight }}>
+        <div className="babbadoo-container flex min-h-full flex-col px-4 pt-[18px] pb-[76px]">
+
+        {/* One row per section; the current one sits in a soft gold box */}
+        <nav aria-label="قائمة التصفح للموبايل" className="flex flex-col gap-[3px]">
           {siteConfig.navLinks.map((link) => {
             const isActive = activeSection === link.href;
             return (
@@ -165,11 +180,13 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                {...(isActive ? { 'data-hc-drawer-active': '' } : { 'data-hc-drawer-row': '' })}
                 className={cn(
-                  'group flex items-center justify-between py-4 px-1 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-md',
+                  'group flex items-center justify-between rounded-[13px] border px-3.5 py-[13px] text-[15.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]',
                   isActive
-                    ? 'text-[#8A5A1F] font-bold'
-                    : 'text-[#2A2421] font-semibold hover:text-[#8A5A1F]'
+                    ? 'border-[#E4CE93] bg-[#F3E3BC] font-bold text-[#8A5A1F] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]'
+                    : 'border-transparent font-semibold text-[#2A2421] hover:bg-white/70 hover:text-[#8A5A1F]'
                 )}
               >
                 <span>{link.label}</span>
@@ -180,7 +197,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                     'w-4 h-4 transition-transform duration-200',
                     isActive
                       ? 'text-[#B57A34]'
-                      : 'text-[#2A2421]/40 group-hover:text-[#8A5A1F] group-hover:-translate-x-0.5'
+                      : 'text-[#B9AC93] group-hover:text-[#8A5A1F] group-hover:-translate-x-0.5'
                   )}
                 />
               </a>
@@ -188,34 +205,31 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           })}
         </nav>
 
-        {/* Bottom 3 Full-Width Stacked Arabic Action Buttons + High Contrast Toggle */}
-        <div className="pt-6 mt-4 space-y-3 pb-4">
-          <div className="flex items-center justify-between px-2 py-1 mb-1 text-sm">
-            <span className="font-medium text-xs text-[#5A514D]">تغيير تباين الأزرار</span>
-            <HighContrastToggle className="!text-[#8A5A1F] focus-visible:ring-offset-[#FBF6EA]" />
-          </div>
-          <a
-            href="#about"
-            onClick={(e) => handleLinkClick(e, '#about')}
-            className="babado-btn-filled babado-btn-surface-light flex w-full items-center justify-center rounded-full bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] py-3.5 text-base font-bold text-[#1E1B1A] shadow-[0_8px_22px_rgba(201,154,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
-          >
-            اعرف بابادو
-          </a>
-          <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, '#contact')}
-            className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#C99A3F] bg-transparent py-3.5 text-base font-bold text-[#8A5A1F] hover:bg-[#C99A3F]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EA]"
-          >
-            تواصل معنا
-          </a>
-          <div className="pt-3 mt-1 border-t border-[#2A2421]/10">
-            <span
-              aria-disabled="true"
-              className="babado-btn-outlined babado-btn-surface-light flex w-full items-center justify-center rounded-full border border-[#E0CFA2] bg-white py-3.5 text-base font-bold text-[#2A2421]/60"
+        {/* Secondary actions, gathered into one card at the bottom */}
+        <div className="mt-auto pt-6">
+          <div data-hc-drawer-card="" className="rounded-[18px] border border-[#E9DDBB] bg-white p-3.5 shadow-[0_10px_24px_-18px_rgba(120,90,30,0.55)]">
+            <div className="flex items-center justify-between px-1 pb-3 text-[12.5px] text-[#5A514D] font-medium">
+              <span className="font-medium">تغيير تباين الأزرار</span>
+              <HighContrastToggle className="!text-[#8A5A1F] focus-visible:ring-offset-white" />
+            </div>
+            <a
+              href="#about"
+              data-hc-drawer-cta="fill"
+              onClick={(e) => handleLinkClick(e, '#about')}
+              className="babado-btn-filled babado-btn-surface-light mb-2.5 flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-[#F0D98A] to-[#D9B35A] text-[15px] font-bold text-[#1E1B1A] shadow-[0_8px_18px_-10px_rgba(201,154,63,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"
             >
-              تسجيل الدخول
-            </span>
+              اعرف بابادو
+            </a>
+            <a
+              href="#contact"
+              data-hc-drawer-cta="outline"
+              onClick={(e) => handleLinkClick(e, '#contact')}
+              className="babado-btn-outlined babado-btn-surface-light flex h-12 w-full items-center justify-center rounded-full border border-[#C99A3F] bg-transparent text-[15px] font-bold text-[#8A5A1F] hover:bg-[#C99A3F]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"
+            >
+              تواصل معنا
+            </a>
           </div>
+        </div>
         </div>
       </div>
     </div>

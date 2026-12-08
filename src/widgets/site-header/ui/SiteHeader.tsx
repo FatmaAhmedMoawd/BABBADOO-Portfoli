@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/shared/config/site';
 import { Logo } from '@/shared/ui/Logo';
 import { MobileNavDrawer, MobileNavTrigger } from '@/features/mobile-nav';
-import { HighContrastToggle } from '@/features/high-contrast';
+import { HighContrastToggle, useHighContrast } from '@/features/high-contrast';
 import { cn } from '@/shared/lib/cn';
 import { ActivitiesMegaMenu } from './ActivitiesMegaMenu';
 
@@ -16,6 +16,15 @@ export const SiteHeader: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
+  const { isHighContrast } = useHighContrast();
+  const [hasHero, setHasHero] = useState(false);
+
+  useEffect(() => {
+    setHasHero(Boolean(document.getElementById('home')));
+  }, []);
+
+  // In contrast mode the bar carries the hero's wash while the hero sits behind it.
+  const heroPanel = isHighContrast && hasHero && !isScrolled;
 
   useEffect(() => {
     if (!isMegaOpen) return;
@@ -109,17 +118,19 @@ export const SiteHeader: React.FC = () => {
   return (
     <>
       <header
+        data-hc-hero-panel={heroPanel ? '' : undefined}
         className={cn(
           'sticky top-0 w-full transition-colors duration-300 px-3 sm:px-5 lg:px-8 pt-3 pb-2 md:pt-4',
           isMobileMenuOpen ? 'z-50 md:z-40' : 'z-40',
-          isScrolled ? 'bg-transparent' : 'bg-[#FBF6EA]'
+          isScrolled ? 'bg-[#FBF6EA] md:bg-transparent' : 'bg-[#FBF6EA]'
         )}
       >
         <div
           ref={barRef}
           onKeyDown={(e) => { if (e.key === 'Escape') setIsMegaOpen(false); }}
+          data-hc-headerbar=""
           className={cn(
-            'relative mx-auto max-w-[1240px] rounded-2xl border bg-white/90 backdrop-blur-md transition-shadow duration-300 px-3 sm:px-5 lg:px-6 h-14 md:h-[68px]',
+            'relative mx-auto max-w-[1240px] rounded-2xl border border-b-0 md:border-b bg-white/90 backdrop-blur-md transition-shadow duration-300 px-3 sm:px-5 lg:px-6 h-14 md:h-[68px]',
             isMegaOpen && 'md:rounded-b-none',
             isScrolled
               ? 'border-[#E7CD7B]/60 shadow-[0_8px_30px_rgba(120,90,30,0.18)]'
@@ -155,6 +166,7 @@ export const SiteHeader: React.FC = () => {
                     window.location.href = '/#businesses';
                   }
                 }}
+                data-hc-search=""
                 className="hidden lg:flex items-center ms-4 xl:ms-5 h-10 w-40 xl:w-52 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 ps-3 pe-3 gap-2 transition-colors hover:border-[#C99A3F] focus-within:border-[#C99A3F]"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -182,6 +194,7 @@ export const SiteHeader: React.FC = () => {
                     <span key={link.href} className="inline-flex items-center">
                       <button
                         type="button"
+                        data-hc-nav=""
                         onClick={() => setIsMegaOpen((o) => !o)}
                         aria-haspopup="true"
                         aria-expanded={isMegaOpen}
@@ -193,7 +206,7 @@ export const SiteHeader: React.FC = () => {
                       >
                         <span className="relative z-10">{link.label}</span>
                         <svg aria-hidden="true" viewBox="0 0 24 24" className={cn('h-3.5 w-3.5 transition-transform', isMegaOpen && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-                        <span aria-hidden="true" className={cn('absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none', isActive || isMegaOpen ? 'w-full' : 'w-0 group-hover:w-full')} />
+                        <span aria-hidden="true" data-hc-nav-underline="" className={cn('absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none', isActive || isMegaOpen ? 'w-full' : 'w-0 group-hover:w-full')} />
                       </button>
                     </span>
                   );
@@ -202,6 +215,7 @@ export const SiteHeader: React.FC = () => {
                   <a
                     key={link.href}
                     href={link.href}
+                    data-hc-nav=""
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={cn(
                       'group relative py-2 px-1 whitespace-nowrap shrink-0 transition-colors duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] rounded-lg',
@@ -212,7 +226,7 @@ export const SiteHeader: React.FC = () => {
                   >
                     <span className="relative z-10">{link.label}</span>
                     <span
-                      aria-hidden="true"
+                      aria-hidden="true" data-hc-nav-underline=""
                       className={cn(
                         'absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none',
                         isActive ? 'w-full' : 'w-0 group-hover:w-full'
@@ -296,7 +310,7 @@ export const SiteHeader: React.FC = () => {
             }}
             className="md:hidden absolute inset-x-3 top-full -mt-0.5 z-30 flex items-center gap-2 rounded-2xl border border-[#E9DDBB] bg-white p-2 shadow-[0_12px_30px_rgba(120,90,30,0.18)]"
           >
-            <div className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 px-3.5 transition-colors focus-within:border-[#C99A3F]">
+            <div data-hc-search="" className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 px-3.5 transition-colors focus-within:border-[#C99A3F]">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input
                 ref={mobileSearchRef}

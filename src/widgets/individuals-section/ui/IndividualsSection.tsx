@@ -1,7 +1,7 @@
 import React from 'react';
+import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { individualsContentAr } from '@/shared/content/ar/individuals';
-import { Button } from '@/shared/ui/Button';
 import { Reveal } from '@/shared/ui/Reveal';
 import { PaperCardsGrid } from './PaperCardsGrid';
 
@@ -12,10 +12,6 @@ export const IndividualsSection: React.FC = () => {
     <section
       id="individuals"
       className="relative bg-[#F4EAD6] text-[#1E1B1A] pt-9 pb-12 sm:pt-12 sm:pb-16 overflow-x-clip scroll-mt-24"
-      style={{
-        backgroundImage: 'radial-gradient(rgba(150,112,44,0.07) 1px, transparent 1.2px)',
-        backgroundSize: '7px 7px',
-      }}
     >
       <div className="space-y-6 sm:space-y-8">
         {/* Concise Editorial Header */}
@@ -40,21 +36,16 @@ export const IndividualsSection: React.FC = () => {
 
         {/* Single Clean Action CTA */}
         <div className="babbadoo-container px-4 sm:px-6 lg:px-8 pt-1 flex justify-center">
-          <Button
+          <Link
             href="/individuals"
-            variant="glow"
-            surface="light"
-            glowTone="gold"
-            size="md"
-            className="group/cta"
-            coreClassName="px-7 py-2.5 min-h-[44px] text-sm font-bold gap-2.5"
+            className="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border border-[#C99A3F] bg-[#FBF6EA] px-7 py-2.5 text-sm font-bold text-[#8A5A1F] shadow-[0_6px_16px_-12px_rgba(201,154,63,0.65)] transition-colors duration-200 hover:bg-[#F6ECD5] hover:text-[#6F4819] active:bg-[#EFE2C6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34] focus-visible:ring-offset-2"
           >
             <span>اكتشف المزيد</span>
             <ArrowLeft
               className="w-4 h-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:-translate-x-1 motion-reduce:transition-none"
               aria-hidden="true"
             />
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

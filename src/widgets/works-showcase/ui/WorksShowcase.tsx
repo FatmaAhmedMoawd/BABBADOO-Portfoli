@@ -21,7 +21,7 @@ export const WorksShowcase: React.FC = () => {
           <Heading level={2} kicker={hero.badge.text}>
             {hero.headline.text}
           </Heading>
-          <p className="text-sm text-[#E0DDDC] mt-2 max-w-xl">
+          <p className="text-sm text-[#E0DDDC] font-medium mt-2 max-w-xl">
             {hero.lead.text}
           </p>
         </div>
@@ -35,14 +35,14 @@ export const WorksShowcase: React.FC = () => {
                   <Chip variant="gold">{project.status}</Chip>
                 </div>
                 <h3 className="text-lg font-bold text-[#FFFFFF]">{project.businessName}</h3>
-                <p className="text-xs text-[#E0DDDC] leading-relaxed">{project.need}</p>
+                <p className="text-xs text-[#E0DDDC] font-medium leading-relaxed">{project.need}</p>
               </div>
             </Card>
           ))}
         </div>
 
         <div className="mt-8 text-start">
-          <p className="text-xs text-[#E0DDDC]/80">{illustrativeDisclaimer.text}</p>
+          <p className="text-xs text-[#E0DDDC] font-medium/80">{illustrativeDisclaimer.text}</p>
         </div>
       </div>
     </section>

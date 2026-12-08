@@ -136,7 +136,7 @@ export const ApproachSection: React.FC = () => {
           <h2 className="mt-4 text-[1.55rem] font-extrabold leading-[1.32] tracking-tight text-balance sm:text-[2.05rem] lg:text-[2.55rem]">
             {APPROACH_COPY.headline}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.8] text-[#5A514D] text-balance sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.8] text-[#5A514D] font-medium text-balance sm:text-base">
             {APPROACH_COPY.description}
           </p>
         </div>

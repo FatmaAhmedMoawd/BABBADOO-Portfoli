@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ALL_WORKS } from '@/widgets/works-gallery/model/worksData';
+import { TypewriterText } from './TypewriterText';
 
 /** شركاء بابادو: every client from أعمال سابقة, as a circular badge plus its name. */
 export const PartnerServicesSection: React.FC = () => (
@@ -19,7 +20,11 @@ export const PartnerServicesSection: React.FC = () => (
       <div className="mt-8 space-y-5 overflow-hidden" dir="ltr">
         {[0, 1].map((row) => (
           <React.Fragment key={row}>
-            {row === 1 && <p className="mx-auto max-w-xl px-5 py-3 text-center text-sm leading-relaxed text-[#6A5538] sm:text-base" dir="rtl">علامات وثقت في بابادو وبنينا معاها حضورها على الإنترنت.</p>}
+            {row === 1 && (
+              <p className="mx-auto max-w-xl px-5 py-3 text-center text-[17px] leading-relaxed text-[#030404] font-semibold sm:text-[19px]" dir="rtl">
+                <TypewriterText text="علامات وثقت في بابادو وبنينا معاها حضورها على الإنترنت." />
+              </p>
+            )}
             <div className="overflow-hidden py-3">
               <div className={`partner-track flex w-max items-center gap-5 sm:gap-7 ${row === 0 ? 'partner-track-right' : 'partner-track-left'}`}>
                 {[0, 1].map((copy) => (
@@ -31,14 +36,14 @@ export const PartnerServicesSection: React.FC = () => (
                           tabIndex={copy === 1 ? -1 : 0}
                           className="flex items-center gap-2.5 rounded-full py-1 pe-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]"
                         >
-                          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#E3D3AC] bg-[#FFFBF2] sm:h-11 sm:w-11">
+                          <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full sm:h-11 sm:w-11">
                             <Image
                               loading="eager"
                               src={brand.logo.src}
                               alt={copy === 1 ? '' : brand.logo.alt}
                               fill
                               sizes="44px"
-                              className="object-contain p-1.5"
+                              className="h-full w-full rounded-full object-cover"
                             />
                           </span>
                           <span className="whitespace-nowrap text-[13px] font-bold text-[#2A2421] sm:text-[15px]">{brand.name}</span>

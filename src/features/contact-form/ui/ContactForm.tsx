@@ -24,7 +24,7 @@ export interface ContactFormProps {
 const EASE_CALM = [0.16, 1, 0.3, 1] as const;
 
 /** Babbadoo WhatsApp line that receives the form requests. */
-const WHATSAPP_NUMBER = '201026370649';
+const WHATSAPP_NUMBER = '201036366655';
 
 export const ContactForm: React.FC<ContactFormProps> = ({
   initialRequestType = 'join',
@@ -199,7 +199,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <p
             className={cn(
               'text-sm sm:text-base leading-relaxed',
-              isLight ? 'text-zinc-600' : 'text-[#E0DDDC]/85'
+              isLight ? 'text-zinc-600' : 'text-[#E0DDDC] font-medium/85'
             )}
           >
             {contactContentAr.form.success.text}
@@ -350,7 +350,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             </span>
             <div className="space-y-0.5 min-w-0">
               <p className="font-bold text-sm">يرجى مراجعة البيانات المطلوبة</p>
-              <p className={cn('text-xs sm:text-[13px] leading-relaxed', isLight ? 'text-zinc-600' : 'text-[#E0DDDC]/80')}>
+              <p className={cn('text-xs sm:text-[13px] leading-relaxed', isLight ? 'text-zinc-600' : 'text-[#E0DDDC] font-medium/80')}>
                 تأكد من استكمال الحقول الموضحة بالأسفل بشكل صحيح قبل الإرسال.
               </p>
             </div>
@@ -434,7 +434,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               <span
                 className={cn(
                   'text-xs font-normal',
-                  isLight ? 'text-zinc-500' : 'text-[#E0DDDC]/65'
+                  isLight ? 'text-zinc-500' : 'text-[#E0DDDC] font-medium/65'
                 )}
               >
                 (اختياري)
@@ -578,7 +578,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         <p
           className={cn(
             'text-xs text-center sm:text-end',
-            isLight ? 'text-zinc-500' : 'text-[#E0DDDC]/60'
+            isLight ? 'text-zinc-500' : 'text-[#E0DDDC] font-medium/60'
           )}
         >
           الحقول المميزة بـ{' '}

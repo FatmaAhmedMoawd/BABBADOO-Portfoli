@@ -34,7 +34,7 @@ export const WorkPage: React.FC = () => {
               <h1 className="font-fluid-h1 font-bold leading-tight text-balance text-[#1E1B1A]">
                 {platform.headline.text}
               </h1>
-              <p className="font-fluid-body leading-relaxed text-[#5A514D]">{platform.lead.text}</p>
+              <p className="font-fluid-body leading-relaxed text-[#5A514D] font-medium">{platform.lead.text}</p>
             </div>
           </div>
         </section>
@@ -90,7 +90,7 @@ export const WorkPage: React.FC = () => {
                           {partner.title}
                         </h3>
                         <p
-                          className={`leading-relaxed text-[#5A514D] ${
+                          className={`leading-relaxed text-[#5A514D] font-medium ${
                             isFeatured ? 'text-sm sm:text-[15px]' : 'text-[13px] sm:text-sm'
                           }`}
                         >

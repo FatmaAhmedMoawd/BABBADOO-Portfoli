@@ -87,7 +87,7 @@ const OptionCard: React.FC<OptionCardProps> = ({ index, tag, title, description,
         </span>
 
         <h3 className="text-[18px] font-bold leading-[1.45] text-[#2A2421]">{title}</h3>
-        <p className="mt-2 text-[13px] leading-[1.75] text-[#5A4E3C]">{description}</p>
+        <p className="mt-2 text-[13px] leading-[1.75] text-[#5A4E3C] font-medium">{description}</p>
 
         <span
           aria-hidden="true"
@@ -202,7 +202,7 @@ const MobileSlider: React.FC = () => {
   const atStart = active === 0;
   const atEnd = active === total - 1;
   const btn =
-    'inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E3D3AC] bg-white text-[#8A5A1F] shadow-[0_3px_8px_rgba(100,70,25,0.18)] transition-opacity disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]';
+    'inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#C99A3F] bg-[#FBF6EA] text-[#8A5A1F] shadow-[0_3px_8px_rgba(100,70,25,0.14)] transition-colors hover:bg-[#F6ECD5] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B57A34]';
 
   return (
     <div className="sm:hidden">
@@ -225,28 +225,11 @@ const MobileSlider: React.FC = () => {
         ))}
       </ul>
 
-      <div className="flex items-center justify-center gap-5" dir="rtl">
-        <button type="button" onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = Math.max(0, active - 1); goTo(active - 1); }} disabled={atStart} aria-label="السابق" className={btn}>
+      <div className="mt-5 flex items-center justify-center gap-5" dir="rtl">
+        <button type="button" onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = Math.max(0, active - 1); goTo(active - 1); }} disabled={atStart} aria-label="السابق" data-hc-arrow="" className={btn}>
           <ArrowRight className="h-5 w-5" aria-hidden="true" />
         </button>
-        <div className="flex items-center gap-2" role="tablist" aria-label="اختر البطاقة">
-          {INDIVIDUAL_ORBIT_CARDS.map((card, i) => (
-            <button
-              key={card.id}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-label={`البطاقة ${i + 1}`}
-              onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = i; goTo(i); }}
-              className="flex h-6 min-w-6 items-center justify-center rounded-full"
-            >
-              <span
-                className={`block h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-9 bg-[#A2703A]' : 'w-2.5 border border-[#D3C3A4] bg-transparent'}`}
-              />
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = Math.min(total - 1, active + 1); goTo(active + 1); }} disabled={atEnd} aria-label="التالي" className={btn}>
+        <button type="button" onClick={() => { pauseUntilRef.current = Date.now() + 6000; autoIndexRef.current = Math.min(total - 1, active + 1); goTo(active + 1); }} disabled={atEnd} aria-label="التالي" data-hc-arrow="" className={btn}>
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>

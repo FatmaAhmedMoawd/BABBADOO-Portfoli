@@ -35,7 +35,7 @@ export const RoadmapSlider: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#FFFFFF]">
                   {card.title.text}
                 </h3>
-                <p className="text-sm text-[#E0DDDC] leading-relaxed">
+                <p className="text-sm text-[#E0DDDC] font-medium leading-relaxed">
                   {card.description.text}
                 </p>
               </div>
