@@ -8,7 +8,7 @@ export interface FactItem<T> {
 export const facts = {
   brandNameAr: { value: 'بابادو', status: 'confirmed' },
   brandNameLatin: { value: 'BABBADOO', status: 'confirmed' },
-  taglineAr: { value: 'كل حاجة… ببساطة', status: 'proposed' },
+  taglineAr: { value: 'منظومة للسوق المحلي', status: 'proposed' },
   taglineEn: { value: 'Everything. Simply.', status: 'confirmed' },
   city: { value: 'الشرقية', status: 'confirmed' },
   governorate: { value: 'الشرقية', status: 'confirmed' },

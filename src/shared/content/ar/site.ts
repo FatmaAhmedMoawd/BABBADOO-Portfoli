@@ -3,7 +3,7 @@ import { createCopy } from '../types';
 export const siteContentAr = {
   brandName: createCopy('بابادو', 'brief', 'confirmed'),
   brandNameLatin: createCopy('BABBADOO', 'brief', 'confirmed'),
-  tagline: createCopy('كل حاجة… ببساطة', 'seed', 'confirmed'),
+  tagline: createCopy('منظومة للسوق المحلي', 'seed', 'confirmed'),
   taglineEn: createCopy('Everything. Simply.', 'brief', 'confirmed'),
   city: createCopy('الشرقية', 'brief', 'confirmed'),
   governorate: createCopy('الشرقية', 'brief', 'confirmed'),
@@ -24,9 +24,9 @@ export const siteContentAr = {
       'brief',
       'confirmed'
     ),
-    origin: createCopy('انطلقت من محافظة الشرقية', 'brief', 'confirmed'),
+    origin: createCopy('انطلقت من مصر', 'brief', 'confirmed'),
     copyright: createCopy('جميع الحقوق محفوظة © بابادو', 'brief', 'confirmed'),
-    rightsReserved: createCopy('بابادو | كل حاجة… ببساطة', 'brief', 'confirmed'),
+    rightsReserved: createCopy('بابادو | منظومة للسوق المحلي', 'brief', 'confirmed'),
     contactPendingNotice: createCopy('قناة التواصل قيد التجهيز المباشر', 'seed', 'confirmed'),
   },
   accessibility: {

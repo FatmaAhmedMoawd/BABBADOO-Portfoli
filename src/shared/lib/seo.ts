@@ -25,7 +25,6 @@ export function constructMetadata({
     keywords: [
       'بابادو',
       'BABBADOO',
-      'الشرقية',
       'السوق المحلي',
       'أنشطة وخدمات قريبة',
       'حضور رقمي للأنشطة',
@@ -53,7 +52,7 @@ export function constructMetadata({
       type: 'website',
       images: [
         {
-          url: '/opengraph-image.png',
+          url: '/babbadoo-og-1200x630-v3.png',
           width: 1200,
           height: 630,
           alt: `${siteConfig.nameAr} - ${siteConfig.nameEn}`,
@@ -66,7 +65,7 @@ export function constructMetadata({
       description,
       images: [
         {
-          url: '/opengraph-image.png',
+          url: '/babbadoo-og-1200x630-v3.png',
           width: 1200,
           height: 630,
           alt: `${siteConfig.nameAr} - ${siteConfig.nameEn}`,
@@ -100,8 +99,6 @@ export function getOrganizationJsonLd() {
     slogan: facts.taglineAr.value,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: facts.city.value,
-      addressRegion: facts.governorate.value,
       addressCountry: 'EG',
     },
     sameAs: facts.socials.value.length > 0 ? facts.socials.value : undefined,
@@ -119,25 +116,14 @@ export function getLocalBusinessJsonLd() {
     image: `${siteConfig.url}/opengraph-image.png`,
     logo: `${siteConfig.url}/brand/babbadoo-logo.png`,
     description:
-      'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي في محافظة الشرقية.',
+      'منظومة للسوق المحلي تربط الناس بالأنشطة والخدمات القريبة، وتساعد أصحاب الأعمال على تطوير حضورهم الرقمي.',
     slogan: facts.taglineAr.value,
     email: 'info@babbadoo.app',
     telephone: '+201036366655',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: facts.city.value,
-      addressRegion: facts.governorate.value,
       addressCountry: 'EG',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 30.5877,
-      longitude: 31.502,
-    },
-    areaServed: [
-      { '@type': 'City', name: facts.city.value },
-      { '@type': 'AdministrativeArea', name: facts.governorate.value },
-    ],
     inLanguage: 'ar-EG',
     sameAs: facts.socials.value.length > 0 ? facts.socials.value : undefined,
   };

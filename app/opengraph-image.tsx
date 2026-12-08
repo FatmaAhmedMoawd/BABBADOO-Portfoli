@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'BABBADOO | كل حاجة… ببساطة';
+export const alt = 'BABBADOO | منظومة للسوق المحلي';
 export const size = {
   width: 1200,
   height: 630,
@@ -93,7 +93,7 @@ export default async function Image() {
             color: '#E0DDDC',
           }}
         >
-          كل حاجة… ببساطة · الشرقية
+          منظومة للسوق المحلي
         </div>
       </div>
     ),

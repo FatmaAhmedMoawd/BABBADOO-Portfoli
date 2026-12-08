@@ -136,7 +136,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   },
   mobile: {
     id: 'mobile',
-    imageSrc: '/assets/categories/10-shipping.webp',
+    imageSrc: '/assets/categories/photos/10-shipping.jpg',
     title: 'شركات شحن وتوصيل',
     shortTitle: 'موبايلات',
     meta: 'أجهزة وتقنية',
@@ -144,7 +144,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   },
   stationery: {
     id: 'stationery',
-    imageSrc: '/assets/categories/12-companies.webp',
+    imageSrc: '/assets/categories/photos/12-companies-branded.jpg',
     title: 'شركات ومشاريع متنوعة',
     shortTitle: 'مكتبات',
     meta: 'مكتبات وقرطاسية',
