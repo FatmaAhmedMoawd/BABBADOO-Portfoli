@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { ALL_WORKS, type WorkExample } from '../model/worksData';
 import { Reveal } from '@/shared/ui/Reveal';
 
@@ -54,6 +54,14 @@ const WorkCard: React.FC<{ work: WorkExample }> = ({ work }) => (
         <h3 className="text-[13px] font-bold leading-snug text-[#1E1B1A] sm:text-[17px]">{work.name}</h3>
       </div>
       <p className="text-[11.5px] leading-relaxed text-[#5A514D] font-medium text-right sm:text-sm">{work.summary}</p>
+      {/* The client's own place line, under the description. mt-auto keeps it
+          on the same baseline across a row of cards with different text lengths. */}
+      {work.place && (
+        <p className="flex items-start gap-1 pt-1.5 text-[11px] leading-[1.65] text-[#8A7A6A] sm:mt-auto sm:text-[11.5px]">
+          <MapPin className="mt-[2px] h-3 w-3 shrink-0" strokeWidth={2} aria-hidden="true" />
+          <span>{work.place}</span>
+        </p>
+      )}
     </div>
   </article>
 );

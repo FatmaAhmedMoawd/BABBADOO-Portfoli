@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { homeContentAr } from '@/shared/content/ar/home';
+import { ALL_WORKS } from '@/widgets/works-gallery/model/worksData';
 import { FACEBOOK_PROFILE_URL } from '@/shared/config/socials';
 import {
   FacebookGlyph,
@@ -27,12 +28,12 @@ const HERO_WATERMARK_URL = '/brand/babbadoo-logo.webp';
  */
 /** Partner logos already shipped with the site, used in the hero trust strip. */
 const STACK_LOGOS = [
-  { src: '/assets/clients/abdullah-omar-logo.webp', name: 'عبد الله وعمر' },
+  { src: '/assets/clients/abdullah-omar-logo.webp', name: 'عبدالله وعمر سوبر ماركت' },
   { src: '/assets/clients/islam-cash-logo.webp', name: 'إسلام كاش' },
-  { src: '/assets/clients/sakr-logo.webp', name: 'أجزاخانة صقر' },
+  { src: '/assets/clients/sakr-logo.webp', name: 'صيدلية صقر' },
   { src: '/assets/clients/sorour-logo.webp', name: 'مكتبة سرور' },
   { src: '/assets/clients/helmy-logo.webp', name: 'مشغل حلمي' },
-  { src: '/assets/clients/elbob-logo.webp', name: 'Elbob' },
+  { src: '/assets/clients/elbob-logo.webp', name: 'البوب ELBOB' },
 ] as const;
 
 const YouTubeIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -278,14 +279,17 @@ export const Hero: React.FC = () => {
             {hero.description.text}
           </p>
 
-          {/* Trust strip: real partner logos, no invented figures */}
+          {/*
+            Trust strip: real partner logos, and the count is read from the gallery
+            data itself so it stays true when a brand is added or removed.
+          */}
           <div
             className="mt-7 sm:mt-8 lg:mt-[clamp(0.8rem,2.8vh,2.25rem)] flex items-center justify-center"
             aria-label="شركاء بابادو"
           >
             <div className="flex items-center gap-2.5 sm:gap-3">
               <span className="whitespace-nowrap text-[12.5px] font-semibold text-[#5A514D] sm:text-[13.5px]">
-                أكثر من 15 نشاط معانا
+                {`${ALL_WORKS.length} نشاط معانا`}
               </span>
               <div className="flex items-center" dir="ltr" aria-hidden="true">
                 {STACK_LOGOS.map((logo, i) => (

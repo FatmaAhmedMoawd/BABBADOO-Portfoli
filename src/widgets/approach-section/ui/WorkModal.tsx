@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { MapPin, X } from 'lucide-react';
 import type { WorkExample } from '@/widgets/works-gallery/model/worksData';
 
 const VERB_SUFFIX = 'نا';
@@ -143,12 +143,8 @@ export const WorkModal: React.FC<{ work: WorkExample | null; onClose: () => void
         <div className="overflow-hidden rounded-[14px] bg-[#F6F0E1]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={work.hero?.src ?? work.photos[0].src}
-            alt={work.hero?.alt ?? work.photos[0].alt}
-            onError={(event) => {
-              const img = event.currentTarget;
-              if (img.src !== work.photos[0].src) img.src = work.photos[0].src;
-            }}
+            src={work.photos[0].src}
+            alt={work.photos[0].alt}
             className="mx-auto h-auto w-full object-contain sm:max-h-[54vh] sm:w-auto"
             draggable={false}
           />
@@ -173,6 +169,13 @@ export const WorkModal: React.FC<{ work: WorkExample | null; onClose: () => void
           )}
 
           <p className="mt-2.5 text-[12.5px] leading-[1.75] text-[#5A514D] font-medium">{work.summary}</p>
+
+          {work.place && (
+            <p className="mt-1.5 flex items-start gap-1 text-[11.5px] leading-[1.7] text-[#8A7A6A]">
+              <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{work.place}</span>
+            </p>
+          )}
 
           <button
             type="button"
