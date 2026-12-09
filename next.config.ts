@@ -15,6 +15,11 @@ const createNextConfig = (phase: string): NextConfig => ({
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Round 80c: Next's default deviceSizes end at 3840, so every srcset offered
+    // a 3840 entry even for 121px thumbnails. No source file here is wider than
+    // 1344px, so 2048 is already above the originals. Dropping 3840 removes
+    // those dead entries from the markup.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     // Round 80: Next defaults to 60s, so browsers revalidated the optimizer on
     // nearly every visit. 30 days, no immutable, because a photo can be
     // replaced under the same filename.

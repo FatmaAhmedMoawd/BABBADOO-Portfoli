@@ -27,12 +27,12 @@ const HERO_WATERMARK_URL = '/brand/babbadoo-logo.webp';
  */
 /** Partner logos already shipped with the site, used in the hero trust strip. */
 const STACK_LOGOS = [
-  '/assets/clients/abdullah-omar-logo.webp',
-  '/assets/clients/islam-cash-logo.webp',
-  '/assets/clients/sakr-logo.webp',
-  '/assets/clients/sorour-logo.webp',
-  '/assets/clients/helmy-logo.webp',
-  '/assets/clients/elbob-logo.webp',
+  { src: '/assets/clients/abdullah-omar-logo.webp', name: 'عبد الله وعمر' },
+  { src: '/assets/clients/islam-cash-logo.webp', name: 'إسلام كاش' },
+  { src: '/assets/clients/sakr-logo.webp', name: 'أجزاخانة صقر' },
+  { src: '/assets/clients/sorour-logo.webp', name: 'مكتبة سرور' },
+  { src: '/assets/clients/helmy-logo.webp', name: 'مشغل حلمي' },
+  { src: '/assets/clients/elbob-logo.webp', name: 'Elbob' },
 ] as const;
 
 const YouTubeIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -78,6 +78,8 @@ const SOCIAL_TILES: SocialTile[] = [
 type HeroCard = {
   id: string;
   imageSrc: string;
+  /** What the photo itself shows, for the image's alt text. */
+  alt: string;
   title: string;
   /** Short label used by the small mobile tiles, so nothing gets truncated. */
   shortTitle: string;
@@ -89,6 +91,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   supermarket: {
     id: 'supermarket',
     imageSrc: '/assets/categories/01-supermarket.webp',
+    alt: 'سيدة تتسوق في ممر سوبر ماركت برفوف خضار وفاكهة طازجة',
     title: 'سوبر ماركت وبقالة',
     shortTitle: 'سوبر ماركت',
     meta: 'تجزئة يومية',
@@ -97,6 +100,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   pharmacy: {
     id: 'pharmacy',
     imageSrc: '/assets/categories/02-pharmacy.webp',
+    alt: 'صيدلية من الداخل برفوف منتجات وموظفة خلف الكاونتر',
     title: 'صيدليات ورعاية طبية',
     shortTitle: 'صيدلية',
     meta: 'رعاية صحية',
@@ -105,6 +109,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   restaurants: {
     id: 'restaurants',
     imageSrc: '/assets/categories/04-restaurants.webp',
+    alt: 'مقهى من الداخل بطاولات خشبية وفنجان قهوة وزبائن جالسين',
     title: 'مطاعم وكافيهات',
     shortTitle: 'مطاعم',
     meta: 'مطاعم وضيافة',
@@ -113,6 +118,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   bakery: {
     id: 'bakery',
     imageSrc: '/assets/categories/03-bakery.webp',
+    alt: 'مخبز بعرض خبز وكرواسون وحلويات وخباز خلف الكاونتر',
     title: 'مخابز وحلويات',
     shortTitle: 'مخابز',
     meta: 'مخبوزات طازجة',
@@ -121,6 +127,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   apparel: {
     id: 'apparel',
     imageSrc: '/assets/categories/07-apparel.webp',
+    alt: 'متجر ملابس بستاندات قمصان وجاكيتات وأحذية معروضة',
     title: 'ملابس وأحذية',
     shortTitle: 'ملابس',
     meta: 'أزياء وموضة',
@@ -129,6 +136,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   homeware: {
     id: 'homeware',
     imageSrc: '/assets/categories/08-homeware.webp',
+    alt: 'متجر أدوات منزلية برفوف أطباق وأكواب وأدوات خشبية',
     title: 'أدوات منزلية',
     shortTitle: 'أدوات منزلية',
     meta: 'تجهيزات منزلية',
@@ -137,6 +145,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   mobile: {
     id: 'mobile',
     imageSrc: '/assets/categories/photos/10-shipping.jpg',
+    alt: 'مندوب توصيل على سكوتر بحقيبة توصيل كبيرة تحمل شعار بابادو',
     title: 'شركات شحن وتوصيل',
     shortTitle: 'موبايلات',
     meta: 'أجهزة وتقنية',
@@ -145,6 +154,7 @@ const HERO_CARDS: Record<'supermarket' | 'pharmacy' | 'restaurants' | 'bakery' |
   stationery: {
     id: 'stationery',
     imageSrc: '/assets/categories/photos/12-companies-branded.jpg',
+    alt: 'استقبال مكتبي حديث بجدار عليه شعار بابادو ونباتات وإضاءة دافئة',
     title: 'شركات ومشاريع متنوعة',
     shortTitle: 'مكتبات',
     meta: 'مكتبات وقرطاسية',
@@ -158,7 +168,7 @@ const CompactCard: React.FC<{ card: HeroCard; className?: string; tilt: number }
     className={`flex items-center justify-center gap-3 rounded-[20px] border border-black/[0.05] bg-white/95 px-3 py-3 shadow-[0_16px_36px_rgba(150,112,44,0.14)] [transform:rotate(var(--card-tilt))] ${className ?? ''}`}
   >
     <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[13px] bg-[#F3EBD9]">
-      <Image src={card.imageSrc} alt="" fill sizes="48px" className="object-cover" />
+      <Image src={card.imageSrc} alt={card.alt} fill sizes="48px" className="object-cover" />
     </span>
     <span className="text-center whitespace-nowrap text-[15px] font-bold leading-tight text-[#2A2421]">{card.title}</span>
   </div>
@@ -170,7 +180,7 @@ const MiniCard: React.FC<{ card: HeroCard; className?: string; tilt: number }> =
     className={`flex items-center gap-2 rounded-[14px] border border-black/[0.05] bg-white/95 py-1.5 pe-2.5 ps-1.5 shadow-[0_12px_26px_rgba(150,112,44,0.14)] [transform:rotate(var(--card-tilt))] ${className ?? ''}`}
   >
     <span className="relative h-[26px] w-[26px] shrink-0 overflow-hidden rounded-[8px] bg-[#F3EBD9]">
-      <Image src={card.imageSrc} alt="" fill sizes="26px" className="object-cover" />
+      <Image src={card.imageSrc} alt={card.alt} fill sizes="26px" className="object-cover" />
     </span>
     <span className="whitespace-nowrap text-[10px] font-semibold text-[#2A2421]">{card.shortTitle}</span>
   </div>
@@ -187,7 +197,7 @@ const WideCard: React.FC<{ card: HeroCard; className?: string; tilt: number }> =
       className="hero-card group pointer-events-auto relative rounded-[20px] border border-black/[0.05] bg-white/95 p-2.5 shadow-[0_18px_42px_rgba(150,112,44,0.15)] transition-[translate,box-shadow] duration-300 ease-out [transform:rotate(var(--card-tilt))] hover:[translate:0_-6px] hover:shadow-[0_26px_52px_rgba(150,112,44,0.22)] motion-reduce:transition-none motion-reduce:hover:[translate:0_0]"
     >
       <div className="relative h-[116px] w-full overflow-hidden rounded-[14px] bg-[#F3EBD9]">
-        <Image src={card.imageSrc} alt="" fill sizes="240px" className="object-cover" />
+        <Image src={card.imageSrc} alt={card.alt} fill sizes="240px" className="object-cover" />
         <span
           aria-hidden="true"
           className="hero-card-arrow pointer-events-none absolute end-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#8A5A1F] shadow-[0_6px_14px_rgba(120,90,30,0.25)]"
@@ -257,7 +267,7 @@ export const Hero: React.FC = () => {
       <div className="babbadoo-container hero-enter pointer-events-none relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col items-center justify-center lg:pt-[clamp(5.25rem,14vh,9.5rem)] [@media(min-width:1024px)_and_(max-height:649px)]:pt-[4.6rem]">
           <h1 className="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,min(3.4vw,5.6vh),4.25rem)] font-bold text-[#1E1B1A] leading-[1.48] tracking-tight">
-            <span data-hc-hero="ink" className="lg:whitespace-nowrap">{hero.headlineLine1.text}</span>
+            <span data-hc-hero="ink" className="lg:whitespace-nowrap">{hero.headlineLine1.text}</span>{' '}
             <br />
             <span data-hc-hero="accent" className="lg:whitespace-nowrap bg-gradient-to-l from-[#8A5A1F] to-[#B57A34] bg-clip-text text-transparent">
               {hero.headlineLine2.text}
@@ -280,15 +290,15 @@ export const Hero: React.FC = () => {
               <div className="flex items-center" dir="ltr" aria-hidden="true">
                 {STACK_LOGOS.map((logo, i) => (
                   <span
-                    key={logo}
+                    key={logo.src}
                     className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#EBDCB8] bg-white shadow-[0_2px_6px_rgba(150,112,44,0.16)] sm:h-9 sm:w-9"
                     style={{ marginLeft: i === 0 ? 0 : -10, zIndex: STACK_LOGOS.length - i }}
                   >
                     {/* Small round logo: the optimizer serves a 32/36px-sized file per DPR
                         instead of the 360px original. */}
                     <Image
-                      src={logo}
-                      alt=""
+                      src={logo.src}
+                      alt={`شعار ${logo.name}`}
                       fill
                       sizes="(min-width: 640px) 36px, 32px"
                       className="object-contain p-[3px]"

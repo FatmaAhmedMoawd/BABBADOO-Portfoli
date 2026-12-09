@@ -40,7 +40,7 @@ export const PartnerServicesSection: React.FC = () => (
                             <Image
                               loading="eager"
                               src={brand.logo.src}
-                              alt={copy === 1 ? '' : brand.logo.alt}
+                              alt={`شعار ${brand.name}`}
                               fill
                               sizes="44px"
                               className="h-full w-full rounded-full object-cover"
