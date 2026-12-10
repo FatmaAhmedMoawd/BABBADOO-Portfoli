@@ -56,7 +56,8 @@ export const WorkPage: React.FC = () => {
                   return (
                     <article
                       key={partner.id}
-                      className={`flex h-full flex-col overflow-hidden rounded-[var(--radius-l)] border border-[#EDE2C9] bg-[#FDFAF3] shadow-[0_12px_30px_-24px_rgba(120,90,30,0.5)] transition-[border-color,box-shadow,translate] duration-300 hover:border-[#D9B35A] hover:[translate:0_-3px] hover:shadow-[0_18px_36px_-24px_rgba(120,90,30,0.55)] motion-reduce:transition-none motion-reduce:hover:[translate:0_0] ${
+                      id={`partner-${partner.id}`}
+                      className={`flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[var(--radius-l)] border border-[#EDE2C9] bg-[#FDFAF3] shadow-[0_12px_30px_-24px_rgba(120,90,30,0.5)] transition-[border-color,box-shadow,translate] duration-300 hover:border-[#D9B35A] hover:[translate:0_-3px] hover:shadow-[0_18px_36px_-24px_rgba(120,90,30,0.55)] motion-reduce:transition-none motion-reduce:hover:[translate:0_0] ${
                         isFeatured ? 'sm:col-span-2' : ''
                       }`}
                     >

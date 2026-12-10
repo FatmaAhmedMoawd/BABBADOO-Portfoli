@@ -46,6 +46,42 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Scrollbars in the brand palette (round 86). Chrome paints a black scrollbar
+   when the system is in dark mode unless the page declares its own colours, so
+   the page declares them: gold thumb on the cream surface, here and in the
+   photo modal, which scrolls inside this same document. */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scrollbar-color: #C99A3F #FBF6EA;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF6EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #C99A3F;
+  border: 3px solid #FBF6EA;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #B57A34;
+}
+
+::-webkit-scrollbar-corner {
+  background: #FBF6EA;
+}
+
 body {
   background-color: var(--c-bg);
   color: var(--text-on-dark);
@@ -1327,13 +1363,6 @@ html.hc-fade .hc-toggle * {
 }
 
 /* Hero: decorative cards scale with the viewport so the whole hero fits one screen (desktop only) */
-.hero-dots {
-  background-image: radial-gradient(circle, rgba(176, 138, 58, 0.32) 1.1px, transparent 1.6px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(ellipse 48% 62% at 50% 50%, transparent 55%, #000 100%);
-  mask-image: radial-gradient(ellipse 48% 62% at 50% 50%, transparent 55%, #000 100%);
-  opacity: 0.4;
-}
 .hero-cluster { scale: 0.62; }
 .hero-top-card { scale: 0.8; }
 @media (min-width: 1280px) { .hero-cluster { scale: 0.72; } .hero-top-card { scale: 0.85; } }

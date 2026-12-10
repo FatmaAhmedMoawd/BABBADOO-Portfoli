@@ -233,8 +233,6 @@ export const Hero: React.FC = () => {
       className="relative min-h-[calc(100svh-72px)] lg:min-h-0 lg:h-[calc(100svh-92px)] flex items-center justify-center pt-10 pb-24 sm:pt-12 sm:pb-28 md:py-16 lg:py-3 lg:items-start overflow-hidden scroll-mt-24 text-center text-[#1E1B1A] bg-[linear-gradient(180deg,#FBF6EA_0%,#FDFBF5_55%,#FCFBF9_100%)]"
     >
       <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden">
-        {/* faint dotted texture, desktop only, faded out behind the headline */}
-        <div className="hero-dots absolute inset-0 max-lg:hidden" />
         {/* soft gold glow */}
         <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] 2xl:w-[1300px] 2xl:h-[1300px] max-w-[140vw] max-h-[140vw] rounded-full bg-[radial-gradient(circle,rgba(231,205,123,0.28)_0%,rgba(231,205,123,0.10)_40%,rgba(252,251,249,0)_70%)]" />
         {/* faint logo */}

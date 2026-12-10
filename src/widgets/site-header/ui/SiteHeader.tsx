@@ -8,6 +8,7 @@ import { MobileNavDrawer, MobileNavTrigger } from '@/features/mobile-nav';
 import { HighContrastToggle, useHighContrast } from '@/features/high-contrast';
 import { cn } from '@/shared/lib/cn';
 import { ActivitiesMegaMenu } from './ActivitiesMegaMenu';
+import { SiteSearchField, SiteSearchHash } from '@/features/site-search';
 
 export const SiteHeader: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,23 +56,10 @@ export const SiteHeader: React.FC = () => {
       window.location.href = `/#activity-${id}`;
     }
   };
-  const mobileSearchRef = useRef<HTMLInputElement>(null);
-  const hasScrolledToResults = useRef(false);
 
   const closeMobileSearch = useCallback(() => {
     setIsSearchOpen(false);
-    hasScrolledToResults.current = false;
-    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: '' }));
   }, []);
-
-  useEffect(() => {
-    if (isSearchOpen) mobileSearchRef.current?.focus();
-  }, [isSearchOpen]);
-
-  const scrollToResults = () => {
-    const el = document.getElementById('businesses-results') ?? document.getElementById('businesses');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   useEffect(() => {
     const sectionIds = ['home', 'about', 'individuals', 'businesses', 'works', 'contact'];
@@ -122,25 +110,22 @@ export const SiteHeader: React.FC = () => {
 
   return (
     <>
+      <SiteSearchHash />
       <header
         data-hc-hero-panel={heroPanel ? '' : undefined}
+        data-hc-headerbar=""
         className={cn(
-          'sticky top-0 w-full transition-colors duration-300 px-3 sm:px-5 lg:px-8 pt-3 pb-2 md:pt-4',
+          'sticky top-0 w-full border-b border-[#E9DDBB] bg-white transition-shadow duration-300 px-3 sm:px-5 lg:px-8 pt-3 pb-2 md:pt-4',
           isMobileMenuOpen ? 'z-50 md:z-40' : 'z-40',
-          isScrolled ? 'bg-[#FBF6EA] md:bg-transparent' : 'bg-[#FBF6EA]'
+          isScrolled
+            ? 'shadow-[0_6px_22px_rgba(120,90,30,0.12)]'
+            : 'shadow-[0_2px_10px_rgba(120,90,30,0.05)]'
         )}
       >
         <div
           ref={barRef}
           onKeyDown={(e) => { if (e.key === 'Escape') setIsMegaOpen(false); }}
-          data-hc-headerbar=""
-          className={cn(
-            'relative mx-auto max-w-[1240px] rounded-2xl border border-b-0 md:border-b bg-white/90 backdrop-blur-md transition-shadow duration-300 px-3 sm:px-5 lg:px-6 h-14 md:h-[68px]',
-            isMegaOpen && 'md:rounded-b-none',
-            isScrolled
-              ? 'border-[#E7CD7B]/60 shadow-[0_8px_30px_rgba(120,90,30,0.18)]'
-              : 'border-[#E9DDBB] shadow-[0_4px_20px_rgba(120,90,30,0.08)]'
-          )}
+          className="relative mx-auto max-w-[1240px] px-3 sm:px-5 lg:px-6 h-14 md:h-[68px]"
         >
           <div className="flex flex-row-reverse md:flex-row items-center justify-between gap-3 lg:gap-6 xl:gap-8 h-full">
             <div className="shrink-0 flex items-center">
@@ -152,40 +137,7 @@ export const SiteHeader: React.FC = () => {
               >
                 <Logo variant="dark" isLink={false} priority={true} size="sm" />
               </a>
-              <form
-                role="search"
-                aria-label="بحث في الأنشطة"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const q = String(new FormData(e.currentTarget).get('q') ?? '');
-                  const target = document.getElementById('businesses');
-                  if (target) {
-                    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: q }));
-                    target.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    try {
-                      window.sessionStorage.setItem('babbadoo-search', q);
-                    } catch {
-                      /* storage unavailable */
-                    }
-                    window.location.href = '/#businesses';
-                  }
-                }}
-                data-hc-search=""
-                className="hidden lg:flex items-center ms-4 xl:ms-5 h-10 w-40 xl:w-52 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 ps-3 pe-3 gap-2 transition-colors hover:border-[#C99A3F] focus-within:border-[#C99A3F]"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-                <input
-                  type="search"
-                  name="q"
-                  aria-label="ابحث عن نشاط"
-                  placeholder="ابحث عن نشاط"
-                  onChange={(e) => {
-                    window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: e.target.value }));
-                  }}
-                  className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#2A2421] placeholder:text-[#7A6A50] !outline-none focus:!outline-none focus-visible:!outline-none !shadow-none !ring-0 [&::-webkit-search-cancel-button]:appearance-none"
-                />
-              </form>
+              <SiteSearchField variant="desktop" />
             </div>
 
             <nav
@@ -209,9 +161,11 @@ export const SiteHeader: React.FC = () => {
                           isActive || isMegaOpen ? 'text-[#8A5A1F] font-bold' : 'text-[#3A3330] hover:text-[#8A5A1F]'
                         )}
                       >
-                        <span className="relative z-10">{link.label}</span>
+                        <span className="relative z-10 inline-block">
+                          {link.label}
+                          <span aria-hidden="true" data-hc-nav-underline="" className={cn('absolute inset-x-0 -bottom-[6px] h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none', isActive || isMegaOpen ? 'w-full' : 'w-0 group-hover:w-full')} />
+                        </span>
                         <svg aria-hidden="true" viewBox="0 0 24 24" className={cn('h-3.5 w-3.5 transition-transform', isMegaOpen && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-                        <span aria-hidden="true" data-hc-nav-underline="" className={cn('absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none', isActive || isMegaOpen ? 'w-full' : 'w-0 group-hover:w-full')} />
                       </button>
                     </span>
                   );
@@ -229,14 +183,16 @@ export const SiteHeader: React.FC = () => {
                         : 'text-[#3A3330] hover:text-[#8A5A1F]'
                     )}
                   >
-                    <span className="relative z-10">{link.label}</span>
-                    <span
-                      aria-hidden="true" data-hc-nav-underline=""
-                      className={cn(
-                        'absolute bottom-0 start-0 h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none',
-                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                      )}
-                    />
+                    <span className="relative z-10 inline-block">
+                      {link.label}
+                      <span
+                        aria-hidden="true" data-hc-nav-underline=""
+                        className={cn(
+                          'absolute inset-x-0 -bottom-[6px] h-[2.5px] rounded-full bg-[#C99A3F] transition-all duration-300 ease-out pointer-events-none',
+                          isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                        )}
+                      />
+                    </span>
                   </a>
                 );
               })}
@@ -305,43 +261,7 @@ export const SiteHeader: React.FC = () => {
           )}
         </div>
         {isSearchOpen && !isMobileMenuOpen && (
-          <form
-            role="search"
-            aria-label="بحث في الأنشطة"
-            onSubmit={(e) => {
-              e.preventDefault();
-              scrollToResults();
-              mobileSearchRef.current?.blur();
-            }}
-            className="md:hidden absolute inset-x-3 top-full -mt-0.5 z-30 flex items-center gap-2 rounded-2xl border border-[#E9DDBB] bg-white p-2 shadow-[0_12px_30px_rgba(120,90,30,0.18)]"
-          >
-            <div data-hc-search="" className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-[#E0CFA2] bg-[#FBF6EA]/70 px-3.5 transition-colors focus-within:border-[#C99A3F]">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#8A5A1F]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input
-                ref={mobileSearchRef}
-                type="search"
-                name="q"
-                enterKeyHint="search"
-                aria-label="ابحث عن نشاط"
-                placeholder="ابحث عن نشاط"
-                onChange={(e) => {
-                  window.dispatchEvent(new CustomEvent('babbadoo:search', { detail: e.target.value }));
-                  if (!hasScrolledToResults.current && e.target.value.trim()) {
-                    hasScrolledToResults.current = true;
-                    scrollToResults();
-                  }
-                }}
-                className="min-w-0 flex-1 bg-transparent text-base text-[#2A2421] placeholder:text-[#7A6A50] !outline-none focus:!outline-none focus-visible:!outline-none !shadow-none !ring-0 [&::-webkit-search-cancel-button]:appearance-none"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={closeMobileSearch}
-              className="shrink-0 rounded-full px-3 py-2 text-sm font-bold text-[#3A3330] hover:text-[#8A5A1F] focus-visible:outline-none"
-            >
-              إغلاق
-            </button>
-          </form>
+          <SiteSearchField variant="mobile" onClose={closeMobileSearch} />
         )}
       </header>
 

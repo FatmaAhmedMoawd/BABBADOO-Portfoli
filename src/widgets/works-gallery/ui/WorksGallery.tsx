@@ -41,8 +41,8 @@ const PhotoArea: React.FC<{ work: WorkExample }> = ({ work }) => {
   );
 };
 
-const WorkCard: React.FC<{ work: WorkExample }> = ({ work }) => (
-  <article className="flex h-full flex-col overflow-hidden rounded-[var(--radius-l)] border border-[#EDE2C9] bg-white shadow-[0_12px_34px_-20px_rgba(120,90,30,0.55)]">
+const WorkCard: React.FC<{ work: WorkExample; anchorId?: string }> = ({ work, anchorId }) => (
+  <article id={anchorId} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[var(--radius-l)] border border-[#EDE2C9] bg-white shadow-[0_12px_34px_-20px_rgba(120,90,30,0.55)]">
     <div className="p-2 sm:p-3">
       <PhotoArea work={work} />
     </div>
@@ -112,7 +112,10 @@ const MobileWorksSlider: React.FC = () => {
       const target = ALL_WORKS.findIndex((work) => work.id === id);
       if (target < 0) return;
       goTo(target);
-      window.setTimeout(() => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      window.setTimeout(() => {
+        const card = document.getElementById(`work-${id}`);
+        (card ?? document.getElementById('works'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 260);
     };
     window.addEventListener('babbadoo:goto-work', onGoto);
     return () => window.removeEventListener('babbadoo:goto-work', onGoto);
@@ -218,7 +221,10 @@ const DesktopWorksPager: React.FC = () => {
       const target = ALL_WORKS.findIndex((work) => work.id === id);
       if (target < 0) return;
       setPage(Math.floor(target / PER_PAGE));
-      window.setTimeout(() => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      window.setTimeout(() => {
+        const card = document.getElementById(`work-${id}`);
+        (card ?? document.getElementById('works'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 260);
     };
     window.addEventListener('babbadoo:goto-work', onGoto);
     return () => window.removeEventListener('babbadoo:goto-work', onGoto);
@@ -229,7 +235,7 @@ const DesktopWorksPager: React.FC = () => {
       <div className="mt-9 hidden grid-cols-2 items-stretch gap-6 sm:mt-11 sm:grid lg:grid-cols-4">
         {visible.map((work, idx) => (
           <Reveal key={`${page}-${work.id}`} variant="fromBottom" duration={0.45} delay={idx * 0.05} className="h-full">
-            <WorkCard work={work} />
+            <WorkCard work={work} anchorId={`work-${work.id}`} />
           </Reveal>
         ))}
       </div>
